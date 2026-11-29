@@ -1,6 +1,6 @@
 # Oficina de agentes (dinero ficticio)
 
-Ultima actualizacion: 2026-11-29T21:17:47+00:00 UTC · Precio BTC/EUR: 54750 (Kraken)
+Ultima actualizacion: 2026-11-29T21:47:45+00:00 UTC · Precio BTC/EUR: 54214 (Kraken)
 En marcha desde: 2026-11-11T23:09:56+00:00 UTC (17.9 dias)
 Monedas vigiladas: las 20 de mayor volumen contra EUR (con datos en esta ejecucion: 20) · cada agente puede tener hasta 2 a la vez, 5.00 EUR en cada una · los agentes de senales solo compran XBT, ETH
 Sin agente principal: Tendencia H1 no paso la prueba historica (ver CRITERIOS.md y backtest_h1.md). Todos los agentes son exploratorios: que alguno gane puede ser casualidad.
@@ -8,18 +8,18 @@ Costes simulados por operacion: comision 0.40 % + deslizamiento 0.05 % (0.3 % en
 
 | Agente | Capital (EUR) | Resultado (EUR) | Resultado (%) | Dif. vs Comprar y mantener (EUR, desde su inicio) | Operaciones | Costes pagados (EUR) | Antes de costes (EUR) | Desde | Estado |
 |---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| Cruce 10/30 | 8.68 | -1.32 | -13.17 % | +0.47 | 26 | 0.54 | -0.77 | 2026-11-11 | Con ETH, XBT |
-| Cruce 5/20 | 8.36 | -1.64 | -16.38 % | +0.15 | 48 | 1.00 | -0.64 | 2026-11-11 | Con ETH, XBT |
-| Momentum | 8.48 | -1.52 | -15.24 % | +0.26 | 36 | 0.75 | -0.77 | 2026-11-11 | Con ETH, XBT |
-| Rebote | 8.83 | -1.17 | -11.71 % | +0.61 | 36 | 0.76 | -0.41 | 2026-11-11 | En efectivo |
-| Cruce 10/30 + filtro | 10.00 | +0.00 | +0.00 % | +1.78 | 0 | 0.00 | +0.00 | 2026-11-11 | En efectivo |
-| Cruce 3/8 rapido | 9.45 | -0.55 | -5.54 % | +1.23 | 20 | 0.44 | -0.12 | 2026-11-11 | Con ETH, XBT |
-| Rebote rapido | 8.90 | -1.10 | -11.04 % | +0.68 | 50 | 1.08 | -0.03 | 2026-11-11 | En efectivo |
-| Rebalanceo semanal | 8.45 | -1.55 | -15.47 % | +0.24 | 5 | 0.04 | -1.50 | 2026-11-11 | Con ADA, ETH, SOL, XBT, XRP |
-| Tendencia H1 (diaria) | 10.00 | +0.00 | +0.00 % | +1.78 | 0 | 0.00 | +0.00 | 2026-11-11 | En efectivo |
-| Comprar y mantener (solo BTC) | 8.22 | -1.78 | -17.84 % | 0.00 | 1 | 0.04 | -1.74 | 2026-11-11 | Referencia |
-| Comprar y mantener (cesta) | 8.19 | -1.81 | -18.09 % | -0.02 | 2 | 0.04 | -1.76 | 2026-11-11 | Referencia: 2 monedas del inicio a partes iguales |
-| Mantener la cesta del Rebalanceo | 8.45 | -1.55 | -15.47 % | +0.24 | 5 | 0.04 | -1.50 | 2026-11-11 | Referencia del Rebalanceo: sus 5 monedas sin rebalancear |
+| Cruce 10/30 | 8.60 | -1.40 | -13.97 % | +0.47 | 26 | 0.54 | -0.85 | 2026-11-11 | Con ETH, XBT |
+| Cruce 5/20 | 8.28 | -1.72 | -17.15 % | +0.15 | 48 | 1.00 | -0.72 | 2026-11-11 | Con ETH, XBT |
+| Momentum | 8.40 | -1.60 | -16.02 % | +0.26 | 36 | 0.75 | -0.85 | 2026-11-11 | Con ETH, XBT |
+| Rebote | 8.83 | -1.17 | -11.71 % | +0.69 | 36 | 0.76 | -0.41 | 2026-11-11 | En efectivo |
+| Cruce 10/30 + filtro | 10.00 | +0.00 | +0.00 % | +1.86 | 0 | 0.00 | +0.00 | 2026-11-11 | En efectivo |
+| Cruce 3/8 rapido | 9.36 | -0.64 | -6.41 % | +1.22 | 20 | 0.44 | -0.20 | 2026-11-11 | Con ETH, XBT |
+| Rebote rapido | 8.90 | -1.10 | -11.04 % | +0.76 | 50 | 1.08 | -0.03 | 2026-11-11 | En efectivo |
+| Rebalanceo semanal | 8.37 | -1.63 | -16.26 % | +0.24 | 5 | 0.04 | -1.58 | 2026-11-11 | Con ADA, ETH, SOL, XBT, XRP |
+| Tendencia H1 (diaria) | 10.00 | +0.00 | +0.00 % | +1.86 | 0 | 0.00 | +0.00 | 2026-11-11 | En efectivo |
+| Comprar y mantener (solo BTC) | 8.14 | -1.86 | -18.65 % | 0.00 | 1 | 0.04 | -1.82 | 2026-11-11 | Referencia |
+| Comprar y mantener (cesta) | 8.12 | -1.88 | -18.83 % | -0.02 | 2 | 0.04 | -1.84 | 2026-11-11 | Referencia: 2 monedas del inicio a partes iguales |
+| Mantener la cesta del Rebalanceo | 8.37 | -1.63 | -16.26 % | +0.24 | 5 | 0.04 | -1.58 | 2026-11-11 | Referencia del Rebalanceo: sus 5 monedas sin rebalancear |
 
 Rebalanceo semanal frente a mantener sus mismas 5 monedas sin rebalancear: +0.00 EUR (la columna «Dif. vs Comprar y mantener» lo compara solo con BTC).
 
@@ -29,9 +29,9 @@ Riesgo (calculado con el historial guardado):
 
 | Agente | Caida maxima | Operaciones ganadoras | Operaciones perdedoras |
 |---|---:|---:|---:|
-| Cruce 10/30 | -13.63 % | 0 | 12 |
-| Cruce 5/20 | -16.40 % | 2 | 21 |
-| Momentum | -15.28 % | 1 | 16 |
+| Cruce 10/30 | -14.43 % | 0 | 12 |
+| Cruce 5/20 | -17.20 % | 2 | 21 |
+| Momentum | -16.08 % | 1 | 16 |
 | Rebote | -14.30 % | 4 | 14 |
 | Cruce 10/30 + filtro | 0.00 % | 0 | 0 |
 | Cruce 3/8 rapido | -7.20 % | 1 | 8 |
