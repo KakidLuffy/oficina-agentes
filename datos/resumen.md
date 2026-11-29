@@ -1,7 +1,7 @@
 # Oficina de agentes (dinero ficticio)
 
-Ultima actualizacion: 2026-11-29T16:47:45+00:00 UTC · Precio BTC/EUR: 54872 (Kraken)
-En marcha desde: 2026-11-11T23:09:56+00:00 UTC (17.7 dias)
+Ultima actualizacion: 2026-11-29T17:17:46+00:00 UTC · Precio BTC/EUR: 54896 (Kraken)
+En marcha desde: 2026-11-11T23:09:56+00:00 UTC (17.8 dias)
 Monedas vigiladas: las 20 de mayor volumen contra EUR (con datos en esta ejecucion: 20) · cada agente puede tener hasta 2 a la vez, 5.00 EUR en cada una · los agentes de senales solo compran XBT, ETH
 Sin agente principal: Tendencia H1 no paso la prueba historica (ver CRITERIOS.md y backtest_h1.md). Todos los agentes son exploratorios: que alguno gane puede ser casualidad.
 Costes simulados por operacion: comision 0.40 % + deslizamiento 0.05 % (0.3 % en monedas de poco volumen) · limite de perdida diaria: 0.40 EUR
@@ -9,17 +9,17 @@ Costes simulados por operacion: comision 0.40 % + deslizamiento 0.05 % (0.3 % en
 | Agente | Capital (EUR) | Resultado (EUR) | Resultado (%) | Dif. vs Comprar y mantener (EUR, desde su inicio) | Operaciones | Costes pagados (EUR) | Antes de costes (EUR) | Desde | Estado |
 |---|---:|---:|---:|---:|---:|---:|---:|---|---|
 | Cruce 10/30 | 8.78 | -1.22 | -12.25 % | +0.54 | 24 | 0.50 | -0.72 | 2026-11-11 | En efectivo |
-| Cruce 5/20 | 8.39 | -1.61 | -16.09 % | +0.16 | 48 | 1.00 | -0.61 | 2026-11-11 | Con ETH, XBT |
-| Momentum | 8.55 | -1.45 | -14.45 % | +0.32 | 34 | 0.71 | -0.73 | 2026-11-11 | En efectivo |
+| Cruce 5/20 | 8.39 | -1.61 | -16.12 % | +0.15 | 48 | 1.00 | -0.62 | 2026-11-11 | Con ETH, XBT |
+| Momentum | 8.50 | -1.50 | -14.97 % | +0.27 | 36 | 0.75 | -0.74 | 2026-11-11 | Con ETH, XBT |
 | Rebote | 8.83 | -1.17 | -11.71 % | +0.59 | 36 | 0.76 | -0.41 | 2026-11-11 | En efectivo |
-| Cruce 10/30 + filtro | 10.00 | +0.00 | +0.00 % | +1.77 | 0 | 0.00 | +0.00 | 2026-11-11 | En efectivo |
-| Cruce 3/8 rapido | 9.48 | -0.52 | -5.20 % | +1.25 | 20 | 0.44 | -0.08 | 2026-11-11 | Con ETH, XBT |
+| Cruce 10/30 + filtro | 10.00 | +0.00 | +0.00 % | +1.76 | 0 | 0.00 | +0.00 | 2026-11-11 | En efectivo |
+| Cruce 3/8 rapido | 9.48 | -0.52 | -5.24 % | +1.24 | 20 | 0.44 | -0.09 | 2026-11-11 | Con ETH, XBT |
 | Rebote rapido | 8.90 | -1.10 | -11.04 % | +0.66 | 50 | 1.08 | -0.03 | 2026-11-11 | En efectivo |
-| Rebalanceo semanal | 8.52 | -1.48 | -14.80 % | +0.29 | 5 | 0.04 | -1.43 | 2026-11-11 | Con ADA, ETH, SOL, XBT, XRP |
-| Tendencia H1 (diaria) | 10.00 | +0.00 | +0.00 % | +1.77 | 0 | 0.00 | +0.00 | 2026-11-11 | En efectivo |
-| Comprar y mantener (solo BTC) | 8.23 | -1.77 | -17.66 % | 0.00 | 1 | 0.04 | -1.72 | 2026-11-11 | Referencia |
-| Comprar y mantener (cesta) | 8.22 | -1.78 | -17.78 % | -0.01 | 2 | 0.04 | -1.73 | 2026-11-11 | Referencia: 2 monedas del inicio a partes iguales |
-| Mantener la cesta del Rebalanceo | 8.52 | -1.48 | -14.80 % | +0.29 | 5 | 0.04 | -1.43 | 2026-11-11 | Referencia del Rebalanceo: sus 5 monedas sin rebalancear |
+| Rebalanceo semanal | 8.53 | -1.47 | -14.72 % | +0.29 | 5 | 0.04 | -1.43 | 2026-11-11 | Con ADA, ETH, SOL, XBT, XRP |
+| Tendencia H1 (diaria) | 10.00 | +0.00 | +0.00 % | +1.76 | 0 | 0.00 | +0.00 | 2026-11-11 | En efectivo |
+| Comprar y mantener (solo BTC) | 8.24 | -1.76 | -17.62 % | 0.00 | 1 | 0.04 | -1.72 | 2026-11-11 | Referencia |
+| Comprar y mantener (cesta) | 8.22 | -1.78 | -17.82 % | -0.02 | 2 | 0.04 | -1.74 | 2026-11-11 | Referencia: 2 monedas del inicio a partes iguales |
+| Mantener la cesta del Rebalanceo | 8.53 | -1.47 | -14.72 % | +0.29 | 5 | 0.04 | -1.43 | 2026-11-11 | Referencia del Rebalanceo: sus 5 monedas sin rebalancear |
 
 Rebalanceo semanal frente a mantener sus mismas 5 monedas sin rebalancear: +0.00 EUR (la columna «Dif. vs Comprar y mantener» lo compara solo con BTC).
 
@@ -31,7 +31,7 @@ Riesgo (calculado con el historial guardado):
 |---|---:|---:|---:|
 | Cruce 10/30 | -13.13 % | 0 | 12 |
 | Cruce 5/20 | -16.30 % | 2 | 21 |
-| Momentum | -14.59 % | 1 | 16 |
+| Momentum | -15.08 % | 1 | 16 |
 | Rebote | -14.30 % | 4 | 14 |
 | Cruce 10/30 + filtro | 0.00 % | 0 | 0 |
 | Cruce 3/8 rapido | -7.20 % | 1 | 8 |
@@ -46,7 +46,7 @@ Caida maxima = lo que llego a perder cada agente desde su mejor momento. Una ope
 
 ![Evolucion del capital](grafico.svg)
 
-Aviso: solo hay 17.7 dias de datos; aun no hay base para concluir que una estrategia sea mejor.
+Aviso: solo hay 17.8 dias de datos; aun no hay base para concluir que una estrategia sea mejor.
 
 Una estrategia solo merece dinero real si supera de forma sostenida a 'Comprar y mantener' durante semanas.
 Probar muchas monedas y estrategias aumenta la probabilidad de que alguna parezca buena solo por casualidad.
