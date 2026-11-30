@@ -170,6 +170,27 @@ referencia, sección 6):
   de que algún agente sea evaluable. Nota para ese momento: se comparan 8 agentes, así que un percentil del 95 % saldría
   en alguno por pura suerte con bastante probabilidad.
 
+### 8.3 Umbral de aprobado (registrado el 30-nov-2026, ANTES de que ningún agente sea evaluable)
+
+El usuario delegó la elección («lo que sea mejor»). Se fija lo más estricto razonable, porque el error caro es aprobar
+por suerte, no rechazar una señal buena.
+
+- **Cuándo**: una sola vez por agente, en la primera ronda del director en que es evaluable según §5 (21 días y
+  30 operaciones cerradas), con el diagnóstico de ese momento. El veredicto se guarda y **no se vuelve a calcular**,
+  para no esperar a un momento favorable.
+- **«La señal aporta algo» (PASA)** solo si se cumplen **las tres**:
+  1. Supera a las entradas al azar con un **percentil ≥ 99,5 %**. Es el 95 % habitual dividido entre las
+     10 comparaciones: 8 agentes de señales y los 2 de la sala abierta.
+  2. **Efecto de la señal > 0**: no basta con haber estado en efectivo.
+  3. **Gana dinero**: resultado > 0 € después de costes, no solo perder menos que el mercado.
+- Si falla cualquiera: **NO PASA**, y no se repesca más adelante.
+- Si el diagnóstico no está disponible ese día, se espera a la siguiente ronda en que lo esté. El veredicto
+  sigue siendo uno solo.
+- La sala abierta usa el mismo umbral en su propio juicio (90 días y 30 cierres, §7).
+- **Dinero real**: un PASA **no basta**. Haría falta además una segunda simulación de confirmación de 90 días con
+  la misma señal sin retocar, registrada antes aquí, que vuelva a pasar estas tres condiciones. Solo entonces
+  se podría plantear dinero real, y solo con una cantidad que se pueda perder entera.
+
 ## Registro de resultados
 
 - **11-nov-2026, prueba histórica de H1: NO PASA** (`datos/backtest_h1.md`). Con datos de Coinbase desde el 2-sep-2017, H1 se apagó por su propia regla del −15 % el 30-dic-2017, a los 4 meses. Hasta ese día ganó un +65,4 %, frente al +72,4 % de la cesta al 50 %, y su caída máxima fue mayor (−19,3 % frente a −17,6 %). Las medias de 50, 150 y 200 días tampoco superan a la cesta. Sin la regla del −15 % (dato solo informativo) habría ganado un +328 %, frente al +525 % de la cesta al 50 %, aunque con menos caída (−43 % frente a −69 %). **Conforme a la sección 2, H1 queda descartada como hipótesis principal.** La v5 sigue en marcha como exploración. Una variante de H1 sin la regla del −15 % sería una hipótesis NUEVA y contaría como una comparación más.
