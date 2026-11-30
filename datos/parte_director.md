@@ -1,6 +1,6 @@
 # Parte del director
 
-Actualizado: 2026-11-30T16:48:42Z
+Actualizado: 2026-11-30T17:12:49Z
 
 **Hay avisos de riesgo.**
 
@@ -14,7 +14,7 @@ Actualizado: 2026-11-30T16:48:42Z
 - Frente a 2000 agentes que entran al azar con las mismas operaciones: 2 de 6 lo hacen mejor que la mitad; el mejor es Rebote rapido (supera al 73 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
 - Costes pagados entre todos: 4,75 €.
 - 2 con monedas, 7 en efectivo, 0 apagados.
-- Operaciones en las últimas 24 h: 9.
+- Operaciones en las últimas 24 h: 8.
 
 Avisos:
 - Cruce 10/30 acumula una caída máxima del 14,7 %.
@@ -27,14 +27,14 @@ Avisos:
 Revisión de datos: sin errores.
 
 Progreso hacia la evaluación (21 días y 30 cierres):
-- Cruce 10/30: 18.7 días, 13 cierres
-- Cruce 5/20: 18.7 días, 25 cierres
-- Momentum: 18.7 días, 19 cierres
-- Rebote: 18.7 días, 18 cierres
-- Cruce 10/30 + filtro: 18.7 días, 0 cierres
-- Cruce 3/8 rapido: 18.7 días, 11 cierres
-- Rebote rapido: 18.7 días, 25 cierres
-- Rebalanceo semanal: 18.7 días, 0 cierres
-- Tendencia H1 (diaria): 18.7 días, 0 cierres
+- Cruce 10/30: 18.8 días, 13 cierres
+- Cruce 5/20: 18.8 días, 25 cierres
+- Momentum: 18.8 días, 19 cierres
+- Rebote: 18.8 días, 18 cierres
+- Cruce 10/30 + filtro: 18.8 días, 0 cierres
+- Cruce 3/8 rapido: 18.8 días, 11 cierres
+- Rebote rapido: 18.8 días, 25 cierres
+- Rebalanceo semanal: 18.8 días, 0 cierres
+- Tendencia H1 (diaria): 18.8 días, 0 cierres
 
 Laboratorio: POSIBLE (ver propuestas.md).
