@@ -1,6 +1,6 @@
 # Parte del director
 
-Actualizado: 2026-11-30T09:32:27Z
+Actualizado: 2026-11-30T09:48:41Z
 
 **Hay avisos de riesgo.**
 
@@ -10,7 +10,7 @@ Actualizado: 2026-11-30T09:32:27Z
 - Ganan dinero 0 de 9 agentes; pierden 7; 2 están igual.
 - 9 de 9 agentes pierden menos que «Comprar y mantener» (8,15 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
 - 9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (8,16 €).
-- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 6 agentes con operaciones. Mejor: Rebote (-0,44 €). Peor: Cruce 5/20 (-1,04 €).
+- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 6 agentes con operaciones. Mejor: Rebote (-0,44 €). Peor: Cruce 5/20 (-1,05 €).
 - Frente a 2000 agentes que entran al azar con las mismas operaciones: 2 de 6 lo hacen mejor que la mitad; el mejor es Rebote (supera al 72 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
 - Costes pagados entre todos: 4,67 €.
 - 4 con monedas, 5 en efectivo, 0 apagados.
