@@ -1,16 +1,16 @@
 # Parte del director
 
-Actualizado: 2026-11-30T23:18:43Z
+Actualizado: 2026-11-30T23:48:43Z
 
 **Hay avisos de riesgo.**
 
-- Fondo de 90,00 € (10,00 € por agente): vale 81,06 € (-8,94 €).
-- Capital total 81,06 € (-8,94 €, -9,93 %).
+- Fondo de 90,00 € (10,00 € por agente): vale 81,04 € (-8,96 €).
+- Capital total 81,04 € (-8,96 €, -9,96 %).
 - Mejor agente: Cruce 10/30 + filtro (+0,00 €) (sin ninguna operación). Peor: Cruce 5/20 (-1,69 €).
 - Ganan dinero 0 de 9 agentes; pierden 7; 2 están igual.
-- 9 de 9 agentes pierden menos que «Comprar y mantener» (8,23 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
-- 9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (8,26 €).
-- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 6 agentes con operaciones. Mejor: Rebote (-0,39 €). Peor: Cruce 5/20 (-1,10 €).
+- 9 de 9 agentes pierden menos que «Comprar y mantener» (8,22 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
+- 9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (8,24 €).
+- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 6 agentes con operaciones. Mejor: Rebote (-0,38 €). Peor: Cruce 5/20 (-1,10 €).
 - Frente a 2000 agentes que entran al azar con las mismas operaciones: 3 de 6 lo hacen mejor que la mitad; el mejor es Rebote (supera al 82 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
 - Costes pagados entre todos: 4,93 €.
 - 2 con monedas, 7 en efectivo, 0 apagados.
