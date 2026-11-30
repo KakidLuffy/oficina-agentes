@@ -1,0 +1,491 @@
+{
+ "generado": "2026-11-30T09:52:35Z",
+ "datos": "Coinbase, velas diarias en EUR",
+ "criterios": "CRITERIOS.md §10",
+ "variantes": [
+  {
+   "variante": "H2a Tendencia semanal 28 d",
+   "veredicto": "DESCARTADA",
+   "motivos": [
+    "aprueba 3 de 12 años (< 60 %)"
+   ],
+   "resultado_total": 1895.7484,
+   "percentil_azar": 1.0,
+   "azar_mediana": 70.2056,
+   "anios_aprobados": 3,
+   "anios": 12,
+   "por_moneda": {
+    "BTC": {
+     "desde": "2015-05-25",
+     "resultado": 1727.1381,
+     "exposicion": 0.5858,
+     "operaciones": 124,
+     "mantener": 2517.0548
+    },
+    "ETH": {
+     "desde": "2017-06-24",
+     "resultado": 168.6102,
+     "exposicion": 0.5058,
+     "operaciones": 98,
+     "mantener": 44.7894
+    }
+   },
+   "por_anio": {
+    "2015": {
+     "aprueba": true,
+     "BTC": {
+      "resultado": 10.2801,
+      "mantener_misma_exposicion": 5.9275,
+      "caida": 0.2328,
+      "caida_mantener": 0.3326,
+      "operaciones": 7,
+      "aprueba": true
+     }
+    },
+    "2016": {
+     "aprueba": false,
+     "BTC": {
+      "resultado": 8.6138,
+      "mantener_misma_exposicion": 8.7098,
+      "caida": 0.2345,
+      "caida_mantener": 0.3097,
+      "operaciones": 11,
+      "aprueba": false
+     }
+    },
+    "2017": {
+     "aprueba": false,
+     "BTC": {
+      "resultado": 70.5303,
+      "mantener_misma_exposicion": 85.9252,
+      "caida": 0.3364,
+      "caida_mantener": 0.3785,
+      "operaciones": 9,
+      "aprueba": false
+     },
+     "ETH": {
+      "resultado": 5.8109,
+      "mantener_misma_exposicion": 8.0474,
+      "caida": 0.3345,
+      "caida_mantener": 0.52,
+      "operaciones": 7,
+      "aprueba": false
+     }
+    },
+    "2018": {
+     "aprueba": false,
+     "BTC": {
+      "resultado": -5.1811,
+      "mantener_misma_exposicion": -2.389,
+      "caida": 0.6146,
+      "caida_mantener": 0.8021,
+      "operaciones": 12,
+      "aprueba": false
+     },
+     "ETH": {
+      "resultado": -1.9339,
+      "mantener_misma_exposicion": -2.2448,
+      "caida": 0.5884,
+      "caida_mantener": 0.9353,
+      "operaciones": 11,
+      "aprueba": true
+     }
+    },
+    "2019": {
+     "aprueba": false,
+     "BTC": {
+      "resultado": 5.266,
+      "mantener_misma_exposicion": 5.3799,
+      "caida": 0.4361,
+      "caida_mantener": 0.4755,
+      "operaciones": 12,
+      "aprueba": false
+     },
+     "ETH": {
+      "resultado": -2.3741,
+      "mantener_misma_exposicion": -0.3651,
+      "caida": 0.4556,
+      "caida_mantener": 0.6257,
+      "operaciones": 12,
+      "aprueba": false
+     }
+    },
+    "2020": {
+     "aprueba": false,
+     "BTC": {
+      "resultado": 22.0961,
+      "mantener_misma_exposicion": 18.6955,
+      "caida": 0.2132,
+      "caida_mantener": 0.538,
+      "operaciones": 9,
+      "aprueba": true
+     },
+     "ETH": {
+      "resultado": 17.6418,
+      "mantener_misma_exposicion": 30.9832,
+      "caida": 0.6196,
+      "caida_mantener": 0.6219,
+      "operaciones": 9,
+      "aprueba": false
+     }
+    },
+    "2021": {
+     "aprueba": true,
+     "BTC": {
+      "resultado": 10.9157,
+      "mantener_misma_exposicion": 4.2575,
+      "caida": 0.2538,
+      "caida_mantener": 0.5244,
+      "operaciones": 8,
+      "aprueba": true
+     },
+     "ETH": {
+      "resultado": 33.4765,
+      "mantener_misma_exposicion": 29.5422,
+      "caida": 0.4993,
+      "caida_mantener": 0.5593,
+      "operaciones": 10,
+      "aprueba": true
+     }
+    },
+    "2022": {
+     "aprueba": false,
+     "BTC": {
+      "resultado": -3.8696,
+      "mantener_misma_exposicion": -2.6771,
+      "caida": 0.4097,
+      "caida_mantener": 0.6412,
+      "operaciones": 12,
+      "aprueba": false
+     },
+     "ETH": {
+      "resultado": -1.8558,
+      "mantener_misma_exposicion": -1.9129,
+      "caida": 0.4815,
+      "caida_mantener": 0.7192,
+      "operaciones": 8,
+      "aprueba": true
+     }
+    },
+    "2023": {
+     "aprueba": false,
+     "BTC": {
+      "resultado": 3.7094,
+      "mantener_misma_exposicion": 10.0742,
+      "caida": 0.293,
+      "caida_mantener": 0.1837,
+      "operaciones": 13,
+      "aprueba": false
+     },
+     "ETH": {
+      "resultado": 1.5136,
+      "mantener_misma_exposicion": 5.0485,
+      "caida": 0.2856,
+      "caida_mantener": 0.2522,
+      "operaciones": 13,
+      "aprueba": false
+     }
+    },
+    "2024": {
+     "aprueba": false,
+     "BTC": {
+      "resultado": 6.2434,
+      "mantener_misma_exposicion": 8.0829,
+      "caida": 0.2901,
+      "caida_mantener": 0.2696,
+      "operaciones": 14,
+      "aprueba": false
+     },
+     "ETH": {
+      "resultado": 3.4256,
+      "mantener_misma_exposicion": 2.5561,
+      "caida": 0.3125,
+      "caida_mantener": 0.4572,
+      "operaciones": 12,
+      "aprueba": true
+     }
+    },
+    "2025": {
+     "aprueba": false,
+     "BTC": {
+      "resultado": -1.2415,
+      "mantener_misma_exposicion": -0.7167,
+      "caida": 0.1804,
+      "caida_mantener": 0.3192,
+      "operaciones": 12,
+      "aprueba": false
+     },
+     "ETH": {
+      "resultado": 1.7261,
+      "mantener_misma_exposicion": -0.7312,
+      "caida": 0.2399,
+      "caida_mantener": 0.6226,
+      "operaciones": 10,
+      "aprueba": true
+     }
+    },
+    "2026": {
+     "aprueba": true,
+     "BTC": {
+      "resultado": -1.1386,
+      "mantener_misma_exposicion": -1.5745,
+      "caida": 0.236,
+      "caida_mantener": 0.3839,
+      "operaciones": 10,
+      "aprueba": true
+     },
+     "ETH": {
+      "resultado": -0.8632,
+      "mantener_misma_exposicion": -2.157,
+      "caida": 0.2415,
+      "caida_mantener": 0.5265,
+      "operaciones": 10,
+      "aprueba": true
+     }
+    }
+   }
+  },
+  {
+   "variante": "H2b Tendencia semanal 28 d + volatilidad",
+   "veredicto": "DESCARTADA",
+   "motivos": [
+    "aprueba 3 de 12 años (< 60 %)"
+   ],
+   "resultado_total": 503.366,
+   "percentil_azar": 0.997,
+   "azar_mediana": 37.7372,
+   "anios_aprobados": 3,
+   "anios": 12,
+   "por_moneda": {
+    "BTC": {
+     "desde": "2015-05-25",
+     "resultado": 439.3372,
+     "exposicion": 0.4447,
+     "operaciones": 345,
+     "mantener": 2517.0548
+    },
+    "ETH": {
+     "desde": "2017-06-24",
+     "resultado": 64.0288,
+     "exposicion": 0.3012,
+     "operaciones": 295,
+     "mantener": 44.7894
+    }
+   },
+   "por_anio": {
+    "2015": {
+     "aprueba": true,
+     "BTC": {
+      "resultado": 8.5304,
+      "mantener_misma_exposicion": 4.778,
+      "caida": 0.1539,
+      "caida_mantener": 0.3326,
+      "operaciones": 21,
+      "aprueba": true
+     }
+    },
+    "2016": {
+     "aprueba": true,
+     "BTC": {
+      "resultado": 8.2143,
+      "mantener_misma_exposicion": 7.8289,
+      "caida": 0.18,
+      "caida_mantener": 0.3097,
+      "operaciones": 23,
+      "aprueba": true
+     }
+    },
+    "2017": {
+     "aprueba": false,
+     "BTC": {
+      "resultado": 24.6079,
+      "mantener_misma_exposicion": 52.3616,
+      "caida": 0.2556,
+      "caida_mantener": 0.3785,
+      "operaciones": 42,
+      "aprueba": false
+     },
+     "ETH": {
+      "resultado": 4.5925,
+      "mantener_misma_exposicion": 3.3261,
+      "caida": 0.1351,
+      "caida_mantener": 0.52,
+      "operaciones": 20,
+      "aprueba": true
+     }
+    },
+    "2018": {
+     "aprueba": false,
+     "BTC": {
+      "resultado": -3.2014,
+      "mantener_misma_exposicion": -1.3015,
+      "caida": 0.382,
+      "caida_mantener": 0.8021,
+      "operaciones": 22,
+      "aprueba": false
+     },
+     "ETH": {
+      "resultado": -1.9385,
+      "mantener_misma_exposicion": -0.8929,
+      "caida": 0.3608,
+      "caida_mantener": 0.9353,
+      "operaciones": 20,
+      "aprueba": false
+     }
+    },
+    "2019": {
+     "aprueba": false,
+     "BTC": {
+      "resultado": 7.672,
+      "mantener_misma_exposicion": 3.4012,
+      "caida": 0.2554,
+      "caida_mantener": 0.4755,
+      "operaciones": 36,
+      "aprueba": true
+     },
+     "ETH": {
+      "resultado": -0.5832,
+      "mantener_misma_exposicion": -0.1872,
+      "caida": 0.2891,
+      "caida_mantener": 0.6257,
+      "operaciones": 36,
+      "aprueba": false
+     }
+    },
+    "2020": {
+     "aprueba": false,
+     "BTC": {
+      "resultado": 11.7541,
+      "mantener_misma_exposicion": 13.8949,
+      "caida": 0.1804,
+      "caida_mantener": 0.538,
+      "operaciones": 36,
+      "aprueba": false
+     },
+     "ETH": {
+      "resultado": 12.6955,
+      "mantener_misma_exposicion": 17.6218,
+      "caida": 0.315,
+      "caida_mantener": 0.6219,
+      "operaciones": 43,
+      "aprueba": false
+     }
+    },
+    "2021": {
+     "aprueba": false,
+     "BTC": {
+      "resultado": 4.0617,
+      "mantener_misma_exposicion": 2.3519,
+      "caida": 0.1726,
+      "caida_mantener": 0.5244,
+      "operaciones": 37,
+      "aprueba": true
+     },
+     "ETH": {
+      "resultado": 12.8948,
+      "mantener_misma_exposicion": 13.7739,
+      "caida": 0.2028,
+      "caida_mantener": 0.5593,
+      "operaciones": 41,
+      "aprueba": false
+     }
+    },
+    "2022": {
+     "aprueba": false,
+     "BTC": {
+      "resultado": -3.2746,
+      "mantener_misma_exposicion": -2.0025,
+      "caida": 0.3487,
+      "caida_mantener": 0.6412,
+      "operaciones": 25,
+      "aprueba": false
+     },
+     "ETH": {
+      "resultado": -2.0134,
+      "mantener_misma_exposicion": -1.0495,
+      "caida": 0.3441,
+      "caida_mantener": 0.7192,
+      "operaciones": 19,
+      "aprueba": false
+     }
+    },
+    "2023": {
+     "aprueba": false,
+     "BTC": {
+      "resultado": 2.5323,
+      "mantener_misma_exposicion": 8.9878,
+      "caida": 0.3014,
+      "caida_mantener": 0.1837,
+      "operaciones": 30,
+      "aprueba": false
+     },
+     "ETH": {
+      "resultado": 1.2251,
+      "mantener_misma_exposicion": 4.1283,
+      "caida": 0.2536,
+      "caida_mantener": 0.2522,
+      "operaciones": 35,
+      "aprueba": false
+     }
+    },
+    "2024": {
+     "aprueba": false,
+     "BTC": {
+      "resultado": 5.3642,
+      "mantener_misma_exposicion": 6.4995,
+      "caida": 0.2409,
+      "caida_mantener": 0.2696,
+      "operaciones": 40,
+      "aprueba": false
+     },
+     "ETH": {
+      "resultado": 3.4316,
+      "mantener_misma_exposicion": 1.8019,
+      "caida": 0.256,
+      "caida_mantener": 0.4572,
+      "operaciones": 33,
+      "aprueba": true
+     }
+    },
+    "2025": {
+     "aprueba": false,
+     "BTC": {
+      "resultado": -1.4304,
+      "mantener_misma_exposicion": -0.6635,
+      "caida": 0.1804,
+      "caida_mantener": 0.3192,
+      "operaciones": 17,
+      "aprueba": false
+     },
+     "ETH": {
+      "resultado": 1.3325,
+      "mantener_misma_exposicion": -0.4264,
+      "caida": 0.174,
+      "caida_mantener": 0.6226,
+      "operaciones": 22,
+      "aprueba": true
+     }
+    },
+    "2026": {
+     "aprueba": true,
+     "BTC": {
+      "resultado": -1.3277,
+      "mantener_misma_exposicion": -1.5029,
+      "caida": 0.2382,
+      "caida_mantener": 0.3839,
+      "operaciones": 21,
+      "aprueba": true
+     },
+     "ETH": {
+      "resultado": -1.1873,
+      "mantener_misma_exposicion": -1.6969,
+      "caida": 0.2074,
+      "caida_mantener": 0.5265,
+      "operaciones": 30,
+      "aprueba": true
+     }
+    }
+   }
+  }
+ ]
+}
