@@ -1,17 +1,17 @@
 # Parte del director
 
-Actualizado: 2026-11-30T01:25:23Z
+Actualizado: 2026-11-30T02:59:22Z
 
 **Hay avisos de riesgo.**
 
-- Fondo de 90,00 € (10,00 € por agente): vale 81,22 € (-8,78 €).
-- Capital total 81,22 € (-8,78 €, -9,76 %).
-- Mejor agente: Cruce 10/30 + filtro (+0,00 €) (sin ninguna operación). Peor: Cruce 5/20 (-1,59 €).
+- Fondo de 90,00 € (10,00 € por agente): vale 81,40 € (-8,60 €).
+- Capital total 81,40 € (-8,60 €, -9,55 %).
+- Mejor agente: Cruce 10/30 + filtro (+0,00 €) (sin ninguna operación). Peor: Cruce 5/20 (-1,54 €).
 - Ganan dinero 0 de 9 agentes; pierden 7; 2 están igual.
-- 9 de 9 agentes pierden menos que «Comprar y mantener» (8,26 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
-- 9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (8,24 €).
-- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 6 agentes con operaciones. Mejor: Rebote (-0,45 €). Peor: Cruce 5/20 (-1,00 €).
-- Frente a 2000 agentes que entran al azar con las mismas operaciones: 3 de 6 lo hacen mejor que la mitad; el mejor es Rebote rapido (supera al 74 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
+- 9 de 9 agentes pierden menos que «Comprar y mantener» (8,30 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
+- 9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (8,28 €).
+- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 6 agentes con operaciones. Mejor: Rebote (-0,47 €). Peor: Cruce 5/20 (-0,96 €).
+- Frente a 2000 agentes que entran al azar con las mismas operaciones: 4 de 6 lo hacen mejor que la mitad; el mejor es Rebote rapido (supera al 74 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
 - Costes pagados entre todos: 4,65 €.
 - 4 con monedas, 5 en efectivo, 0 apagados.
 - Operaciones en las últimas 24 h: 20.
@@ -27,14 +27,14 @@ Avisos:
 Revisión de datos: sin errores.
 
 Progreso hacia la evaluación (21 días y 30 cierres):
-- Cruce 10/30: 18.1 días, 12 cierres
-- Cruce 5/20: 18.1 días, 23 cierres
-- Momentum: 18.1 días, 17 cierres
-- Rebote: 18.1 días, 18 cierres
-- Cruce 10/30 + filtro: 18.1 días, 0 cierres
-- Cruce 3/8 rapido: 18.1 días, 11 cierres
-- Rebote rapido: 18.1 días, 25 cierres
-- Rebalanceo semanal: 18.1 días, 0 cierres
-- Tendencia H1 (diaria): 18.1 días, 0 cierres
+- Cruce 10/30: 18.2 días, 12 cierres
+- Cruce 5/20: 18.2 días, 23 cierres
+- Momentum: 18.2 días, 17 cierres
+- Rebote: 18.2 días, 18 cierres
+- Cruce 10/30 + filtro: 18.2 días, 0 cierres
+- Cruce 3/8 rapido: 18.2 días, 11 cierres
+- Rebote rapido: 18.2 días, 25 cierres
+- Rebalanceo semanal: 18.2 días, 0 cierres
+- Tendencia H1 (diaria): 18.2 días, 0 cierres
 
 Laboratorio: POSIBLE (ver propuestas.md).
