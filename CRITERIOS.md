@@ -241,3 +241,7 @@ parámetros fijos**, sin búsqueda de parámetros. Declarado: quien las eligió 
   y «Ruptura 40/20 + filtro», que aprueban 5 de 8 años; el azar daría ~0,2). Las dos son tendencia con filtro de 200 y
   fallan los mismos años (2022, 2023 y 2025); ninguna gana a comprar y mantener a secas. Por eso se añadió la sección 4.1.
   Ninguna entra en simulación sin registrarse antes como hipótesis.
+- **30-nov-2026 · Laboratorio H2 (§10), examen único**: H2a y H2b **DESCARTADAS** (aprueban 3 de 12 años, < 60 %).
+  Superan al azar (100 % y 99,7 %) y ganan dinero en total, pero eso no rescata el veredicto: las tres condiciones
+  eran obligatorias. Detalle en `datos/laboratorio_h2.md`. Según §9, si el 9-feb-2027 ningún agente de la v5 pasa
+  §8.3, se cierra el trading activo.
