@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generado": "2026-11-23T16:14:27Z",
+ "generado": "2026-11-30T17:12:32Z",
  "fuente": "Coinbase",
  "series": [
   "BTC 1 día",
@@ -60,8 +60,8 @@
     11,
     11
    ],
-   "tasa_azar": 0.208,
-   "candidatas_por_azar": 1.25,
+   "tasa_azar": 0.207,
+   "candidatas_por_azar": 1.21,
    "tasa_aprobado_elegidas": 0.198,
    "candidatas": 1,
    "ideas_distintas": 1
@@ -132,85 +132,85 @@
  "familias": {
   "Analista de tendencia (1 día)": {
    "variantes": 35,
-   "dif_media_examen": -15.41,
-   "dif_media_misma_exposicion": -1.73,
+   "dif_media_examen": -15.44,
+   "dif_media_misma_exposicion": -1.75,
    "operaciones_medias_anio": 11.9,
    "aprueban": 0
   },
   "Analista de filtros (1 día)": {
    "variantes": 35,
-   "dif_media_examen": -24.71,
-   "dif_media_misma_exposicion": -5.02,
+   "dif_media_examen": -24.74,
+   "dif_media_misma_exposicion": -5.03,
    "operaciones_medias_anio": 6.6,
    "aprueban": 1
   },
   "Analista de rebote (1 día)": {
    "variantes": 9,
-   "dif_media_examen": -40.59,
-   "dif_media_misma_exposicion": -8.86,
+   "dif_media_examen": -40.6,
+   "dif_media_misma_exposicion": -8.85,
    "operaciones_medias_anio": 9.6,
    "aprueban": 0
   },
   "Analista de volatilidad (1 día)": {
    "variantes": 8,
-   "dif_media_examen": -20.21,
-   "dif_media_misma_exposicion": -4.57,
+   "dif_media_examen": -20.24,
+   "dif_media_misma_exposicion": -4.59,
    "operaciones_medias_anio": 11.1,
    "aprueban": 0
   },
   "Analista de salidas (1 día)": {
    "variantes": 8,
-   "dif_media_examen": -34.07,
-   "dif_media_misma_exposicion": -7.13,
+   "dif_media_examen": -34.1,
+   "dif_media_misma_exposicion": -7.14,
    "operaciones_medias_anio": 19.6,
    "aprueban": 0
   },
   "Analista de fuerza relativa (1 día)": {
    "variantes": 6,
-   "dif_media_examen": -34.57,
-   "dif_media_misma_exposicion": -10.93,
+   "dif_media_examen": -34.62,
+   "dif_media_misma_exposicion": -10.97,
    "operaciones_medias_anio": 14.5,
    "aprueban": 0
   },
   "Analista de tendencia (6 h)": {
    "variantes": 35,
-   "dif_media_examen": -27.06,
-   "dif_media_misma_exposicion": -13.42,
+   "dif_media_examen": -27.07,
+   "dif_media_misma_exposicion": -13.47,
    "operaciones_medias_anio": 43.0,
    "aprueban": 0
   },
   "Analista de filtros (6 h)": {
    "variantes": 35,
-   "dif_media_examen": -23.66,
+   "dif_media_examen": -23.63,
    "dif_media_misma_exposicion": -2.47,
-   "operaciones_medias_anio": 28.8,
+   "operaciones_medias_anio": 28.9,
    "aprueban": 2
   },
   "Analista de rebote (6 h)": {
    "variantes": 9,
-   "dif_media_examen": -47.54,
-   "dif_media_misma_exposicion": -15.76,
+   "dif_media_examen": -47.5,
+   "dif_media_misma_exposicion": -15.75,
    "operaciones_medias_anio": 29.1,
    "aprueban": 0
   },
   "Analista de volatilidad (6 h)": {
    "variantes": 8,
-   "dif_media_examen": -34.02,
-   "dif_media_misma_exposicion": -16.52,
+   "dif_media_examen": -34.04,
+   "dif_media_misma_exposicion": -16.57,
    "operaciones_medias_anio": 39.1,
    "aprueban": 0
   },
   "Analista de salidas (6 h)": {
    "variantes": 8,
-   "dif_media_examen": -44.15,
-   "dif_media_misma_exposicion": -15.82,
+   "dif_media_examen": -44.17,
+   "dif_media_misma_exposicion": -15.87,
    "operaciones_medias_anio": 58.0,
    "aprueban": 0
   },
   "Analista de fuerza relativa (6 h)": {
    "variantes": 6,
-   "dif_media_examen": -42.38,
-   "dif_media_misma_exposicion": -15.06,
+   "dif_media_examen": -42.42,
+   "dif_media_misma_exposicion": -15.14,
    "operaciones_medias_anio": 43.7,
    "aprueban": 0
   }
@@ -221,11 +221,11 @@
    "nombre": "Ruptura 40/20 + filtro (1 día)",
    "train_dif": -10.35,
    "test_res": 20.84,
-   "test_dif": -15.96,
-   "test_dif_expo": 2.5,
+   "test_dif": -15.98,
+   "test_dif_expo": 2.49,
    "ops": 5.09,
    "dd": 41.72,
-   "dd_hold": 67.74,
+   "dd_hold": 67.87,
    "ok": 5,
    "total": 8,
    "elegida": 2,
@@ -296,8 +296,8 @@
      "pasa": true,
      "ok": 7,
      "series": 11,
-     "test_res": 0.62,
-     "test_dif_expo": 3.82
+     "test_res": 0.64,
+     "test_dif_expo": 3.74
     }
    ]
   },
@@ -305,10 +305,10 @@
    "analista": "Analista de filtros",
    "nombre": "Cruce 10/80 + filtro (6 h)",
    "train_dif": -10.34,
-   "test_res": 25.28,
-   "test_dif": -11.96,
-   "test_dif_expo": 8.95,
-   "ops": 13.19,
+   "test_res": 25.32,
+   "test_dif": -11.89,
+   "test_dif_expo": 8.97,
+   "ops": 13.17,
    "dd": 38.03,
    "dd_hold": 70.43,
    "ok": 5,
@@ -381,8 +381,8 @@
      "pasa": true,
      "ok": 9,
      "series": 11,
-     "test_res": 0.62,
-     "test_dif_expo": 4.93
+     "test_res": 0.93,
+     "test_dif_expo": 5.09
     }
    ]
   },
@@ -390,10 +390,10 @@
    "analista": "Analista de filtros",
    "nombre": "Ruptura 40/20 + filtro (6 h)",
    "train_dif": -15.03,
-   "test_res": 21.72,
-   "test_dif": -15.51,
-   "test_dif_expo": 5.11,
-   "ops": 21.74,
+   "test_res": 21.76,
+   "test_dif": -15.44,
+   "test_dif_expo": 5.14,
+   "ops": 21.72,
    "dd": 40.7,
    "dd_hold": 71.96,
    "ok": 5,
@@ -466,8 +466,8 @@
      "pasa": true,
      "ok": 7,
      "series": 11,
-     "test_res": -3.75,
-     "test_dif_expo": 0.72
+     "test_res": -3.44,
+     "test_dif_expo": 0.96
     }
    ]
   }
@@ -477,9 +477,9 @@
    "analista": "Analista de tendencia",
    "nombre": "Momentum 24 velas ±0.8 % (1 día)",
    "train_dif": -0.2,
-   "test_res": 31.92,
-   "test_dif": -4.88,
-   "test_dif_expo": 5.05,
+   "test_res": 31.9,
+   "test_dif": -4.93,
+   "test_dif_expo": 5.0,
    "ops": 12.87,
    "dd": 50.65,
    "dd_hold": 68.49,
@@ -552,8 +552,8 @@
      "pasa": false,
      "ok": 5,
      "series": 11,
-     "test_res": -7.85,
-     "test_dif_expo": -0.86
+     "test_res": -8.0,
+     "test_dif_expo": -1.25
     }
    ]
   },
@@ -562,8 +562,8 @@
    "nombre": "Cruce 15/20 (1 día)",
    "train_dif": -1.0,
    "test_res": 30.97,
-   "test_dif": -5.83,
-   "test_dif_expo": 8.98,
+   "test_dif": -5.85,
+   "test_dif_expo": 8.94,
    "ops": 16.79,
    "dd": 50.04,
    "dd_hold": 65.72,
@@ -636,8 +636,8 @@
      "pasa": false,
      "ok": 6,
      "series": 11,
-     "test_res": -4.52,
-     "test_dif_expo": 3.08
+     "test_res": -4.5,
+     "test_dif_expo": 2.81
     }
    ]
   },
@@ -645,9 +645,9 @@
    "analista": "Analista de tendencia",
    "nombre": "Momentum 24 velas ±2.0 % (1 día)",
    "train_dif": -1.16,
-   "test_res": 32.12,
-   "test_dif": -4.68,
-   "test_dif_expo": 4.55,
+   "test_res": 32.11,
+   "test_dif": -4.71,
+   "test_dif_expo": 4.52,
    "ops": 7.47,
    "dd": 47.74,
    "dd_hold": 69.21,
@@ -720,8 +720,8 @@
      "pasa": false,
      "ok": 5,
      "series": 11,
-     "test_res": -7.88,
-     "test_dif_expo": -0.79
+     "test_res": -7.89,
+     "test_dif_expo": -1.05
     }
    ]
   },
@@ -729,9 +729,9 @@
    "analista": "Analista de tendencia",
    "nombre": "Cruce 3/30 (1 día)",
    "train_dif": -2.3,
-   "test_res": 30.61,
-   "test_dif": -6.19,
-   "test_dif_expo": 4.91,
+   "test_res": 30.62,
+   "test_dif": -6.2,
+   "test_dif_expo": 4.88,
    "ops": 15.6,
    "dd": 45.36,
    "dd_hold": 67.91,
@@ -804,8 +804,8 @@
      "pasa": false,
      "ok": 6,
      "series": 11,
-     "test_res": -6.43,
-     "test_dif_expo": 1.03
+     "test_res": -6.36,
+     "test_dif_expo": 0.83
     }
    ]
   },
@@ -813,9 +813,9 @@
    "analista": "Analista de tendencia",
    "nombre": "Momentum 24 velas ±1.2 % (1 día)",
    "train_dif": -2.49,
-   "test_res": 30.88,
-   "test_dif": -5.92,
-   "test_dif_expo": 4.38,
+   "test_res": 30.87,
+   "test_dif": -5.95,
+   "test_dif_expo": 4.34,
    "ops": 10.02,
    "dd": 47.27,
    "dd_hold": 69.21,
@@ -886,10 +886,10 @@
     {
      "anio": 2026,
      "pasa": false,
-     "ok": 3,
+     "ok": 4,
      "series": 11,
-     "test_res": -8.79,
-     "test_dif_expo": -1.65
+     "test_res": -8.86,
+     "test_dif_expo": -1.94
     }
    ]
   },
@@ -898,8 +898,8 @@
    "nombre": "Ruptura 40/20 (1 día)",
    "train_dif": -3.56,
    "test_res": 27.53,
-   "test_dif": -9.27,
-   "test_dif_expo": 4.9,
+   "test_dif": -9.29,
+   "test_dif_expo": 4.89,
    "ops": 6.08,
    "dd": 44.34,
    "dd_hold": 67.02,
@@ -972,8 +972,8 @@
      "pasa": false,
      "ok": 2,
      "series": 11,
-     "test_res": -10.11,
-     "test_dif_expo": -5.8
+     "test_res": -10.08,
+     "test_dif_expo": -5.89
     }
    ]
   },
@@ -982,8 +982,8 @@
    "nombre": "Cruce 10/30 (1 día)",
    "train_dif": -4.5,
    "test_res": 26.88,
-   "test_dif": -9.92,
-   "test_dif_expo": 1.49,
+   "test_dif": -9.94,
+   "test_dif_expo": 1.47,
    "ops": 10.78,
    "dd": 48.46,
    "dd_hold": 67.5,
@@ -1056,8 +1056,8 @@
      "pasa": false,
      "ok": 4,
      "series": 11,
-     "test_res": -10.36,
-     "test_dif_expo": -5.04
+     "test_res": -10.34,
+     "test_dif_expo": -5.21
     }
    ]
   },
@@ -1066,9 +1066,9 @@
    "nombre": "Cruce 3/20 (1 día)",
    "train_dif": -4.55,
    "test_res": 28.47,
-   "test_dif": -8.33,
-   "test_dif_expo": 2.65,
-   "ops": 21.03,
+   "test_dif": -8.35,
+   "test_dif_expo": 2.63,
+   "ops": 21.0,
    "dd": 46.23,
    "dd_hold": 67.88,
    "ok": 3,
@@ -1140,8 +1140,8 @@
      "pasa": true,
      "ok": 7,
      "series": 11,
-     "test_res": -5.55,
-     "test_dif_expo": 1.53
+     "test_res": -5.56,
+     "test_dif_expo": 1.32
     }
    ]
   },
@@ -1150,8 +1150,8 @@
    "nombre": "Cruce 10/50 (1 día)",
    "train_dif": -5.11,
    "test_res": 26.58,
-   "test_dif": -10.22,
-   "test_dif_expo": 0.98,
+   "test_dif": -10.24,
+   "test_dif_expo": 0.96,
    "ops": 7.64,
    "dd": 48.34,
    "dd_hold": 68.66,
@@ -1224,8 +1224,8 @@
      "pasa": false,
      "ok": 2,
      "series": 11,
-     "test_res": -12.53,
-     "test_dif_expo": -7.3
+     "test_res": -12.54,
+     "test_dif_expo": -7.45
     }
    ]
   },
@@ -1234,8 +1234,8 @@
    "nombre": "Cruce 8/50 (1 día)",
    "train_dif": -5.44,
    "test_res": 25.64,
-   "test_dif": -11.16,
-   "test_dif_expo": -0.03,
+   "test_dif": -11.18,
+   "test_dif_expo": -0.06,
    "ops": 8.17,
    "dd": 48.26,
    "dd_hold": 68.66,
@@ -1308,8 +1308,8 @@
      "pasa": false,
      "ok": 2,
      "series": 11,
-     "test_res": -12.3,
-     "test_dif_expo": -7.25
+     "test_res": -12.33,
+     "test_dif_expo": -7.52
     }
    ]
   },
@@ -1317,8 +1317,8 @@
    "analista": "Analista de tendencia",
    "nombre": "Cruce 5/50 (1 día)",
    "train_dif": -5.5,
-   "test_res": 25.87,
-   "test_dif": -10.93,
+   "test_res": 25.88,
+   "test_dif": -10.95,
    "test_dif_expo": -0.15,
    "ops": 8.89,
    "dd": 45.51,
@@ -1392,8 +1392,8 @@
      "pasa": false,
      "ok": 2,
      "series": 11,
-     "test_res": -11.35,
-     "test_dif_expo": -7.41
+     "test_res": -11.33,
+     "test_dif_expo": -7.44
     }
    ]
   },
@@ -1402,8 +1402,8 @@
    "nombre": "Cruce 3/50 (1 día)",
    "train_dif": -5.67,
    "test_res": 27.92,
-   "test_dif": -8.88,
-   "test_dif_expo": 2.04,
+   "test_dif": -8.9,
+   "test_dif_expo": 2.02,
    "ops": 11.4,
    "dd": 47.29,
    "dd_hold": 68.35,
@@ -1476,8 +1476,8 @@
      "pasa": false,
      "ok": 3,
      "series": 11,
-     "test_res": -11.16,
-     "test_dif_expo": -6.49
+     "test_res": -11.14,
+     "test_dif_expo": -6.58
     }
    ]
   },
@@ -1485,9 +1485,9 @@
    "analista": "Analista de tendencia",
    "nombre": "Cruce 8/80 (6 h)",
    "train_dif": -3.96,
-   "test_res": 28.86,
-   "test_dif": -8.37,
-   "test_dif_expo": 3.77,
+   "test_res": 28.85,
+   "test_dif": -8.36,
+   "test_dif_expo": 3.76,
    "ops": 23.42,
    "dd": 47.12,
    "dd_hold": 68.27,
@@ -1560,8 +1560,8 @@
      "pasa": false,
      "ok": 5,
      "series": 11,
-     "test_res": -8.48,
-     "test_dif_expo": -2.98
+     "test_res": -8.57,
+     "test_dif_expo": -3.06
     }
    ]
   },
@@ -1570,10 +1570,10 @@
    "nombre": "Cruce 10/80 (6 h)",
    "train_dif": -7.27,
    "test_res": 27.81,
-   "test_dif": -9.42,
-   "test_dif_expo": 2.8,
+   "test_dif": -9.4,
+   "test_dif_expo": 2.79,
    "ops": 21.92,
-   "dd": 46.22,
+   "dd": 46.29,
    "dd_hold": 69.05,
    "ok": 2,
    "total": 8,
@@ -1644,8 +1644,8 @@
      "pasa": false,
      "ok": 6,
      "series": 11,
-     "test_res": -6.64,
-     "test_dif_expo": -0.65
+     "test_res": -6.68,
+     "test_dif_expo": -0.71
     }
    ]
   },
@@ -1653,10 +1653,10 @@
    "analista": "Analista de filtros",
    "nombre": "Cruce 10/80 + filtro (6 h)",
    "train_dif": -10.34,
-   "test_res": 25.28,
-   "test_dif": -11.96,
-   "test_dif_expo": 8.95,
-   "ops": 13.19,
+   "test_res": 25.32,
+   "test_dif": -11.89,
+   "test_dif_expo": 8.97,
+   "ops": 13.17,
    "dd": 38.03,
    "dd_hold": 70.43,
    "ok": 5,
@@ -1729,8 +1729,8 @@
      "pasa": true,
      "ok": 9,
      "series": 11,
-     "test_res": 0.62,
-     "test_dif_expo": 4.93
+     "test_res": 0.93,
+     "test_dif_expo": 5.09
     }
    ]
   },
@@ -1739,9 +1739,9 @@
    "nombre": "Cruce 20/80 (6 h)",
    "train_dif": -10.56,
    "test_res": 24.07,
-   "test_dif": -13.16,
+   "test_dif": -13.14,
    "test_dif_expo": -0.76,
-   "ops": 16.08,
+   "ops": 16.09,
    "dd": 48.83,
    "dd_hold": 69.5,
    "ok": 2,
@@ -1813,8 +1813,8 @@
      "pasa": true,
      "ok": 7,
      "series": 11,
-     "test_res": -2.32,
-     "test_dif_expo": 4.38
+     "test_res": -2.35,
+     "test_dif_expo": 4.32
     }
    ]
   },
@@ -1822,12 +1822,12 @@
    "analista": "Analista de tendencia",
    "nombre": "Cruce 15/80 (6 h)",
    "train_dif": -11.36,
-   "test_res": 25.0,
-   "test_dif": -12.24,
-   "test_dif_expo": 1.48,
+   "test_res": 24.99,
+   "test_dif": -12.22,
+   "test_dif_expo": 1.47,
    "ops": 17.66,
    "dd": 46.97,
-   "dd_hold": 69.08,
+   "dd_hold": 69.09,
    "ok": 2,
    "total": 8,
    "elegida": 2,
@@ -1897,8 +1897,8 @@
      "pasa": false,
      "ok": 6,
      "series": 11,
-     "test_res": -2.79,
-     "test_dif_expo": 3.97
+     "test_res": -2.83,
+     "test_dif_expo": 3.9
     }
    ]
   },
@@ -1906,10 +1906,10 @@
    "analista": "Analista de tendencia",
    "nombre": "Cruce 5/80 (6 h)",
    "train_dif": -12.28,
-   "test_res": 21.78,
-   "test_dif": -15.46,
-   "test_dif_expo": -3.0,
-   "ops": 27.37,
+   "test_res": 21.77,
+   "test_dif": -15.44,
+   "test_dif_expo": -3.02,
+   "ops": 27.33,
    "dd": 48.64,
    "dd_hold": 68.36,
    "ok": 2,
@@ -1981,8 +1981,8 @@
      "pasa": false,
      "ok": 5,
      "series": 11,
-     "test_res": -7.94,
-     "test_dif_expo": -2.59
+     "test_res": -7.97,
+     "test_dif_expo": -2.74
     }
    ]
   },
@@ -1991,8 +1991,8 @@
    "nombre": "Momentum 24 velas ±1.2 % + filtro (6 h)",
    "train_dif": -12.29,
    "test_res": 21.68,
-   "test_dif": -15.56,
-   "test_dif_expo": 1.39,
+   "test_dif": -15.53,
+   "test_dif_expo": 1.38,
    "ops": 27.31,
    "dd": 41.66,
    "dd_hold": 70.15,
@@ -2065,8 +2065,8 @@
      "pasa": false,
      "ok": 5,
      "series": 11,
-     "test_res": -7.02,
-     "test_dif_expo": -2.62
+     "test_res": -7.03,
+     "test_dif_expo": -2.68
     }
    ]
   },
@@ -2074,10 +2074,10 @@
    "analista": "Analista de filtros",
    "nombre": "Cruce 8/80 + filtro (6 h)",
    "train_dif": -12.39,
-   "test_res": 21.17,
+   "test_res": 21.14,
    "test_dif": -16.07,
-   "test_dif_expo": 6.29,
-   "ops": 13.65,
+   "test_dif_expo": 6.26,
+   "ops": 13.67,
    "dd": 40.06,
    "dd_hold": 70.51,
    "ok": 4,
@@ -2149,8 +2149,8 @@
      "pasa": true,
      "ok": 8,
      "series": 11,
-     "test_res": 3.57,
-     "test_dif_expo": 7.73
+     "test_res": 3.38,
+     "test_dif_expo": 7.5
     }
    ]
   },
@@ -2158,11 +2158,11 @@
    "analista": "Analista de filtros",
    "nombre": "Cruce 20/50 + filtro (6 h)",
    "train_dif": -12.93,
-   "test_res": 23.37,
-   "test_dif": -13.86,
-   "test_dif_expo": 5.26,
+   "test_res": 23.36,
+   "test_dif": -13.85,
+   "test_dif_expo": 5.24,
    "ops": 14.79,
-   "dd": 39.74,
+   "dd": 39.72,
    "dd_hold": 71.32,
    "ok": 3,
    "total": 8,
@@ -2233,8 +2233,8 @@
      "pasa": false,
      "ok": 5,
      "series": 11,
-     "test_res": -2.55,
-     "test_dif_expo": 1.11
+     "test_res": -2.69,
+     "test_dif_expo": 0.92
     }
    ]
   },
@@ -2243,7 +2243,7 @@
    "nombre": "Momentum 24 velas ±0.8 % + filtro (6 h)",
    "train_dif": -13.63,
    "test_res": 19.59,
-   "test_dif": -17.64,
+   "test_dif": -17.62,
    "test_dif_expo": -0.54,
    "ops": 33.53,
    "dd": 43.77,
@@ -2317,8 +2317,8 @@
      "pasa": false,
      "ok": 5,
      "series": 11,
-     "test_res": -5.89,
-     "test_dif_expo": -1.46
+     "test_res": -5.88,
+     "test_dif_expo": -1.51
     }
    ]
   },
@@ -2327,10 +2327,10 @@
    "nombre": "Cruce 20/80 + filtro (6 h)",
    "train_dif": -13.83,
    "test_res": 21.25,
-   "test_dif": -15.98,
+   "test_dif": -15.95,
    "test_dif_expo": 5.22,
    "ops": 10.02,
-   "dd": 39.52,
+   "dd": 39.53,
    "dd_hold": 71.08,
    "ok": 4,
    "total": 8,
@@ -2401,8 +2401,8 @@
      "pasa": true,
      "ok": 7,
      "series": 11,
-     "test_res": -0.15,
-     "test_dif_expo": 3.76
+     "test_res": -0.13,
+     "test_dif_expo": 3.71
     }
    ]
   },
@@ -2410,9 +2410,9 @@
    "analista": "Analista de filtros",
    "nombre": "Cruce 15/80 + filtro (6 h)",
    "train_dif": -13.94,
-   "test_res": 22.17,
-   "test_dif": -15.07,
-   "test_dif_expo": 8.21,
+   "test_res": 22.16,
+   "test_dif": -15.05,
+   "test_dif_expo": 8.2,
    "ops": 10.37,
    "dd": 39.79,
    "dd_hold": 70.43,
@@ -2485,8 +2485,8 @@
      "pasa": true,
      "ok": 7,
      "series": 11,
-     "test_res": 3.94,
-     "test_dif_expo": 8.41
+     "test_res": 3.87,
+     "test_dif_expo": 8.3
     }
    ]
   }

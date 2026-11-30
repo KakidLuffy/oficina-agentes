@@ -1,6 +1,6 @@
 # Laboratorio de estrategias (v2)
 
-Actualizado: 2026-11-23T16:14:27Z · datos: Coinbase · 22 series (BTC 1 día, BTC 6 h, ETH 1 día, ETH 6 h, SOL 1 día, SOL 6 h, XRP 1 día, XRP 6 h, ADA 1 día, ADA 6 h, DOGE 1 día, DOGE 6 h, LINK 1 día, LINK 6 h, DOT 1 día, DOT 6 h, LTC 1 día, LTC 6 h, AVAX 1 día, AVAX 6 h, ATOM 1 día, ATOM 6 h)
+Actualizado: 2026-11-30T17:12:32Z · datos: Coinbase · 22 series (BTC 1 día, BTC 6 h, ETH 1 día, ETH 6 h, SOL 1 día, SOL 6 h, XRP 1 día, XRP 6 h, ADA 1 día, ADA 6 h, DOGE 1 día, DOGE 6 h, LINK 1 día, LINK 6 h, DOT 1 día, DOT 6 h, LTC 1 día, LTC 6 h, AVAX 1 día, AVAX 6 h, ATOM 1 día, ATOM 6 h)
 
 Sin datos suficientes: TRX 1 día, TRX 6 h.
 
@@ -16,18 +16,18 @@ Las mejores en el entrenamiento (medias por año de examen, en € sobre 50 € 
 
 | Variante | Analista | Dif. entreno vs mantener | Resultado examen | Examen vs mantener | Examen vs misma exposición | Caída máx. / mantener | Op./año | Años aprobados | Candidata |
 |---|---|---:|---:|---:|---:|---:|---:|---:|:-:|
-| Momentum 24 velas ±0.8 % | Analista de tendencia | -0.20 | +31.92 | -4.88 | +5.05 | 51 % / 68 % | 13 | 2/8 | ✘ |
-| Cruce 15/20 | Analista de tendencia | -1.00 | +30.97 | -5.83 | +8.98 | 50 % / 66 % | 17 | 2/8 | ✘ |
-| Momentum 24 velas ±2.0 % | Analista de tendencia | -1.16 | +32.12 | -4.68 | +4.55 | 48 % / 69 % | 7 | 2/8 | ✘ |
-| Cruce 3/30 | Analista de tendencia | -2.30 | +30.61 | -6.19 | +4.91 | 45 % / 68 % | 16 | 3/8 | ✘ |
-| Momentum 24 velas ±1.2 % | Analista de tendencia | -2.49 | +30.88 | -5.92 | +4.38 | 47 % / 69 % | 10 | 2/8 | ✘ |
-| Ruptura 40/20 | Analista de tendencia | -3.56 | +27.53 | -9.27 | +4.90 | 44 % / 67 % | 6 | 4/8 | ✘ |
-| Cruce 10/30 | Analista de tendencia | -4.50 | +26.88 | -9.92 | +1.49 | 48 % / 67 % | 11 | 2/8 | ✘ |
-| Cruce 3/20 | Analista de tendencia | -4.55 | +28.47 | -8.33 | +2.65 | 46 % / 68 % | 21 | 3/8 | ✘ |
-| Cruce 10/50 | Analista de tendencia | -5.11 | +26.58 | -10.22 | +0.98 | 48 % / 69 % | 8 | 3/8 | ✘ |
-| Cruce 8/50 | Analista de tendencia | -5.44 | +25.64 | -11.16 | -0.03 | 48 % / 69 % | 8 | 3/8 | ✘ |
-| Cruce 5/50 | Analista de tendencia | -5.50 | +25.87 | -10.93 | -0.15 | 46 % / 68 % | 9 | 3/8 | ✘ |
-| Cruce 3/50 | Analista de tendencia | -5.67 | +27.92 | -8.88 | +2.04 | 47 % / 68 % | 11 | 3/8 | ✘ |
+| Momentum 24 velas ±0.8 % | Analista de tendencia | -0.20 | +31.90 | -4.93 | +5.00 | 51 % / 68 % | 13 | 2/8 | ✘ |
+| Cruce 15/20 | Analista de tendencia | -1.00 | +30.97 | -5.85 | +8.94 | 50 % / 66 % | 17 | 2/8 | ✘ |
+| Momentum 24 velas ±2.0 % | Analista de tendencia | -1.16 | +32.11 | -4.71 | +4.52 | 48 % / 69 % | 7 | 2/8 | ✘ |
+| Cruce 3/30 | Analista de tendencia | -2.30 | +30.62 | -6.20 | +4.88 | 45 % / 68 % | 16 | 3/8 | ✘ |
+| Momentum 24 velas ±1.2 % | Analista de tendencia | -2.49 | +30.87 | -5.95 | +4.34 | 47 % / 69 % | 10 | 2/8 | ✘ |
+| Ruptura 40/20 | Analista de tendencia | -3.56 | +27.53 | -9.29 | +4.89 | 44 % / 67 % | 6 | 4/8 | ✘ |
+| Cruce 10/30 | Analista de tendencia | -4.50 | +26.88 | -9.94 | +1.47 | 48 % / 67 % | 11 | 2/8 | ✘ |
+| Cruce 3/20 | Analista de tendencia | -4.55 | +28.47 | -8.35 | +2.63 | 46 % / 68 % | 21 | 3/8 | ✘ |
+| Cruce 10/50 | Analista de tendencia | -5.11 | +26.58 | -10.24 | +0.96 | 48 % / 69 % | 8 | 3/8 | ✘ |
+| Cruce 8/50 | Analista de tendencia | -5.44 | +25.64 | -11.18 | -0.06 | 48 % / 69 % | 8 | 3/8 | ✘ |
+| Cruce 5/50 | Analista de tendencia | -5.50 | +25.88 | -10.95 | -0.15 | 46 % / 68 % | 9 | 3/8 | ✘ |
+| Cruce 3/50 | Analista de tendencia | -5.67 | +27.92 | -8.90 | +2.02 | 47 % / 68 % | 11 | 3/8 | ✘ |
 
 Candidatas, año a año (✔ = aprueba ese año). «Idea»: candidatas casi iguales (correlación > 0.7) cuentan como una sola:
 
@@ -43,41 +43,41 @@ Las mejores en el entrenamiento (medias por año de examen, en € sobre 50 € 
 
 | Variante | Analista | Dif. entreno vs mantener | Resultado examen | Examen vs mantener | Examen vs misma exposición | Caída máx. / mantener | Op./año | Años aprobados | Candidata |
 |---|---|---:|---:|---:|---:|---:|---:|---:|:-:|
-| Cruce 8/80 | Analista de tendencia | -3.96 | +28.86 | -8.37 | +3.77 | 47 % / 68 % | 23 | 2/8 | ✘ |
-| Cruce 10/80 | Analista de tendencia | -7.27 | +27.81 | -9.42 | +2.80 | 46 % / 69 % | 22 | 2/8 | ✘ |
-| Cruce 10/80 + filtro | Analista de filtros | -10.34 | +25.28 | -11.96 | +8.95 | 38 % / 70 % | 13 | 5/8 | ✔ |
-| Cruce 20/80 | Analista de tendencia | -10.56 | +24.07 | -13.16 | -0.76 | 49 % / 70 % | 16 | 2/8 | ✘ |
-| Cruce 15/80 | Analista de tendencia | -11.36 | +25.00 | -12.24 | +1.48 | 47 % / 69 % | 18 | 2/8 | ✘ |
-| Cruce 5/80 | Analista de tendencia | -12.28 | +21.78 | -15.46 | -3.00 | 49 % / 68 % | 27 | 2/8 | ✘ |
-| Momentum 24 velas ±1.2 % + filtro | Analista de filtros | -12.29 | +21.68 | -15.56 | +1.39 | 42 % / 70 % | 27 | 3/8 | ✘ |
-| Cruce 8/80 + filtro | Analista de filtros | -12.39 | +21.17 | -16.07 | +6.29 | 40 % / 71 % | 14 | 4/8 | ✘ |
-| Cruce 20/50 + filtro | Analista de filtros | -12.93 | +23.37 | -13.86 | +5.26 | 40 % / 71 % | 15 | 3/8 | ✘ |
-| Momentum 24 velas ±0.8 % + filtro | Analista de filtros | -13.63 | +19.59 | -17.64 | -0.54 | 44 % / 70 % | 34 | 1/8 | ✘ |
-| Cruce 20/80 + filtro | Analista de filtros | -13.83 | +21.25 | -15.98 | +5.22 | 40 % / 71 % | 10 | 4/8 | ✘ |
-| Cruce 15/80 + filtro | Analista de filtros | -13.94 | +22.17 | -15.07 | +8.21 | 40 % / 70 % | 10 | 4/8 | ✘ |
+| Cruce 8/80 | Analista de tendencia | -3.96 | +28.85 | -8.36 | +3.76 | 47 % / 68 % | 23 | 2/8 | ✘ |
+| Cruce 10/80 | Analista de tendencia | -7.27 | +27.81 | -9.40 | +2.79 | 46 % / 69 % | 22 | 2/8 | ✘ |
+| Cruce 10/80 + filtro | Analista de filtros | -10.34 | +25.32 | -11.89 | +8.97 | 38 % / 70 % | 13 | 5/8 | ✔ |
+| Cruce 20/80 | Analista de tendencia | -10.56 | +24.07 | -13.14 | -0.76 | 49 % / 70 % | 16 | 2/8 | ✘ |
+| Cruce 15/80 | Analista de tendencia | -11.36 | +24.99 | -12.22 | +1.47 | 47 % / 69 % | 18 | 2/8 | ✘ |
+| Cruce 5/80 | Analista de tendencia | -12.28 | +21.77 | -15.44 | -3.02 | 49 % / 68 % | 27 | 2/8 | ✘ |
+| Momentum 24 velas ±1.2 % + filtro | Analista de filtros | -12.29 | +21.68 | -15.53 | +1.38 | 42 % / 70 % | 27 | 3/8 | ✘ |
+| Cruce 8/80 + filtro | Analista de filtros | -12.39 | +21.14 | -16.07 | +6.26 | 40 % / 71 % | 14 | 4/8 | ✘ |
+| Cruce 20/50 + filtro | Analista de filtros | -12.93 | +23.36 | -13.85 | +5.24 | 40 % / 71 % | 15 | 3/8 | ✘ |
+| Momentum 24 velas ±0.8 % + filtro | Analista de filtros | -13.63 | +19.59 | -17.62 | -0.54 | 44 % / 70 % | 34 | 1/8 | ✘ |
+| Cruce 20/80 + filtro | Analista de filtros | -13.83 | +21.25 | -15.95 | +5.22 | 40 % / 71 % | 10 | 4/8 | ✘ |
+| Cruce 15/80 + filtro | Analista de filtros | -13.94 | +22.16 | -15.05 | +8.20 | 40 % / 70 % | 10 | 4/8 | ✘ |
 
 Candidatas, año a año (✔ = aprueba ese año). «Idea»: candidatas casi iguales (correlación > 0.7) cuentan como una sola:
 
 | Variante | Idea | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
 |---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| Cruce 10/80 + filtro | Cruce 10/80 + filtro | ✔ +52.3 | ✔ +56.9 | ✔ +37.3 | ✘ -9.0 | ✘ +34.4 | ✔ +44.1 | ✘ -14.4 | ✔ +0.6 |
-| Ruptura 40/20 + filtro | Ruptura 40/20 + filtro | ✔ +17.1 | ✔ +59.7 | ✔ +60.1 | ✘ -14.3 | ✘ +42.0 | ✔ +21.4 | ✘ -8.4 | ✔ -3.8 |
+| Cruce 10/80 + filtro | Cruce 10/80 + filtro | ✔ +52.3 | ✔ +56.9 | ✔ +37.3 | ✘ -9.0 | ✘ +34.4 | ✔ +44.1 | ✘ -14.4 | ✔ +0.9 |
+| Ruptura 40/20 + filtro | Ruptura 40/20 + filtro | ✔ +17.1 | ✔ +59.7 | ✔ +60.1 | ✘ -14.3 | ✘ +42.0 | ✔ +21.4 | ✘ -8.4 | ✔ -3.4 |
 
 Resultado medio por familia en el examen (por año, tras costes):
 
 | Familia | Variantes | Vs mantener (€) | Vs misma exposición (€) | Op./año | Candidatas |
 |---|---:|---:|---:|---:|---:|
-| Analista de tendencia (1 día) | 35 | -15.41 | -1.73 | 12 | 0 |
-| Analista de filtros (1 día) | 35 | -24.71 | -5.02 | 7 | 1 |
-| Analista de rebote (1 día) | 9 | -40.59 | -8.86 | 10 | 0 |
-| Analista de volatilidad (1 día) | 8 | -20.21 | -4.57 | 11 | 0 |
-| Analista de salidas (1 día) | 8 | -34.07 | -7.13 | 20 | 0 |
-| Analista de fuerza relativa (1 día) | 6 | -34.57 | -10.93 | 14 | 0 |
-| Analista de tendencia (6 h) | 35 | -27.06 | -13.42 | 43 | 0 |
-| Analista de filtros (6 h) | 35 | -23.66 | -2.47 | 29 | 2 |
-| Analista de rebote (6 h) | 9 | -47.54 | -15.76 | 29 | 0 |
-| Analista de volatilidad (6 h) | 8 | -34.02 | -16.52 | 39 | 0 |
-| Analista de salidas (6 h) | 8 | -44.15 | -15.82 | 58 | 0 |
-| Analista de fuerza relativa (6 h) | 6 | -42.38 | -15.06 | 44 | 0 |
+| Analista de tendencia (1 día) | 35 | -15.44 | -1.75 | 12 | 0 |
+| Analista de filtros (1 día) | 35 | -24.74 | -5.03 | 7 | 1 |
+| Analista de rebote (1 día) | 9 | -40.60 | -8.85 | 10 | 0 |
+| Analista de volatilidad (1 día) | 8 | -20.24 | -4.59 | 11 | 0 |
+| Analista de salidas (1 día) | 8 | -34.10 | -7.14 | 20 | 0 |
+| Analista de fuerza relativa (1 día) | 6 | -34.62 | -10.97 | 14 | 0 |
+| Analista de tendencia (6 h) | 35 | -27.07 | -13.47 | 43 | 0 |
+| Analista de filtros (6 h) | 35 | -23.63 | -2.47 | 29 | 2 |
+| Analista de rebote (6 h) | 9 | -47.50 | -15.75 | 29 | 0 |
+| Analista de volatilidad (6 h) | 8 | -34.04 | -16.57 | 39 | 0 |
+| Analista de salidas (6 h) | 8 | -44.17 | -15.87 | 58 | 0 |
+| Analista de fuerza relativa (6 h) | 6 | -42.42 | -15.14 | 44 | 0 |
 
 «Misma exposición»: si una variante estuvo dentro el 30 % del tiempo, se compara con el 30 % del resultado de comprar y mantener. Las candidatas NO operan solas: solo se proponen. Probar tantas variantes hace que algunas salgan bien por azar, y el historial pasado no garantiza el futuro. Antes de confiar, deben registrarse como hipótesis en CRITERIOS.md y aguantar semanas en simulación.
