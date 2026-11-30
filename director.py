@@ -130,6 +130,31 @@ def lineas_diagnostico(diag):
     return out
 
 
+UMBRAL_AZAR = 0.995   # CRITERIOS §8.3: 95 % entre 10 comparaciones
+
+
+def juzgar(fila):
+    """Veredicto único de CRITERIOS §8.3 con la fila del diagnóstico. None si aún no se puede juzgar."""
+    p = ((fila or {}).get("azar") or {}).get("percentil")
+    if p is None or "efecto_senal" not in fila:
+        return None
+    motivos = []
+    if p < UMBRAL_AZAR:
+        motivos.append(f"azar {p * 100:.1f} % < 99,5 %")
+    if fila["efecto_senal"] <= 0:
+        motivos.append("efecto de la señal " + euros(fila["efecto_senal"], True))
+    if fila["resultado"] <= 0:
+        motivos.append("no gana dinero (" + euros(fila["resultado"], True) + ")")
+    return {"veredicto": "NO PASA" if motivos else "PASA", "percentil": round(p, 4),
+            "efecto_senal": fila["efecto_senal"], "resultado": fila["resultado"],
+            "cierres": fila.get("cerradas"), "motivos": motivos}
+
+
+def texto_veredicto(v):
+    base = f"{v['veredicto']} (azar {v['percentil'] * 100:.1f} %, señal {euros(v['efecto_senal'], True)}, resultado {euros(v['resultado'], True)})"
+    return base + (f", el {v['fecha'][:10]}" if v.get("fecha") else "")
+
+
 def revisar(estado, hist, ops, precios, ag, ref):
     """El revisor: devuelve una lista de problemas {nivel, texto}. Nivel: error | aviso."""
     p = []
@@ -223,6 +248,17 @@ def main():
         problemas.append({"nivel": "aviso", "texto": "El diagnóstico de la señal (diagnostico.json) falta o lleva más de 6 h sin actualizarse."})
     elif diag and diag.get("fallos_precios"):
         problemas.append({"nivel": "aviso", "texto": "El diagnóstico no pudo descargar precios nuevos de Kraken y usó los guardados."})
+    # CRITERIOS §8.3: un solo veredicto por agente, la primera vez que es evaluable y hay diagnóstico; nunca se recalcula
+    veredictos = dict(prev.get("veredictos", {}))
+    filas = {f["nombre"]: f for f in (diag or {}).get("agentes", [])}
+    for x in ag:
+        if x["evaluable"] and x["nombre"] not in veredictos:
+            v = juzgar(filas.get(x["nombre"]))
+            if v:
+                v["fecha"] = iso(ref)
+                veredictos[x["nombre"]] = v
+                anotar("decision", f"Veredicto de {x['nombre']} (CRITERIOS §8.3): " + texto_veredicto(v)
+                       + (". Motivos: " + "; ".join(v["motivos"]) if v["motivos"] else "") + ".", x["nombre"])
     errores = [p for p in problemas if p["nivel"] == "error"]
     conocidos = {e["texto"] for e in eventos[-30:] if e.get("tipo") == "revision"}
     for p in problemas:
@@ -256,6 +292,10 @@ def main():
             verbo = "pierden menos que" if cesta < START else "van por encima de"
             lineas.append(f"{len(sup_c)} de {len(ag)} agentes {verbo} «Comprar y mantener (cesta)», las monedas del inicio a partes iguales ({euros(cesta)}).")
         lineas += lineas_diagnostico(diag)
+        if veredictos:
+            pasan = [n for n, v in veredictos.items() if v["veredicto"] == "PASA"]
+            lineas.append(f"Veredictos (CRITERIOS §8.3): {len(pasan)} de {len(veredictos)} agentes juzgados pasan"
+                          + (f" ({', '.join(pasan)})" if pasan else "") + ". Pasar no basta para dinero real: haría falta una confirmación de 90 días.")
         costes = sum(num(a["raw"].get("costes")) for a in ag)
         if costes:
             lineas.append("Costes pagados entre todos: " + euros(costes) + ".")
@@ -340,7 +380,8 @@ def main():
         f.write("\n".join(md) + "\n")
 
     # parte
-    progreso = [{"nombre": x["nombre"], "dias": round(x["dias"], 1), "cierres": x["cierres"], "evaluable": x["evaluable"]} for x in ag]
+    progreso = [{"nombre": x["nombre"], "dias": round(x["dias"], 1), "cierres": x["cierres"], "evaluable": x["evaluable"],
+                 "veredicto": veredictos.get(x["nombre"])} for x in ag]
     if errores:
         titular = "Hay un problema con los datos: revisa antes de fiarte de las cifras."
     elif alertas:
@@ -360,14 +401,16 @@ def main():
     pm += ["", "Revisión de datos: " + ("sin errores." if not errores else "CON ERRORES.")]
     pm += [f"- ({p['nivel']}) {p['texto']}" for p in problemas]
     pm += ["", f"Progreso hacia la evaluación ({MIN_DIAS} días y {MIN_CIERRES} cierres):"]
-    pm += [f"- {p['nombre']}: {p['dias']} días, {p['cierres']} cierres{' ✔ evaluable' if p['evaluable'] else ''}" for p in progreso]
+    pm += [f"- {p['nombre']}: {p['dias']} días, {p['cierres']} cierres{' ✔ evaluable' if p['evaluable'] else ''}"
+           + (f" · veredicto: {texto_veredicto(p['veredicto'])}" if p.get("veredicto") else (" · veredicto pendiente del diagnóstico" if p["evaluable"] else ""))
+           for p in progreso]
     if veredicto:
         pm += ["", f"Laboratorio: {str(veredicto).upper()} (ver propuestas.md)."]
     with open(os.path.join(carpeta, "parte_director.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(pm) + "\n")
     with open(os.path.join(carpeta, "director_estado.json"), "w", encoding="utf-8") as f:
         json.dump({"apagados": sorted(ap_now), "evaluables": [x["nombre"] for x in ag if x["evaluable"]],
-                   "lab_generado": (lab or {}).get("generado"), "semanas_candidatas": semanas,
+                   "lab_generado": (lab or {}).get("generado"), "veredictos": veredictos, "semanas_candidatas": semanas,
                    "estado_prop": {c["nombre"]: {"aprobar": "Aprobada", "rechazar": "Rechazada"}.get(estados_user.get(c["nombre"].lower(), ""), "Pendiente")
                                    for c in (lab or {}).get("candidatas", [])}, "actualizado": iso(ref)}, f, ensure_ascii=False, indent=1)
     print("\n".join(pm))

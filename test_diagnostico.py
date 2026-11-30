@@ -123,6 +123,56 @@ class TestDiagnostico(unittest.TestCase):
         viejo = {"generado": "2020-01-01T00:00:00Z"}
         self.assertIsNone(director.diagnostico_fresco(viejo, director.ahora()))
 
+    def test_umbral_de_aprobado_8_3(self):
+        import director
+        bueno = {"resultado": 0.8, "efecto_senal": 0.5, "cerradas": 30, "azar": {"percentil": 0.996}}
+        self.assertEqual(director.juzgar(bueno)["veredicto"], "PASA")
+        for cambio in ({"azar": {"percentil": 0.99}}, {"efecto_senal": -0.01}, {"resultado": -0.01}):
+            f = dict(bueno, **cambio)
+            v = director.juzgar(f)
+            self.assertEqual(v["veredicto"], "NO PASA")
+            self.assertEqual(len(v["motivos"]), 1)
+        self.assertIsNone(director.juzgar({"resultado": 1, "efecto_senal": 1}))   # sin comparación con el azar no se juzga
+
+    def test_veredicto_unico_y_no_se_recalcula(self):
+        import director, shutil
+        dir_ = tempfile.mkdtemp()
+        inicio = "2026-11-01T00:00:00+00:00"
+        est = {"capital_inicial": 10, "inicio": inicio, "precios": {"XBTEUR": 100.0},
+               "agentes": [{"nombre": "A", "efectivo": 9.0, "posiciones": {}, "inicio": inicio, "operaciones": 60}]}
+        json.dump(est, open(os.path.join(dir_, "estado.json"), "w"))
+        with open(os.path.join(dir_, "operaciones.csv"), "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["fecha_utc", "agente", "moneda", "tipo", "precio_eur", "importe_eur", "motivo", "coste_eur"])
+            for i in range(30):
+                w.writerow([f"2026-11-{2 + i % 20:02d}T00:00+00:00", "A", "XBTEUR", "COMPRA", 100, 2, "", 0])
+                w.writerow([f"2026-11-{2 + i % 20:02d}T01:00+00:00", "A", "XBTEUR", "VENTA", 100, 2, "", 0])
+        ahora = director.ahora().strftime("%Y-%m-%dT%H:%M:%SZ")
+        def diag(p):
+            json.dump({"generado": ahora, "n_azar": 2000, "agentes": [{"nombre": "A", "operaciones": 30, "cerradas": 30,
+                       "resultado": -1.0, "efecto_senal": -0.2, "azar": {"percentil": p}}]}, open(os.path.join(dir_, "diagnostico.json"), "w"))
+        diag(0.40)
+        director_main(dir_)
+        v1 = json.load(open(os.path.join(dir_, "director_estado.json")))["veredictos"]["A"]
+        self.assertEqual(v1["veredicto"], "NO PASA")
+        diag(0.999)                                   # aunque luego mejore, el veredicto no cambia
+        director_main(dir_)
+        v2 = json.load(open(os.path.join(dir_, "director_estado.json")))["veredictos"]["A"]
+        self.assertEqual(v1, v2)
+        self.assertIn("veredicto: NO PASA", open(os.path.join(dir_, "parte_director.md")).read())
+        shutil.rmtree(dir_)
+
+
+def director_main(carpeta):
+    import sys, io, contextlib, director
+    viejo = sys.argv
+    sys.argv = ["director.py", "--datos", carpeta]
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            director.main()
+    finally:
+        sys.argv = viejo
+
 
 if __name__ == "__main__":
     unittest.main()

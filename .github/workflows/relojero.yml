@@ -1,7 +1,7 @@
 name: Relojero (rondas puntuales)
 
 # GitHub retrasa mucho las tareas programadas (rondas cada 2-6 h en vez de cada 30 min). Este flujo se queda
-# despierto casi 6 horas y lanza la ronda de los agentes en los minutos 17 y 47 de cada hora. Al terminar se vuelve
+# despierto casi 6 horas y lanza la ronda de los agentes en los minutos 17 y 47 de cada hora, y el director después. Al terminar se vuelve
 # a lanzar a sí mismo. No necesita ningún token: usa el permiso que GitHub da a cada ejecución (que sí puede lanzar
 # flujos con workflow_dispatch). Si la cadena se corta, el horario de abajo lo vuelve a arrancar.
 # Para pararlo: Actions -> Relojero (rondas puntuales) -> ... -> Disable workflow. La ronda normal sigue de respaldo.
@@ -41,6 +41,12 @@ jobs:
             gh workflow run agentes.yml --ref main \
               && echo "$(date -u +%H:%M) ronda lanzada" \
               || echo "$(date -u +%H:%M) no se pudo lanzar la ronda (se reintenta en la siguiente)"
+            # El director no arranca solo tras rondas lanzadas por aquí (GitHub no encadena workflow_run en ese caso).
+            # Comparte cola con los agentes («agentes»), así que espera a que la ronda acabe antes de escribir el parte.
+            sleep 90
+            gh workflow run director.yml --ref main \
+              && echo "$(date -u +%H:%M) director lanzado" \
+              || echo "$(date -u +%H:%M) no se pudo lanzar el director"
           done
 
       - name: Volver a lanzarse (cadena)
