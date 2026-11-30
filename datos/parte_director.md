@@ -1,20 +1,20 @@
 # Parte del director
 
-Actualizado: 2026-11-30T10:48:42Z
+Actualizado: 2026-11-30T11:18:40Z
 
 **Hay avisos de riesgo.**
 
-- Fondo de 90,00 € (10,00 € por agente): vale 81,12 € (-8,88 €).
-- Capital total 81,12 € (-8,88 €, -9,87 %).
+- Fondo de 90,00 € (10,00 € por agente): vale 81,13 € (-8,87 €).
+- Capital total 81,13 € (-8,87 €, -9,85 %).
 - Mejor agente: Cruce 10/30 + filtro (+0,00 €) (sin ninguna operación). Peor: Cruce 5/20 (-1,65 €).
 - Ganan dinero 0 de 9 agentes; pierden 7; 2 están igual.
-- 9 de 9 agentes pierden menos que «Comprar y mantener» (8,20 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
-- 9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (8,22 €).
-- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 6 agentes con operaciones. Mejor: Rebote (-0,46 €). Peor: Cruce 5/20 (-1,04 €).
-- Frente a 2000 agentes que entran al azar con las mismas operaciones: 2 de 6 lo hacen mejor que la mitad; el mejor es Rebote rapido (supera al 73 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
+- 9 de 9 agentes pierden menos que «Comprar y mantener» (8,21 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
+- 9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (8,23 €).
+- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 6 agentes con operaciones. Mejor: Rebote (-0,47 €). Peor: Cruce 5/20 (-1,04 €).
+- Frente a 2000 agentes que entran al azar con las mismas operaciones: 3 de 6 lo hacen mejor que la mitad; el mejor es Rebote rapido (supera al 74 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
 - Costes pagados entre todos: 4,67 €.
 - 4 con monedas, 5 en efectivo, 0 apagados.
-- Operaciones en las últimas 24 h: 13.
+- Operaciones en las últimas 24 h: 12.
 
 Avisos:
 - Cruce 10/30 acumula una caída máxima del 14,7 %.
