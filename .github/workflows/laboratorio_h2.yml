@@ -1,0 +1,44 @@
+name: Laboratorio H2 (una sola vez)
+
+# CRITERIOS.md §10: la hipótesis H2 se examina UNA vez. Si ya hay resultado, este flujo se niega a repetirlo.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: laboratorio
+  cancel-in-progress: false
+
+jobs:
+  h2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: No repetir (CRITERIOS §10)
+        run: |
+          if [ -f datos/laboratorio_h2.json ]; then
+            echo "H2 ya se examinó: no se repite. Cualquier cambio sería una hipótesis H3 con su propio registro."
+            exit 1
+          fi
+
+      - name: Pruebas
+        run: python -m unittest test_laboratorio_h2
+
+      - name: Examinar H2 con datos reales de Coinbase
+        run: python laboratorio_h2.py --out datos
+
+      - name: Guardar resultados en el repositorio
+        run: |
+          git config user.name "agentes-bot"
+          git config user.email "agentes-bot@users.noreply.github.com"
+          git add datos/laboratorio_h2.json datos/laboratorio_h2.md
+          git diff --staged --quiet || git commit -m "Resultado del laboratorio H2 (CRITERIOS §10)"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 10; done; exit 1
