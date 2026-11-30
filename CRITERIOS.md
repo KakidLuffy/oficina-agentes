@@ -191,6 +191,48 @@ por suerte, no rechazar una señal buena.
   la misma señal sin retocar, registrada antes aquí, que vuelva a pasar estas tres condiciones. Solo entonces
   se podría plantear dinero real, y solo con una cantidad que se pueda perder entera.
 
+## 9. Regla de parada (registrada el 30-nov-2026, ANTES de cualquier veredicto)
+
+Para que el proyecto no se alargue sin fin añadiendo agentes:
+
+- **9 de febrero de 2027**: si **ningún** agente de la v5 tiene veredicto PASA según §8.3, se da por **cerrada la búsqueda
+  de compraventa a corto plazo con señales técnicas** (cruces, momentum, rebotes, rupturas, en velas de horas o días).
+  No se añaden agentes ni variantes de ese tipo, ni en la oficina ni en la sala abierta.
+- Lo único que puede seguir es la hipótesis H2 (sección 10), y solo si el laboratorio la declara PROMETEDORA.
+- Si H2 tampoco lo es, se cierra el trading activo. El usuario elige entre apagar la oficina o dejarla como simulación
+  de registro, sin agentes nuevos.
+- La sala abierta (§7) es exploratoria: aunque gane en su juicio, no evita esta parada.
+- Cambiar esta regla después de ver veredictos no vale: sería una hipótesis nueva y empezaría de cero.
+
+## 10. Hipótesis H2: tendencia semanal de baja rotación (registrada el 30-nov-2026, ANTES de escribir su código)
+
+Motivo: en la v5 los costes son más de la mitad de las pérdidas. Una señal que decide una vez por semana paga muchos
+menos costes. La literatura sobre cripto da algo de respaldo a la tendencia de varias semanas. Son **solo 2 variantes con
+parámetros fijos**, sin búsqueda de parámetros. Declarado: quien las eligió conoce a grandes rasgos la historia de
+2018–2025, así que puede haber algo de sesgo; por eso el control del azar es estricto.
+
+- **Datos**: velas diarias de Coinbase en EUR desde el inicio de **BTC y ETH**, las dos monedas de los agentes de señales.
+  Cada moneda por separado, con 10 € al empezar.
+- **Decisión cada 7 días** (cada séptima vela diaria). Calentamiento de 30 días.
+- **H2a «Tendencia semanal 28 d»**: estar invertido al 100 % si el precio está por encima del de hace 28 días, y fuera si
+  no.
+- **H2b «Tendencia semanal 28 d + volatilidad»**: la misma señal, pero invirtiendo
+  min(1; 40 % / volatilidad anualizada de los últimos 30 días). Solo se reajusta si el peso cambia 10 puntos o más.
+- **Costes** de la oficina en cada cambio: comisión 0,40 % y deslizamiento 0,05 %, sobre el importe que cambia.
+- **Examen por años naturales** (los que tengan al menos la mitad de sus días). Una moneda aprueba un año si su resultado
+  supera al de mantener con la misma exposición media (como en §4) **y** su caída máxima no supera la de mantener.
+  El año aprueba si aprueban todas las monedas con datos ese año.
+- **Control del azar**: 2.000 estrategias que usan los mismos pesos semanales, pero en un orden barajado al azar
+  (semilla 20261130). Así tienen la misma exposición y casi la misma rotación, pero el momento es aleatorio. Se compara el
+  resultado total de las dos monedas.
+- **PROMETEDORA** si cumple las tres: aprueba **al menos el 60 % de los años**, el **resultado total es positivo**
+  (gana dinero, BTC + ETH, todo el periodo, con costes) y **percentil frente al azar ≥ 97,5 %** (95 % entre 2 variantes).
+  Si no, **DESCARTADA**.
+- Que sea PROMETEDORA **no la pone a operar**: haría falta que el usuario lo apruebe y registrarla aquí como agente
+  nuevo. Ocuparía un puesto que quede libre (§5), y después tendría que pasar §8.3 en vivo y la confirmación de 90 días.
+- Se ejecuta **una sola vez** (`laboratorio_h2.py`, lanzado a mano). No se repite con otros parámetros. Cualquier cambio
+  sería una hipótesis H3 con su propio registro.
+
 ## Registro de resultados
 
 - **11-nov-2026, prueba histórica de H1: NO PASA** (`datos/backtest_h1.md`). Con datos de Coinbase desde el 2-sep-2017, H1 se apagó por su propia regla del −15 % el 30-dic-2017, a los 4 meses. Hasta ese día ganó un +65,4 %, frente al +72,4 % de la cesta al 50 %, y su caída máxima fue mayor (−19,3 % frente a −17,6 %). Las medias de 50, 150 y 200 días tampoco superan a la cesta. Sin la regla del −15 % (dato solo informativo) habría ganado un +328 %, frente al +525 % de la cesta al 50 %, aunque con menos caída (−43 % frente a −69 %). **Conforme a la sección 2, H1 queda descartada como hipótesis principal.** La v5 sigue en marcha como exploración. Una variante de H1 sin la regla del −15 % sería una hipótesis NUEVA y contaría como una comparación más.
