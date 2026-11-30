@@ -193,7 +193,7 @@ def corto(par):
     return "BTC" if par == BTC else (par[:-3] if par.endswith("EUR") else par)
 
 
-def guardar(estado, carpeta):
+def guardar(estado, carpeta, en_lista=None):
     precios = estado["precios"]
     ahora = datetime.now(timezone.utc).isoformat(timespec="seconds")
     eqs = [equity(a, precios) for a in estado["agentes"]]
@@ -208,7 +208,10 @@ def guardar(estado, carpeta):
     l = ["# Sala abierta (dinero ficticio)", "",
          f"Actualizado: {ahora} UTC · en marcha desde {estado['inicio']} ({dias:.1f} días) · reglas: CRITERIOS.md, secciones 7 y 7.1",
          "Simulación aparte de la oficina principal. 2 agentes con las ideas «POSIBLE» del laboratorio v2 que pueden comprar "
-         f"todas las monedas de la oficina ({len(precios)} con precio ahora), con velas de 4 h de Kraken; 2,50 € por compra, "
+         "todas las monedas de la oficina (las 20 de más volumen contra EUR en Kraken, recalculadas en cada ronda"
+         + (f": {en_lista} con datos en esta ronda" if en_lista is not None else "")
+         + f"; {len(precios)} monedas tienen precio guardado porque han pasado alguna vez por la lista), "
+         "con velas de 4 h de Kraken; 2,50 € por compra, "
          f"hasta 4 a la vez. Costes: comisión {FEE * 100:.2f} % + deslizamiento {SLIP * 100:.2f} % "
          f"({SLIP_POCO * 100:.1f} % en monedas de poco volumen). Se ve en el panel, botón «Sala abierta».",
          "", "| Agente | Capital (EUR) | Resultado | Dif. vs mantener la cesta | Operaciones (cerradas) | Estado |",
@@ -247,7 +250,7 @@ def main():
         estado = estado_nuevo(velas, volumenes, ahora)
         print(f"Primera ejecución: {len(AGENTES)} agentes empiezan con {START} € ficticios cada uno.")
     paso(estado, velas, volumenes, orden, ahora, os.path.join(carpeta, "operaciones.csv"))
-    guardar(estado, carpeta)
+    guardar(estado, carpeta, en_lista=sum(1 for p in orden if p in volumenes))
 
 
 if __name__ == "__main__":
