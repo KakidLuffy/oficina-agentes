@@ -1,17 +1,17 @@
 # Parte del director
 
-Actualizado: 2026-12-01T09:18:43Z
+Actualizado: 2026-12-01T09:48:43Z
 
 **Hay avisos de riesgo.**
 
-- Fondo de 90,00 € (10,00 € por agente): vale 81,52 € (-8,48 €).
-- Capital total 81,52 € (-8,48 €, -9,42 %).
-- Mejor agente: Tendencia H1 (diaria) (+0,00 €) (sin ninguna operación). Peor: Cruce 5/20 (-1,54 €).
-- Ganan dinero 0 de 9 agentes; pierden 8; 1 están igual.
-- 9 de 9 agentes pierden menos que «Comprar y mantener» (8,36 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
-- 9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (8,39 €).
-- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (-0,02 €). Peor: Cruce 5/20 (-0,99 €).
-- Frente a 2000 agentes que entran al azar con las mismas operaciones: 5 de 7 lo hacen mejor que la mitad; el mejor es Rebote (supera al 78 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
+- Fondo de 90,00 € (10,00 € por agente): vale 81,77 € (-8,23 €).
+- Capital total 81,77 € (-8,23 €, -9,14 %).
+- Mejor agente: Cruce 10/30 + filtro (+0,01 €). Peor: Cruce 5/20 (-1,50 €).
+- Ganan dinero 1 de 9 agentes; pierden 7; 1 están igual.
+- 9 de 9 agentes pierden menos que «Comprar y mantener» (8,41 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
+- 9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (8,43 €).
+- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 1 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (+0,03 €). Peor: Cruce 5/20 (-0,96 €).
+- Frente a 2000 agentes que entran al azar con las mismas operaciones: 6 de 7 lo hacen mejor que la mitad; el mejor es Rebote (supera al 78 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
 - Costes pagados entre todos: 5,09 €.
 - 6 con monedas, 3 en efectivo, 0 apagados.
 - Operaciones en las últimas 24 h: 21.
