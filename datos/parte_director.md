@@ -1,11 +1,11 @@
 # Parte del director
 
-Actualizado: 2026-12-01T01:18:44Z
+Actualizado: 2026-12-01T01:48:42Z
 
 **Hay avisos de riesgo.**
 
-- Fondo de 90,00 € (10,00 € por agente): vale 80,91 € (-9,09 €).
-- Capital total 80,91 € (-9,09 €, -10,10 %).
+- Fondo de 90,00 € (10,00 € por agente): vale 80,92 € (-9,08 €).
+- Capital total 80,92 € (-9,08 €, -10,09 %).
 - Mejor agente: Cruce 10/30 + filtro (+0,00 €) (sin ninguna operación). Peor: Cruce 5/20 (-1,72 €).
 - Ganan dinero 0 de 9 agentes; pierden 7; 2 están igual.
 - 9 de 9 agentes pierden menos que «Comprar y mantener» (8,18 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
