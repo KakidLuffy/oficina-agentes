@@ -247,3 +247,4 @@ fecha_utc,agente,moneda,tipo,precio_eur,importe_eur,motivo,coste_eur
 2026-12-01T12:00+00:00,Cruce 3/8 rapido,ETHEUR,VENTA,1571.383915,4.43,objetivo de ganancia (+3.1 %),0.02
 2026-12-01T15:00+00:00,Cruce 3/8 rapido,XBTEUR,VENTA,56053.1594,5.1,senal vendedora,0.0231
 2026-12-01T19:00+00:00,Cruce 5/20,ETHEUR,VENTA,1553.34294,5.05,senal vendedora,0.0228
+2026-12-01T21:00+00:00,Cruce 5/20,XBTEUR,VENTA,55555.10855,3.35,senal vendedora,0.0151
