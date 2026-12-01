@@ -1,20 +1,20 @@
 # Parte del director
 
-Actualizado: 2026-12-01T01:48:42Z
+Actualizado: 2026-12-01T02:08:19Z
 
 **Hay avisos de riesgo.**
 
-- Fondo de 90,00 € (10,00 € por agente): vale 80,92 € (-9,08 €).
-- Capital total 80,92 € (-9,08 €, -10,09 %).
-- Mejor agente: Cruce 10/30 + filtro (+0,00 €) (sin ninguna operación). Peor: Cruce 5/20 (-1,72 €).
+- Fondo de 90,00 € (10,00 € por agente): vale 81,01 € (-8,99 €).
+- Capital total 81,01 € (-8,99 €, -9,99 %).
+- Mejor agente: Cruce 10/30 + filtro (+0,00 €) (sin ninguna operación). Peor: Cruce 5/20 (-1,70 €).
 - Ganan dinero 0 de 9 agentes; pierden 7; 2 están igual.
-- 9 de 9 agentes pierden menos que «Comprar y mantener» (8,18 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
-- 9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (8,20 €).
-- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 6 agentes con operaciones. Mejor: Rebote (-0,37 €). Peor: Cruce 5/20 (-1,11 €).
-- Frente a 2000 agentes que entran al azar con las mismas operaciones: 2 de 6 lo hacen mejor que la mitad; el mejor es Rebote (supera al 81 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
-- Costes pagados entre todos: 4,95 €.
-- 3 con monedas, 6 en efectivo, 0 apagados.
-- Operaciones en las últimas 24 h: 15.
+- 9 de 9 agentes pierden menos que «Comprar y mantener» (8,21 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
+- 9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (8,23 €).
+- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 6 agentes con operaciones. Mejor: Rebote (-0,38 €). Peor: Cruce 5/20 (-1,11 €).
+- Frente a 2000 agentes que entran al azar con las mismas operaciones: 4 de 6 lo hacen mejor que la mitad; el mejor es Rebote (supera al 81 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
+- Costes pagados entre todos: 4,99 €.
+- 4 con monedas, 5 en efectivo, 0 apagados.
+- Operaciones en las últimas 24 h: 17.
 
 Avisos:
 - Cruce 10/30 acumula una caída máxima del 14,7 %.
