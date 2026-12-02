@@ -1,25 +1,25 @@
 # Oficina de agentes (dinero ficticio)
 
-Ultima actualizacion: 2026-12-02T21:47:46+00:00 UTC · Precio BTC/EUR: 54481 (Kraken)
-En marcha desde: 2026-11-11T23:09:56+00:00 UTC (20.9 dias)
+Ultima actualizacion: 2026-12-02T22:07:42+00:00 UTC · Precio BTC/EUR: 54714 (Kraken)
+En marcha desde: 2026-11-11T23:09:56+00:00 UTC (21.0 dias)
 Monedas vigiladas: las 20 de mayor volumen contra EUR (con datos en esta ejecucion: 20) · cada agente puede tener hasta 2 a la vez, 5.00 EUR en cada una · los agentes de senales solo compran XBT, ETH
 Sin agente principal: Tendencia H1 no paso la prueba historica (ver CRITERIOS.md y backtest_h1.md). Todos los agentes son exploratorios: que alguno gane puede ser casualidad.
 Costes simulados por operacion: comision 0.40 % + deslizamiento 0.05 % (0.3 % en monedas de poco volumen) · limite de perdida diaria: 0.40 EUR
 
 | Agente | Capital (EUR) | Resultado (EUR) | Resultado (%) | Dif. vs Comprar y mantener (EUR, desde su inicio) | Operaciones | Costes pagados (EUR) | Antes de costes (EUR) | Desde | Estado |
 |---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| Cruce 10/30 | 8.29 | -1.71 | -17.10 % | +0.11 | 33 | 0.68 | -1.03 | 2026-11-11 | Con ETH |
-| Cruce 5/20 | 8.30 | -1.70 | -16.96 % | +0.13 | 55 | 1.13 | -0.57 | 2026-11-11 | Con ETH |
-| Momentum | 8.32 | -1.68 | -16.76 % | +0.15 | 42 | 0.87 | -0.81 | 2026-11-11 | En efectivo |
-| Rebote | 8.93 | -1.07 | -10.73 % | +0.75 | 42 | 0.88 | -0.19 | 2026-11-11 | En efectivo |
-| Cruce 10/30 + filtro | 9.69 | -0.31 | -3.13 % | +1.51 | 5 | 0.11 | -0.20 | 2026-11-11 | Con ETH |
-| Cruce 3/8 rapido | 9.53 | -0.47 | -4.65 % | +1.36 | 26 | 0.56 | +0.10 | 2026-11-11 | En efectivo |
-| Rebote rapido | 8.90 | -1.10 | -11.05 % | +0.72 | 54 | 1.17 | +0.06 | 2026-11-11 | En efectivo |
-| Rebalanceo semanal | 8.51 | -1.49 | -14.87 % | +0.34 | 5 | 0.04 | -1.44 | 2026-11-11 | Con ADA, ETH, SOL, XBT, XRP |
-| Tendencia H1 (diaria) | 10.00 | +0.00 | +0.00 % | +1.82 | 0 | 0.00 | +0.00 | 2026-11-11 | En efectivo |
-| Comprar y mantener (solo BTC) | 8.18 | -1.82 | -18.25 % | 0.00 | 1 | 0.04 | -1.78 | 2026-11-11 | Referencia |
-| Comprar y mantener (cesta) | 8.21 | -1.79 | -17.91 % | +0.03 | 2 | 0.04 | -1.75 | 2026-11-11 | Referencia: 2 monedas del inicio a partes iguales |
-| Mantener la cesta del Rebalanceo | 8.51 | -1.49 | -14.87 % | +0.34 | 5 | 0.04 | -1.44 | 2026-11-11 | Referencia del Rebalanceo: sus 5 monedas sin rebalancear |
+| Cruce 10/30 | 8.31 | -1.69 | -16.87 % | +0.10 | 33 | 0.68 | -1.01 | 2026-11-11 | Con ETH |
+| Cruce 5/20 | 8.29 | -1.71 | -17.10 % | +0.08 | 56 | 1.15 | -0.56 | 2026-11-11 | En efectivo |
+| Momentum | 8.32 | -1.68 | -16.76 % | +0.11 | 42 | 0.87 | -0.81 | 2026-11-11 | En efectivo |
+| Rebote | 8.93 | -1.07 | -10.73 % | +0.72 | 42 | 0.88 | -0.19 | 2026-11-11 | En efectivo |
+| Cruce 10/30 + filtro | 9.71 | -0.29 | -2.91 % | +1.50 | 5 | 0.11 | -0.18 | 2026-11-11 | Con ETH |
+| Cruce 3/8 rapido | 9.53 | -0.47 | -4.65 % | +1.32 | 26 | 0.56 | +0.10 | 2026-11-11 | En efectivo |
+| Rebote rapido | 8.90 | -1.10 | -11.05 % | +0.68 | 54 | 1.17 | +0.06 | 2026-11-11 | En efectivo |
+| Rebalanceo semanal | 8.55 | -1.45 | -14.50 % | +0.34 | 5 | 0.04 | -1.40 | 2026-11-11 | Con ADA, ETH, SOL, XBT, XRP |
+| Tendencia H1 (diaria) | 10.00 | +0.00 | +0.00 % | +1.79 | 0 | 0.00 | +0.00 | 2026-11-11 | En efectivo |
+| Comprar y mantener (solo BTC) | 8.21 | -1.79 | -17.90 % | 0.00 | 1 | 0.04 | -1.74 | 2026-11-11 | Referencia |
+| Comprar y mantener (cesta) | 8.25 | -1.75 | -17.55 % | +0.04 | 2 | 0.04 | -1.71 | 2026-11-11 | Referencia: 2 monedas del inicio a partes iguales |
+| Mantener la cesta del Rebalanceo | 8.55 | -1.45 | -14.50 % | +0.34 | 5 | 0.04 | -1.40 | 2026-11-11 | Referencia del Rebalanceo: sus 5 monedas sin rebalancear |
 
 Rebalanceo semanal frente a mantener sus mismas 5 monedas sin rebalancear: +0.00 EUR (la columna «Dif. vs Comprar y mantener» lo compara solo con BTC).
 
@@ -30,7 +30,7 @@ Riesgo (calculado con el historial guardado):
 | Agente | Caida maxima | Operaciones ganadoras | Operaciones perdedoras |
 |---|---:|---:|---:|
 | Cruce 10/30 | -17.51 % | 0 | 16 |
-| Cruce 5/20 | -17.50 % | 4 | 23 |
+| Cruce 5/20 | -17.50 % | 4 | 24 |
 | Momentum | -16.88 % | 1 | 20 |
 | Rebote | -14.30 % | 6 | 15 |
 | Cruce 10/30 + filtro | -3.39 % | 0 | 2 |
@@ -42,11 +42,11 @@ Riesgo (calculado con el historial guardado):
 
 Caida maxima = lo que llego a perder cada agente desde su mejor momento. Una operacion cuenta cuando se cierra con su venta.
 
-⚠ Aun sin datos suficientes (se exigen 30 operaciones cerradas y 21 dias): Cruce 10/30 (16 cerradas, 21 dias); Cruce 5/20 (27 cerradas, 21 dias); Momentum (21 cerradas, 21 dias); Rebote (21 cerradas, 21 dias); Cruce 10/30 + filtro (2 cerradas, 21 dias); Cruce 3/8 rapido (13 cerradas, 21 dias); Rebote rapido (27 cerradas, 21 dias); Rebalanceo semanal (0 cerradas, 21 dias); Tendencia H1 (diaria) (0 cerradas, 21 dias). Antes de eso, el resultado puede ser pura suerte. El 9-feb-2027 (90 dias) el que no llegue a 30 cerradas se declara «no evaluable con esta muestra» (CRITERIOS.md, seccion 5).
+⚠ Aun sin datos suficientes (se exigen 30 operaciones cerradas y 21 dias): Cruce 10/30 (16 cerradas, 21 dias); Cruce 5/20 (28 cerradas, 21 dias); Momentum (21 cerradas, 21 dias); Rebote (21 cerradas, 21 dias); Cruce 10/30 + filtro (2 cerradas, 21 dias); Cruce 3/8 rapido (13 cerradas, 21 dias); Rebote rapido (27 cerradas, 21 dias); Rebalanceo semanal (0 cerradas, 21 dias); Tendencia H1 (diaria) (0 cerradas, 21 dias). Antes de eso, el resultado puede ser pura suerte. El 9-feb-2027 (90 dias) el que no llegue a 30 cerradas se declara «no evaluable con esta muestra» (CRITERIOS.md, seccion 5).
 
 ![Evolucion del capital](grafico.svg)
 
-Aviso: solo hay 20.9 dias de datos; aun no hay base para concluir que una estrategia sea mejor.
+Aviso: solo hay 21.0 dias de datos; aun no hay base para concluir que una estrategia sea mejor.
 
 Una estrategia solo merece dinero real si supera de forma sostenida a 'Comprar y mantener' durante semanas.
 Probar muchas monedas y estrategias aumenta la probabilidad de que alguna parezca buena solo por casualidad.
