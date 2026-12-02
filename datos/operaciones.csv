@@ -262,3 +262,4 @@ fecha_utc,agente,moneda,tipo,precio_eur,importe_eur,motivo,coste_eur
 2026-12-02T20:00+00:00,Cruce 10/30,ETHEUR,COMPRA,1543.31127,5.0,senal compradora,0.0225
 2026-12-02T20:00+00:00,Cruce 10/30 + filtro,ETHEUR,COMPRA,1543.31127,5.0,senal compradora,0.0225
 2026-12-02T21:00+00:00,Cruce 5/20,ETHEUR,VENTA,1527.79572,4.89,senal vendedora,0.0221
+2026-12-02T22:00+00:00,Cruce 10/30 + filtro,ETHEUR,VENTA,1527.65579,4.91,senal vendedora,0.0222
