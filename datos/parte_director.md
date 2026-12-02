@@ -1,11 +1,11 @@
 # Parte del director
 
-Actualizado: 2026-12-02T00:18:43Z
+Actualizado: 2026-12-02T00:28:04Z
 
 **Hay avisos de riesgo.**
 
-- Fondo de 90,00 € (10,00 € por agente): vale 80,89 € (-9,11 €).
-- Capital total 80,89 € (-9,11 €, -10,12 %).
+- Fondo de 90,00 € (10,00 € por agente): vale 80,87 € (-9,13 €).
+- Capital total 80,87 € (-9,13 €, -10,15 %).
 - Mejor agente: Tendencia H1 (diaria) (+0,00 €) (sin ninguna operación). Peor: Momentum (-1,68 €).
 - Ganan dinero 0 de 9 agentes; pierden 8; 1 están igual.
 - 9 de 9 agentes pierden menos que «Comprar y mantener» (8,25 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
@@ -27,14 +27,14 @@ Avisos:
 Revisión de datos: sin errores.
 
 Progreso hacia la evaluación (21 días y 30 cierres):
-- Cruce 10/30: 20.0 días, 14 cierres
-- Cruce 5/20: 20.0 días, 27 cierres
-- Momentum: 20.0 días, 21 cierres
-- Rebote: 20.0 días, 20 cierres
-- Cruce 10/30 + filtro: 20.0 días, 0 cierres
-- Cruce 3/8 rapido: 20.0 días, 13 cierres
-- Rebote rapido: 20.0 días, 26 cierres
-- Rebalanceo semanal: 20.0 días, 0 cierres
-- Tendencia H1 (diaria): 20.0 días, 0 cierres
+- Cruce 10/30: 20.1 días, 14 cierres
+- Cruce 5/20: 20.1 días, 27 cierres
+- Momentum: 20.1 días, 21 cierres
+- Rebote: 20.1 días, 20 cierres
+- Cruce 10/30 + filtro: 20.1 días, 0 cierres
+- Cruce 3/8 rapido: 20.1 días, 13 cierres
+- Rebote rapido: 20.1 días, 26 cierres
+- Rebalanceo semanal: 20.1 días, 0 cierres
+- Tendencia H1 (diaria): 20.1 días, 0 cierres
 
 Laboratorio: POSIBLE (ver propuestas.md).
