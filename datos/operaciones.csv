@@ -259,3 +259,5 @@ fecha_utc,agente,moneda,tipo,precio_eur,importe_eur,motivo,coste_eur
 2026-12-02T04:00+00:00,Rebote rapido,ETHEUR,VENTA,1538.93015,4.98,senal vendedora,0.0225
 2026-12-02T08:00+00:00,Rebote,ETHEUR,VENTA,1544.037595,5.0,senal vendedora,0.0226
 2026-12-02T12:00+00:00,Cruce 5/20,ETHEUR,COMPRA,1548.89406,5.0,senal compradora,0.0225
+2026-12-02T20:00+00:00,Cruce 10/30,ETHEUR,COMPRA,1543.31127,5.0,senal compradora,0.0225
+2026-12-02T20:00+00:00,Cruce 10/30 + filtro,ETHEUR,COMPRA,1543.31127,5.0,senal compradora,0.0225
