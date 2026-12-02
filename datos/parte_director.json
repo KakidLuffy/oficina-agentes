@@ -1,14 +1,14 @@
 {
- "generado": "2026-12-02T16:18:43Z",
+ "generado": "2026-12-02T16:48:43Z",
  "titular": "Hay avisos de riesgo.",
  "lineas": [
-  "Fondo de 90,00 € (10,00 € por agente): vale 80,74 € (-9,26 €).",
-  "Capital total 80,74 € (-9,26 €, -10,29 %).",
+  "Fondo de 90,00 € (10,00 € por agente): vale 80,77 € (-9,23 €).",
+  "Capital total 80,77 € (-9,23 €, -10,25 %).",
   "Mejor agente: Tendencia H1 (diaria) (+0,00 €) (sin ninguna operación). Peor: Momentum (-1,68 €).",
   "Ganan dinero 0 de 9 agentes; pierden 8; 1 están igual.",
-  "9 de 9 agentes pierden menos que «Comprar y mantener» (8,25 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).",
-  "9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (8,28 €).",
-  "Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (-0,16 €). Peor: Cruce 5/20 (-1,07 €).",
+  "9 de 9 agentes pierden menos que «Comprar y mantener» (8,26 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).",
+  "9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (8,29 €).",
+  "Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (-0,16 €). Peor: Cruce 5/20 (-1,06 €).",
   "Frente a 2000 agentes que entran al azar con las mismas operaciones: 4 de 7 lo hacen mejor que la mitad; el mejor es Cruce 3/8 rapido (supera al 82 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).",
   "Costes pagados entre todos: 5,40 €.",
   "2 con monedas, 7 en efectivo, 0 apagados.",
@@ -95,37 +95,37 @@
  "min_dias": 21,
  "min_cierres": 30,
  "diagnostico": {
-  "generado": "2026-12-02T16:18:43Z",
+  "generado": "2026-12-02T16:48:43Z",
   "agentes": [
    {
     "nombre": "Cruce 10/30",
     "resultado": -1.6337,
-    "exposicion": 0.3569,
+    "exposicion": 0.3565,
     "operaciones": 16,
     "cerradas": 16,
-    "efecto_fuera": 1.1062,
-    "efecto_senal": -1.0199,
+    "efecto_fuera": 1.1004,
+    "efecto_senal": -1.0241,
     "azar": {
      "resultado_recalculado": -1.6338,
-     "percentil": 0.226,
+     "percentil": 0.2255,
      "mediana": -1.2492,
      "p5": -2.0961,
-     "p95": -0.3517,
+     "p95": -0.351,
      "operaciones_usadas": 16,
      "sin_precio": 0
     }
    },
    {
     "nombre": "Cruce 5/20",
-    "resultado": -1.6595,
-    "exposicion": 0.3443,
+    "resultado": -1.6474,
+    "exposicion": 0.3445,
     "operaciones": 28,
     "cerradas": 27,
-    "efecto_fuera": 1.1278,
-    "efecto_senal": -1.0673,
+    "efecto_fuera": 1.1209,
+    "efecto_senal": -1.0583,
     "azar": {
-     "resultado_recalculado": -1.6831,
-     "percentil": 0.544,
+     "resultado_recalculado": -1.6724,
+     "percentil": 0.552,
      "mediana": -1.7434,
      "p5": -2.6893,
      "p95": -0.8612,
@@ -136,17 +136,17 @@
    {
     "nombre": "Momentum",
     "resultado": -1.6764,
-    "exposicion": 0.3811,
+    "exposicion": 0.3808,
     "operaciones": 21,
     "cerradas": 21,
-    "efecto_fuera": 1.0644,
-    "efecto_senal": -1.0208,
+    "efecto_fuera": 1.0589,
+    "efecto_senal": -1.0253,
     "azar": {
      "resultado_recalculado": -1.6766,
      "percentil": 0.3805,
      "mediana": -1.497,
      "p5": -2.4513,
-     "p95": -0.6138,
+     "p95": -0.6131,
      "operaciones_usadas": 21,
      "sin_precio": 0
     }
@@ -154,14 +154,14 @@
    {
     "nombre": "Rebote",
     "resultado": -1.0732,
-    "exposicion": 0.3722,
+    "exposicion": 0.3719,
     "operaciones": 21,
     "cerradas": 21,
-    "efecto_fuera": 1.0797,
-    "efecto_senal": -0.4329,
+    "efecto_fuera": 1.0741,
+    "efecto_senal": -0.4373,
     "azar": {
      "resultado_recalculado": -1.0732,
-     "percentil": 0.7815,
+     "percentil": 0.781,
      "mediana": -1.4964,
      "p5": -2.432,
      "p95": -0.5977,
@@ -175,8 +175,8 @@
     "exposicion": 0.0432,
     "operaciones": 2,
     "cerradas": 2,
-    "efecto_fuera": 1.6456,
-    "efecto_senal": -0.1628,
+    "efecto_fuera": 1.6361,
+    "efecto_senal": -0.1633,
     "azar": {
      "resultado_recalculado": -0.2372,
      "percentil": 0.3175,
@@ -190,16 +190,16 @@
    {
     "nombre": "Cruce 3/8 rapido",
     "resultado": -0.4655,
-    "exposicion": 0.1045,
+    "exposicion": 0.1044,
     "operaciones": 13,
     "cerradas": 13,
-    "efecto_fuera": 1.5402,
-    "efecto_senal": -0.2856,
+    "efecto_fuera": 1.5314,
+    "efecto_senal": -0.2869,
     "azar": {
      "resultado_recalculado": -0.4655,
      "percentil": 0.823,
      "mediana": -0.7535,
-     "p5": -1.2684,
+     "p5": -1.2657,
      "p95": -0.246,
      "operaciones_usadas": 13,
      "sin_precio": 0
@@ -208,17 +208,17 @@
    {
     "nombre": "Rebote rapido",
     "resultado": -1.1048,
-    "exposicion": 0.1295,
+    "exposicion": 0.1294,
     "operaciones": 27,
     "cerradas": 27,
-    "efecto_fuera": 1.4972,
-    "efecto_senal": -0.882,
+    "efecto_fuera": 1.4887,
+    "efecto_senal": -0.8835,
     "azar": {
      "resultado_recalculado": -1.1046,
-     "percentil": 0.797,
-     "mediana": -1.3916,
+     "percentil": 0.7965,
+     "mediana": -1.3908,
      "p5": -1.9844,
-     "p95": -0.7887,
+     "p95": -0.7873,
      "operaciones_usadas": 27,
      "sin_precio": 0
     }
@@ -229,7 +229,7 @@
     "exposicion": 0.0,
     "operaciones": 0,
     "cerradas": 0,
-    "efecto_fuera": 1.72,
+    "efecto_fuera": 1.71,
     "efecto_senal": 0.0
    }
   ]
