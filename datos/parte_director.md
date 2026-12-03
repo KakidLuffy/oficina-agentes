@@ -1,12 +1,12 @@
 # Parte del director
 
-Actualizado: 2026-12-03T19:18:42Z
+Actualizado: 2026-12-03T19:48:43Z
 
 **Hay avisos de riesgo.**
 
-- Fondo de 90,00 € (10,00 € por agente): vale 78,79 € (-11,21 €).
-- Capital total 78,79 € (-11,21 €, -12,46 %).
-- Mejor agente: Tendencia H1 (diaria) (+0,00 €) (sin ninguna operación). Peor: Rebalanceo semanal (-2,11 €).
+- Fondo de 90,00 € (10,00 € por agente): vale 78,78 € (-11,22 €).
+- Capital total 78,78 € (-11,22 €, -12,46 %).
+- Mejor agente: Tendencia H1 (diaria) (+0,00 €) (sin ninguna operación). Peor: Rebalanceo semanal (-2,12 €).
 - Ganan dinero 0 de 9 agentes; pierden 8; 1 están igual.
 - 9 de 9 agentes pierden menos que «Comprar y mantener» (7,16 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
 - 9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (7,51 €).
@@ -27,14 +27,14 @@ Avisos:
 Revisión de datos: sin errores.
 
 Progreso hacia la evaluación (21 días y 30 cierres):
-- Cruce 10/30: 21.8 días, 16 cierres
-- Cruce 5/20: 21.8 días, 28 cierres
-- Momentum: 21.8 días, 21 cierres
-- Rebote: 21.8 días, 22 cierres
-- Cruce 10/30 + filtro: 21.8 días, 3 cierres
-- Cruce 3/8 rapido: 21.8 días, 13 cierres
-- Rebote rapido: 21.8 días, 29 cierres
-- Rebalanceo semanal: 21.8 días, 0 cierres
-- Tendencia H1 (diaria): 21.8 días, 0 cierres
+- Cruce 10/30: 21.9 días, 16 cierres
+- Cruce 5/20: 21.9 días, 28 cierres
+- Momentum: 21.9 días, 21 cierres
+- Rebote: 21.9 días, 22 cierres
+- Cruce 10/30 + filtro: 21.9 días, 3 cierres
+- Cruce 3/8 rapido: 21.9 días, 13 cierres
+- Rebote rapido: 21.9 días, 29 cierres
+- Rebalanceo semanal: 21.9 días, 0 cierres
+- Tendencia H1 (diaria): 21.9 días, 0 cierres
 
 Laboratorio: POSIBLE (ver propuestas.md).
