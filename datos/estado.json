@@ -2,35 +2,35 @@
   "version": 5,
   "capital_inicial": 10.0,
   "inicio": "2026-11-11T23:09:56+00:00",
-  "ultima_vela": 1796328000,
+  "ultima_vela": 1796331600,
   "precio_inicio": 66341.4,
   "fee": 0.004,
   "slip": 0.0005,
   "precios": {
-    "XBTEUR": 49687.8,
-    "ETHEUR": 1512.98,
-    "SOLEUR": 64.18,
-    "XRPEUR": 0.80148,
-    "ZECEUR": 864.157,
-    "NEAREUR": 3.2066,
-    "HYPEEUR": 60.21,
+    "XBTEUR": 49868.2,
+    "ETHEUR": 1517.51,
+    "SOLEUR": 64.93,
+    "XRPEUR": 0.80339,
+    "ZECEUR": 880.083,
+    "NEAREUR": 3.2201,
+    "HYPEEUR": 60.79,
     "PEPEEUR": 3.141e-06,
-    "LINKEUR": 8.04352,
-    "SUIEUR": 0.6064,
-    "XLMEUR": 0.109795,
-    "ADAEUR": 0.131112,
-    "AVAXEUR": 5.818,
-    "TAOEUR": 163.5753,
+    "LINKEUR": 8.04801,
+    "SUIEUR": 0.6085,
+    "XLMEUR": 0.109903,
+    "ADAEUR": 0.131626,
+    "AVAXEUR": 5.847,
+    "TAOEUR": 164.6337,
     "XDCEUR": 0.02334,
-    "LTCEUR": 37.59,
-    "XDGEUR": 0.0525644,
+    "LTCEUR": 37.7,
+    "XDGEUR": 0.0528827,
     "PUMPEUR": 0.00271,
     "ARBEUR": 0.1365,
     "ZROEUR": 0.898,
-    "UNIEUR": 4.1912,
+    "UNIEUR": 4.2329,
     "TRXEUR": 0.26053,
     "AAVEEUR": 87.95,
-    "ENAEUR": 0.09545,
+    "ENAEUR": 0.09582,
     "XMREUR": 396.27,
     "ONDOEUR": 0.30006,
     "HBAREUR": 0.05402,
@@ -38,7 +38,7 @@
     "NIGHTEUR": 0.04173,
     "VVVEUR": 23.838,
     "QNTEUR": 136.42,
-    "ASTEREUR": 0.36924,
+    "ASTEREUR": 0.37355,
     "PAXGEUR": 3440.11,
     "BCHEUR": 198.04,
     "SKYEUR": 0.03999,
@@ -51,9 +51,9 @@
     "OPEUR": 0.0652,
     "FIGHTEUR": 0.02588,
     "BILLEUR": 0.004297,
-    "ALGOEUR": 0.08866,
+    "ALGOEUR": 0.08746,
     "STRKEUR": 0.03526,
-    "BNBEUR": 483.32
+    "BNBEUR": 485.5
   },
   "agentes": [
     {
@@ -108,23 +108,26 @@
     },
     {
       "nombre": "Momentum",
-      "efectivo": 3.3236217278241718,
+      "efectivo": 0.0,
       "posiciones": {
-        "ETHEUR": 0.0033345020495185408
+        "ETHEUR": 0.0033345020495185408,
+        "XBTEUR": 6.669514753321772e-05
       },
       "apagado": false,
-      "operaciones": 43,
+      "operaciones": 44,
       "dia": 20790,
       "eq_dia": 8.323621727824172,
       "inicio": "2026-11-11T23:09:56+00:00",
       "precio_inicio": 66341.4,
       "entradas": {
-        "ETHEUR": 1493.476365
+        "ETHEUR": 1493.476365,
+        "XBTEUR": 49633.70445
       },
       "compras": {
-        "ETHEUR": "2026-12-03T20:00+00:00"
+        "ETHEUR": "2026-12-03T20:00+00:00",
+        "XBTEUR": "2026-12-03T21:00+00:00"
       },
-      "costes": 0.8886755496408605,
+      "costes": 0.9036243730043876,
       "stops": {},
       "ultima_venta": {
         "XBTEUR": "2026-12-01T22:00+00:00",
@@ -177,17 +180,23 @@
     },
     {
       "nombre": "Cruce 3/8 rapido",
-      "efectivo": 9.534533916596185,
-      "posiciones": {},
+      "efectivo": 4.534533916596185,
+      "posiciones": {
+        "ETHEUR": 0.0032914605682776077
+      },
       "apagado": false,
-      "operaciones": 26,
+      "operaciones": 27,
       "dia": 20790,
       "eq_dia": 9.534533916596185,
       "inicio": "2026-11-11T23:09:56+00:00",
       "precio_inicio": 66341.4,
-      "entradas": {},
-      "compras": {},
-      "costes": 0.5639557939599964,
+      "entradas": {
+        "ETHEUR": 1513.0061249999999
+      },
+      "compras": {
+        "ETHEUR": "2026-12-03T21:00+00:00"
+      },
+      "costes": 0.5864445495821844,
       "stops": {},
       "ultima_venta": {
         "ETHEUR": "2026-12-01T12:00+00:00",
@@ -196,26 +205,20 @@
     },
     {
       "nombre": "Rebote rapido",
-      "efectivo": 3.600847699474153,
-      "posiciones": {
-        "XBTEUR": 0.00010390401074582792
-      },
+      "efectivo": 8.732226150736114,
+      "posiciones": {},
       "apagado": false,
-      "operaciones": 59,
+      "operaciones": 60,
       "dia": 20790,
       "eq_dia": 8.895208341659673,
       "inicio": "2026-11-11T23:09:56+00:00",
       "precio_inicio": 66341.4,
-      "entradas": {
-        "XBTEUR": 47928.85245
-      },
-      "compras": {
-        "XBTEUR": "2026-12-03T18:00+00:00"
-      },
-      "costes": 1.2677984565919833,
+      "entradas": {},
+      "compras": {},
+      "costes": 1.2909836840187254,
       "stops": {},
       "ultima_venta": {
-        "XBTEUR": "2026-12-03T08:00+00:00",
+        "XBTEUR": "2026-12-03T21:00+00:00",
         "ETHEUR": "2026-12-03T09:00+00:00"
       }
     },
