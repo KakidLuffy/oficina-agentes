@@ -1,23 +1,23 @@
 # Parte del director
 
-Actualizado: 2026-12-03T05:48:42Z
+Actualizado: 2026-12-03T06:18:43Z
 
 **Hay avisos de riesgo.**
 
-- Fondo de 90,00 € (10,00 € por agente): vale 80,07 € (-9,93 €).
-- Capital total 80,07 € (-9,93 €, -11,03 %).
-- Mejor agente: Tendencia H1 (diaria) (+0,00 €) (sin ninguna operación). Peor: Cruce 10/30 (-1,84 €).
+- Fondo de 90,00 € (10,00 € por agente): vale 79,56 € (-10,44 €).
+- Capital total 79,56 € (-10,44 €, -11,59 %).
+- Mejor agente: Tendencia H1 (diaria) (+0,00 €) (sin ninguna operación). Peor: Cruce 10/30 (-1,96 €).
 - Ganan dinero 0 de 9 agentes; pierden 8; 1 están igual.
-- 9 de 9 agentes pierden menos que «Comprar y mantener» (7,95 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
-- 9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (7,99 €).
-- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (-0,24 €). Peor: Cruce 10/30 (-1,12 €).
-- Frente a 2000 agentes que entran al azar con las mismas operaciones: 4 de 7 lo hacen mejor que la mitad; el mejor es Cruce 3/8 rapido (supera al 84 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
-- Costes pagados entre todos: 5,49 €.
-- 2 con monedas, 7 en efectivo, 0 apagados.
-- Operaciones en las últimas 24 h: 6.
+- 9 de 9 agentes pierden menos que «Comprar y mantener» (7,79 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
+- 9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (7,81 €).
+- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (-0,23 €). Peor: Cruce 10/30 (-1,17 €).
+- Frente a 2000 agentes que entran al azar con las mismas operaciones: 4 de 7 lo hacen mejor que la mitad; el mejor es Cruce 3/8 rapido (supera al 83 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
+- Costes pagados entre todos: 5,57 €.
+- 4 con monedas, 5 en efectivo, 0 apagados.
+- Operaciones en las últimas 24 h: 10.
 
 Avisos:
-- Cruce 10/30 acumula una caída máxima del 18,8 %.
+- Cruce 10/30 acumula una caída máxima del 20,0 %.
 - Cruce 5/20 acumula una caída máxima del 17,5 %.
 - Momentum acumula una caída máxima del 16,9 %.
 - Rebote acumula una caída máxima del 14,3 %.
