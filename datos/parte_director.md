@@ -1,20 +1,20 @@
 # Parte del director
 
-Actualizado: 2026-12-03T01:48:48Z
+Actualizado: 2026-12-03T02:18:42Z
 
 **Hay avisos de riesgo.**
 
-- Fondo de 90,00 € (10,00 € por agente): vale 80,51 € (-9,49 €).
-- Capital total 80,51 € (-9,49 €, -10,55 %).
+- Fondo de 90,00 € (10,00 € por agente): vale 80,49 € (-9,51 €).
+- Capital total 80,49 € (-9,51 €, -10,57 %).
 - Mejor agente: Tendencia H1 (diaria) (+0,00 €) (sin ninguna operación). Peor: Cruce 5/20 (-1,71 €).
 - Ganan dinero 0 de 9 agentes; pierden 8; 1 están igual.
-- 9 de 9 agentes pierden menos que «Comprar y mantener» (8,24 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
-- 9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (8,27 €).
-- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (-0,25 €). Peor: Cruce 5/20 (-1,12 €).
+- 9 de 9 agentes pierden menos que «Comprar y mantener» (8,23 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
+- 9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (8,26 €).
+- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (-0,25 €). Peor: Cruce 5/20 (-1,11 €).
 - Frente a 2000 agentes que entran al azar con las mismas operaciones: 4 de 7 lo hacen mejor que la mitad; el mejor es Cruce 3/8 rapido (supera al 82 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
 - Costes pagados entre todos: 5,49 €.
 - 2 con monedas, 7 en efectivo, 0 apagados.
-- Operaciones en las últimas 24 h: 9.
+- Operaciones en las últimas 24 h: 7.
 
 Avisos:
 - Cruce 10/30 acumula una caída máxima del 17,8 %.
