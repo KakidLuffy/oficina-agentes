@@ -1,16 +1,16 @@
 # Parte del director
 
-Actualizado: 2026-12-03T14:18:44Z
+Actualizado: 2026-12-03T14:48:53Z
 
 **Hay avisos de riesgo.**
 
-- Fondo de 90,00 € (10,00 € por agente): vale 78,97 € (-11,03 €).
-- Capital total 78,97 € (-11,03 €, -12,25 %).
-- Mejor agente: Tendencia H1 (diaria) (+0,00 €) (sin ninguna operación). Peor: Rebalanceo semanal (-2,02 €).
+- Fondo de 90,00 € (10,00 € por agente): vale 78,92 € (-11,08 €).
+- Capital total 78,92 € (-11,08 €, -12,31 %).
+- Mejor agente: Tendencia H1 (diaria) (+0,00 €) (sin ninguna operación). Peor: Rebalanceo semanal (-2,01 €).
 - Ganan dinero 0 de 9 agentes; pierden 8; 1 están igual.
-- 9 de 9 agentes pierden menos que «Comprar y mantener» (7,35 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
-- 9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (7,59 €).
-- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (-0,22 €). Peor: Cruce 10/30 (-1,09 €).
+- 9 de 9 agentes pierden menos que «Comprar y mantener» (7,29 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
+- 9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (7,55 €).
+- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 7 agentes con operaciones. Mejor: Cruce 3/8 rapido (-0,22 €). Peor: Cruce 10/30 (-1,09 €).
 - Frente a 2000 agentes que entran al azar con las mismas operaciones: 4 de 7 lo hacen mejor que la mitad; el mejor es Cruce 3/8 rapido (supera al 86 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
 - Costes pagados entre todos: 5,61 €.
 - 3 con monedas, 6 en efectivo, 0 apagados.
@@ -27,14 +27,14 @@ Avisos:
 Revisión de datos: sin errores.
 
 Progreso hacia la evaluación (21 días y 30 cierres):
-- Cruce 10/30: 21.6 días, 16 cierres
-- Cruce 5/20: 21.6 días, 28 cierres
-- Momentum: 21.6 días, 21 cierres
-- Rebote: 21.6 días, 21 cierres
-- Cruce 10/30 + filtro: 21.6 días, 3 cierres
-- Cruce 3/8 rapido: 21.6 días, 13 cierres
-- Rebote rapido: 21.6 días, 29 cierres
-- Rebalanceo semanal: 21.6 días, 0 cierres
-- Tendencia H1 (diaria): 21.6 días, 0 cierres
+- Cruce 10/30: 21.7 días, 16 cierres
+- Cruce 5/20: 21.7 días, 28 cierres
+- Momentum: 21.7 días, 21 cierres
+- Rebote: 21.7 días, 21 cierres
+- Cruce 10/30 + filtro: 21.7 días, 3 cierres
+- Cruce 3/8 rapido: 21.7 días, 13 cierres
+- Rebote rapido: 21.7 días, 29 cierres
+- Rebalanceo semanal: 21.7 días, 0 cierres
+- Tendencia H1 (diaria): 21.7 días, 0 cierres
 
 Laboratorio: POSIBLE (ver propuestas.md).
