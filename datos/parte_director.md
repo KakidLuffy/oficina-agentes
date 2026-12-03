@@ -1,20 +1,20 @@
 # Parte del director
 
-Actualizado: 2026-12-03T19:48:43Z
+Actualizado: 2026-12-03T20:18:45Z
 
 **Hay avisos de riesgo.**
 
-- Fondo de 90,00 € (10,00 € por agente): vale 78,78 € (-11,22 €).
-- Capital total 78,78 € (-11,22 €, -12,46 %).
-- Mejor agente: Tendencia H1 (diaria) (+0,00 €) (sin ninguna operación). Peor: Rebalanceo semanal (-2,12 €).
+- Fondo de 90,00 € (10,00 € por agente): vale 79,35 € (-10,65 €).
+- Capital total 79,35 € (-10,65 €, -11,84 %).
+- Mejor agente: Tendencia H1 (diaria) (+0,00 €) (sin ninguna operación). Peor: Rebalanceo semanal (-1,97 €).
 - Ganan dinero 0 de 9 agentes; pierden 8; 1 están igual.
-- 9 de 9 agentes pierden menos que «Comprar y mantener» (7,16 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
-- 9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (7,51 €).
-- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 7 agentes con operaciones. Mejor: Cruce 3/8 rapido (-0,22 €). Peor: Rebote rapido (-1,12 €).
-- Frente a 2000 agentes que entran al azar con las mismas operaciones: 5 de 7 lo hacen mejor que la mitad; el mejor es Cruce 3/8 rapido (supera al 85 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
+- 9 de 9 agentes pierden menos que «Comprar y mantener» (7,31 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
+- 9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (7,67 €).
+- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (-0,23 €). Peor: Rebote rapido (-1,03 €).
+- Frente a 2000 agentes que entran al azar con las mismas operaciones: 4 de 7 lo hacen mejor que la mitad; el mejor es Cruce 3/8 rapido (supera al 85 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
 - Costes pagados entre todos: 5,67 €.
 - 5 con monedas, 4 en efectivo, 0 apagados.
-- Operaciones en las últimas 24 h: 13.
+- Operaciones en las últimas 24 h: 11.
 
 Avisos:
 - Cruce 10/30 acumula una caída máxima del 21,9 %.
