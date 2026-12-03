@@ -12,3 +12,5 @@ fecha_utc,agente,moneda,tipo,precio_eur,importe_eur,motivo,coste_eur
 2026-11-23T04:00+00:00,Sala: Ruptura 40/20 + filtro,NIGHTEUR,COMPRA,0.045193,2.5,señal compradora,0.01124
 2026-11-29T04:00+00:00,Sala: Ruptura 40/20 + filtro,VVVEUR,VENTA,23.352731,2.7225,señal vendedora,0.01916
 2026-12-02T08:00+00:00,Sala: Ruptura 40/20 + filtro,NIGHTEUR,VENTA,0.045397,2.4913,señal vendedora,0.01126
+2026-12-03T16:00+00:00,Sala: Cruce 10/80 + filtro,NIGHTEUR,VENTA,0.047597,2.6377,señal vendedora,0.01856
+2026-12-03T16:00+00:00,Sala: Ruptura 40/20 + filtro,NEAREUR,COMPRA,3.246923,2.5,señal compradora,0.01124
