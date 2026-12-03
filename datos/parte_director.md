@@ -1,27 +1,27 @@
 # Parte del director
 
-Actualizado: 2026-12-03T08:48:42Z
+Actualizado: 2026-12-03T09:18:42Z
 
 **Hay avisos de riesgo.**
 
-- Fondo de 90,00 € (10,00 € por agente): vale 79,54 € (-10,46 €).
-- Capital total 79,54 € (-10,46 €, -11,62 %).
-- Mejor agente: Tendencia H1 (diaria) (+0,00 €) (sin ninguna operación). Peor: Cruce 10/30 (-1,96 €).
+- Fondo de 90,00 € (10,00 € por agente): vale 79,42 € (-10,58 €).
+- Capital total 79,42 € (-10,58 €, -11,75 %).
+- Mejor agente: Tendencia H1 (diaria) (+0,00 €) (sin ninguna operación). Peor: Cruce 10/30 (-1,97 €).
 - Ganan dinero 0 de 9 agentes; pierden 8; 1 están igual.
-- 9 de 9 agentes pierden menos que «Comprar y mantener» (7,75 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
-- 9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (7,79 €).
+- 9 de 9 agentes pierden menos que «Comprar y mantener» (7,73 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
+- 9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (7,77 €).
 - Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (-0,23 €). Peor: Cruce 10/30 (-1,17 €).
-- Frente a 2000 agentes que entran al azar con las mismas operaciones: 4 de 7 lo hacen mejor que la mitad; el mejor es Cruce 3/8 rapido (supera al 81 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
-- Costes pagados entre todos: 5,57 €.
+- Frente a 2000 agentes que entran al azar con las mismas operaciones: 4 de 7 lo hacen mejor que la mitad; el mejor es Cruce 3/8 rapido (supera al 84 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
+- Costes pagados entre todos: 5,59 €.
 - 4 con monedas, 5 en efectivo, 0 apagados.
-- Operaciones en las últimas 24 h: 9.
+- Operaciones en las últimas 24 h: 10.
 
 Avisos:
-- Cruce 10/30 acumula una caída máxima del 20,0 %.
+- Cruce 10/30 acumula una caída máxima del 20,1 %.
 - Cruce 5/20 acumula una caída máxima del 17,5 %.
 - Momentum acumula una caída máxima del 16,9 %.
 - Rebote acumula una caída máxima del 14,3 %.
-- Rebote rapido acumula una caída máxima del 12,7 %.
+- Rebote rapido acumula una caída máxima del 12,9 %.
 - Rebalanceo semanal acumula una caída máxima del 21,6 %.
 
 Revisión de datos: sin errores.
@@ -33,7 +33,7 @@ Progreso hacia la evaluación (21 días y 30 cierres):
 - Rebote: 21.4 días, 21 cierres
 - Cruce 10/30 + filtro: 21.4 días, 3 cierres
 - Cruce 3/8 rapido: 21.4 días, 13 cierres
-- Rebote rapido: 21.4 días, 27 cierres
+- Rebote rapido: 21.4 días, 28 cierres
 - Rebalanceo semanal: 21.4 días, 0 cierres
 - Tendencia H1 (diaria): 21.4 días, 0 cierres
 
