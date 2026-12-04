@@ -1,19 +1,19 @@
 # Diagnóstico de la señal (dinero ficticio)
 
-Actualizado: 2026-12-04T11:18:43Z · 22.5 días desde el inicio de la v5 · reglas: CRITERIOS.md §8
+Actualizado: 2026-12-04T11:19:51Z · 22.5 días desde el inicio de la v5 · reglas: CRITERIOS.md §8
 
-Mercado («Comprar y mantener (cesta)», BTC y ETH a partes iguales): -2,51 €.
+Mercado («Comprar y mantener (cesta)», BTC y ETH a partes iguales): -2,52 €.
 
 | Agente | Resultado | Tiempo invertido | Efecto de estar fuera | Efecto de la señal | Mejor que el azar | Azar: típico (5 %–95 %) | Cerradas |
 |---|---:|---:|---:|---:|---:|---|---:|
-| Cruce 10/30 | -2,03 € | 36 % | +1,60 € | -1,12 € | 23 % | -1,57 € (-2,52 € a -0,63 €) | 17 |
+| Cruce 10/30 | -2,03 € | 36 % | +1,61 € | -1,12 € | 23 % | -1,57 € (-2,52 € a -0,63 €) | 17 |
 | Cruce 5/20 | -1,85 € | 33 % | +1,68 € | -1,02 € | 64 % | -2,05 € (-3,13 € a -1,09 €) | 29 |
-| Momentum | -1,94 € | 36 % | +1,60 € | -1,03 € | 45 % | -1,84 € (-2,94 € a -0,81 €) | 23 |
-| Rebote | -1,48 € | 38 % | +1,55 € | -0,52 € | 74 % | -1,95 € (-3,13 € a -0,93 €) | 22 |
-| Cruce 10/30 + filtro | -0,33 € | 4 % | +2,41 € | -0,22 € | 32 % | -0,23 € (-0,65 € a +0,08 €) | 3 |
-| Cruce 3/8 rapido | -0,58 € | 10 % | +2,26 € | -0,34 € | 80 % | -0,89 € (-1,54 € a -0,29 €) | 14 |
-| Rebote rapido | -1,57 € | 13 % | +2,18 € | -1,24 € | 66 % | -1,75 € (-2,50 € a -1,04 €) | 32 |
-| Tendencia H1 (diaria) | +0,00 € | 0 % | +2,51 € | +0,00 € | — | — | 0 |
+| Momentum | -1,94 € | 36 % | +1,61 € | -1,03 € | 45 % | -1,84 € (-2,94 € a -0,81 €) | 23 |
+| Rebote | -1,50 € | 38 % | +1,56 € | -0,53 € | 73 % | -1,95 € (-3,13 € a -0,93 €) | 22 |
+| Cruce 10/30 + filtro | -0,33 € | 4 % | +2,42 € | -0,22 € | 32 % | -0,23 € (-0,65 € a +0,08 €) | 3 |
+| Cruce 3/8 rapido | -0,58 € | 10 % | +2,27 € | -0,33 € | 80 % | -0,89 € (-1,54 € a -0,29 €) | 14 |
+| Rebote rapido | -1,57 € | 13 % | +2,19 € | -1,24 € | 66 % | -1,75 € (-2,50 € a -1,04 €) | 32 |
+| Tendencia H1 (diaria) | +0,00 € | 0 % | +2,52 € | +0,00 € | — | — | 0 |
 
 Cómo leerlo:
 - **Efecto de estar fuera**: lo que se ahorra (o se pierde) por no estar invertido todo el tiempo. En un mercado que cae es positivo aunque la señal no sirva.
