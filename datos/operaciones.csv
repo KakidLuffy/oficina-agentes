@@ -290,3 +290,8 @@ fecha_utc,agente,moneda,tipo,precio_eur,importe_eur,motivo,coste_eur
 2026-12-04T15:00+00:00,Rebote,XBTEUR,COMPRA,47167.572,4.54,senal compradora,0.0204
 2026-12-04T16:00+00:00,Rebote rapido,XBTEUR,COMPRA,46756.9668,5.0,senal compradora,0.0225
 2026-12-04T18:00+00:00,Rebote rapido,XBTEUR,VENTA,45193.29205,4.79,stop de perdida (-3.3 %),0.0217
+2026-12-04T22:47:44+00:00,Rebalanceo semanal,XBTEUR,VENTA,42191.2938,1.26,apagado por riesgo,0.0057
+2026-12-04T22:47:44+00:00,Rebalanceo semanal,ETHEUR,VENTA,1291.044155,1.38,apagado por riesgo,0.0062
+2026-12-04T22:47:44+00:00,Rebalanceo semanal,SOLEUR,VENTA,53.25336,1.41,apagado por riesgo,0.0064
+2026-12-04T22:47:44+00:00,Rebalanceo semanal,XRPEUR,VENTA,0.657401,1.37,apagado por riesgo,0.0062
+2026-12-04T22:47:44+00:00,Rebalanceo semanal,ADAEUR,VENTA,0.112455,1.42,apagado por riesgo,0.0064
