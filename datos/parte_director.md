@@ -1,17 +1,17 @@
 # Parte del director
 
-Actualizado: 2026-12-03T23:48:44Z
+Actualizado: 2026-12-04T00:18:43Z
 
 **Hay avisos de riesgo.**
 
-- Fondo de 90,00 € (10,00 € por agente): vale 79,38 € (-10,62 €).
-- Capital total 79,38 € (-10,62 €, -11,80 %).
-- Mejor agente: Tendencia H1 (diaria) (+0,00 €) (sin ninguna operación). Peor: Rebalanceo semanal (-1,93 €).
+- Fondo de 90,00 € (10,00 € por agente): vale 79,22 € (-10,78 €).
+- Capital total 79,22 € (-10,78 €, -11,98 %).
+- Mejor agente: Tendencia H1 (diaria) (+0,00 €) (sin ninguna operación). Peor: Rebalanceo semanal (-1,96 €).
 - Ganan dinero 0 de 9 agentes; pierden 8; 1 están igual.
-- 9 de 9 agentes pierden menos que «Comprar y mantener» (7,35 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
-- 9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (7,71 €).
+- 9 de 9 agentes pierden menos que «Comprar y mantener» (7,29 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
+- 9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (7,67 €).
 - Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (-0,23 €). Peor: Cruce 10/30 (-0,98 €).
-- Frente a 2000 agentes que entran al azar con las mismas operaciones: 4 de 7 lo hacen mejor que la mitad; el mejor es Rebote rapido (supera al 80 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
+- Frente a 2000 agentes que entran al azar con las mismas operaciones: 4 de 7 lo hacen mejor que la mitad; el mejor es Rebote rapido (supera al 81 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
 - Veredictos (CRITERIOS §8.3): 0 de 1 agentes juzgados pasan. Pasar no basta para dinero real: haría falta una confirmación de 90 días.
 - Costes pagados entre todos: 5,76 €.
 - 6 con monedas, 3 en efectivo, 0 apagados.
@@ -20,7 +20,7 @@ Actualizado: 2026-12-03T23:48:44Z
 Avisos:
 - Cruce 10/30 acumula una caída máxima del 21,9 %.
 - Cruce 5/20 acumula una caída máxima del 17,5 %.
-- Momentum acumula una caída máxima del 17,6 %.
+- Momentum acumula una caída máxima del 18,0 %.
 - Rebote acumula una caída máxima del 17,9 %.
 - Rebote rapido acumula una caída máxima del 14,4 %.
 - Rebalanceo semanal acumula una caída máxima del 23,1 %.
