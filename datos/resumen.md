@@ -1,6 +1,6 @@
 # Oficina de agentes (dinero ficticio)
 
-Ultima actualizacion: 2026-12-04T01:47:47+00:00 UTC · Precio BTC/EUR: 48679 (Kraken)
+Ultima actualizacion: 2026-12-04T02:17:43+00:00 UTC · Precio BTC/EUR: 48420 (Kraken)
 En marcha desde: 2026-11-11T23:09:56+00:00 UTC (22.1 dias)
 Monedas vigiladas: las 20 de mayor volumen contra EUR (con datos en esta ejecucion: 20) · cada agente puede tener hasta 2 a la vez, 5.00 EUR en cada una · los agentes de senales solo compran XBT, ETH
 Sin agente principal: Tendencia H1 no paso la prueba historica (ver CRITERIOS.md y backtest_h1.md). Todos los agentes son exploratorios: que alguno gane puede ser casualidad.
@@ -8,18 +8,18 @@ Costes simulados por operacion: comision 0.40 % + deslizamiento 0.05 % (0.3 % en
 
 | Agente | Capital (EUR) | Resultado (EUR) | Resultado (%) | Dif. vs Comprar y mantener (EUR, desde su inicio) | Operaciones | Costes pagados (EUR) | Antes de costes (EUR) | Desde | Estado |
 |---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| Cruce 10/30 | 8.15 | -1.85 | -18.54 % | +0.84 | 33 | 0.68 | -1.17 | 2026-11-11 | Con ETH |
-| Cruce 5/20 | 8.35 | -1.65 | -16.52 % | +1.04 | 57 | 1.18 | -0.48 | 2026-11-11 | Con ETH |
-| Momentum | 8.19 | -1.81 | -18.14 % | +0.88 | 44 | 0.90 | -0.91 | 2026-11-11 | Con ETH, XBT |
-| Rebote | 8.58 | -1.42 | -14.18 % | +1.28 | 45 | 0.94 | -0.48 | 2026-11-11 | Con XBT |
-| Cruce 10/30 + filtro | 9.67 | -0.33 | -3.27 % | +2.37 | 6 | 0.13 | -0.19 | 2026-11-11 | En efectivo |
-| Cruce 3/8 rapido | 9.42 | -0.58 | -5.84 % | +2.11 | 28 | 0.61 | +0.02 | 2026-11-11 | En efectivo |
-| Rebote rapido | 8.73 | -1.27 | -12.68 % | +1.43 | 60 | 1.29 | +0.02 | 2026-11-11 | En efectivo |
-| Rebalanceo semanal | 8.07 | -1.93 | -19.28 % | +0.77 | 5 | 0.04 | -1.88 | 2026-11-11 | Con ADA, ETH, SOL, XBT, XRP |
-| Tendencia H1 (diaria) | 10.00 | +0.00 | +0.00 % | +2.70 | 0 | 0.00 | +0.00 | 2026-11-11 | En efectivo |
-| Comprar y mantener (solo BTC) | 7.30 | -2.70 | -26.95 % | 0.00 | 1 | 0.04 | -2.65 | 2026-11-11 | Referencia |
-| Comprar y mantener (cesta) | 7.65 | -2.35 | -23.47 % | +0.35 | 2 | 0.04 | -2.30 | 2026-11-11 | Referencia: 2 monedas del inicio a partes iguales |
-| Mantener la cesta del Rebalanceo | 8.07 | -1.93 | -19.28 % | +0.77 | 5 | 0.04 | -1.88 | 2026-11-11 | Referencia del Rebalanceo: sus 5 monedas sin rebalancear |
+| Cruce 10/30 | 8.14 | -1.86 | -18.64 % | +0.87 | 33 | 0.68 | -1.18 | 2026-11-11 | Con ETH |
+| Cruce 5/20 | 8.34 | -1.66 | -16.63 % | +1.07 | 57 | 1.18 | -0.49 | 2026-11-11 | Con ETH |
+| Momentum | 8.16 | -1.84 | -18.42 % | +0.89 | 44 | 0.90 | -0.94 | 2026-11-11 | Con ETH, XBT |
+| Rebote | 8.56 | -1.44 | -14.43 % | +1.29 | 45 | 0.94 | -0.50 | 2026-11-11 | Con XBT |
+| Cruce 10/30 + filtro | 9.67 | -0.33 | -3.27 % | +2.41 | 6 | 0.13 | -0.19 | 2026-11-11 | En efectivo |
+| Cruce 3/8 rapido | 9.42 | -0.58 | -5.84 % | +2.15 | 28 | 0.61 | +0.02 | 2026-11-11 | En efectivo |
+| Rebote rapido | 8.73 | -1.27 | -12.68 % | +1.47 | 60 | 1.29 | +0.02 | 2026-11-11 | En efectivo |
+| Rebalanceo semanal | 8.04 | -1.96 | -19.64 % | +0.77 | 5 | 0.04 | -1.92 | 2026-11-11 | Con ADA, ETH, SOL, XBT, XRP |
+| Tendencia H1 (diaria) | 10.00 | +0.00 | +0.00 % | +2.73 | 0 | 0.00 | +0.00 | 2026-11-11 | En efectivo |
+| Comprar y mantener (solo BTC) | 7.27 | -2.73 | -27.34 % | 0.00 | 1 | 0.04 | -2.69 | 2026-11-11 | Referencia |
+| Comprar y mantener (cesta) | 7.62 | -2.38 | -23.75 % | +0.36 | 2 | 0.04 | -2.33 | 2026-11-11 | Referencia: 2 monedas del inicio a partes iguales |
+| Mantener la cesta del Rebalanceo | 8.04 | -1.96 | -19.64 % | +0.77 | 5 | 0.04 | -1.92 | 2026-11-11 | Referencia del Rebalanceo: sus 5 monedas sin rebalancear |
 
 Rebalanceo semanal frente a mantener sus mismas 5 monedas sin rebalancear: +0.00 EUR (la columna «Dif. vs Comprar y mantener» lo compara solo con BTC).
 
@@ -31,7 +31,7 @@ Riesgo (calculado con el historial guardado):
 |---|---:|---:|---:|
 | Cruce 10/30 | -21.89 % | 0 | 16 |
 | Cruce 5/20 | -17.50 % | 4 | 24 |
-| Momentum | -18.18 % | 1 | 20 |
+| Momentum | -18.48 % | 1 | 20 |
 | Rebote | -17.90 % | 7 | 15 |
 | Cruce 10/30 + filtro | -3.59 % | 0 | 3 |
 | Cruce 3/8 rapido | -7.20 % | 3 | 11 |
