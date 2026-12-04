@@ -1,19 +1,19 @@
 # Diagnóstico de la señal (dinero ficticio)
 
-Actualizado: 2026-12-04T19:48:43Z · 22.9 días desde el inicio de la v5 · reglas: CRITERIOS.md §8
+Actualizado: 2026-12-04T19:56:04Z · 22.9 días desde el inicio de la v5 · reglas: CRITERIOS.md §8
 
-Mercado («Comprar y mantener (cesta)», BTC y ETH a partes iguales): -2,75 €.
+Mercado («Comprar y mantener (cesta)», BTC y ETH a partes iguales): -2,74 €.
 
 | Agente | Resultado | Tiempo invertido | Efecto de estar fuera | Efecto de la señal | Mejor que el azar | Azar: típico (5 %–95 %) | Cerradas |
 |---|---:|---:|---:|---:|---:|---|---:|
-| Cruce 10/30 | -2,03 € | 36 % | +1,77 € | -1,05 € | 24 % | -1,59 € (-2,65 € a -0,60 €) | 17 |
-| Cruce 5/20 | -1,85 € | 33 % | +1,85 € | -0,95 € | 64 % | -2,09 € (-3,11 € a -1,11 €) | 29 |
+| Cruce 10/30 | -2,03 € | 36 % | +1,76 € | -1,05 € | 24 % | -1,59 € (-2,65 € a -0,60 €) | 17 |
+| Cruce 5/20 | -1,85 € | 33 % | +1,85 € | -0,96 € | 64 % | -2,09 € (-3,11 € a -1,11 €) | 29 |
 | Momentum | -1,94 € | 36 % | +1,77 € | -0,96 € | 48 % | -1,89 € (-3,00 € a -0,87 €) | 23 |
 | Rebote | -1,72 € | 39 % | +1,68 € | -0,66 € | 69 % | -2,08 € (-3,26 € a -1,02 €) | 23 |
-| Cruce 10/30 + filtro | -0,33 € | 4 % | +2,64 € | -0,21 € | 33 % | -0,23 € (-0,66 € a +0,08 €) | 3 |
-| Cruce 3/8 rapido | -0,58 € | 10 % | +2,48 € | -0,32 € | 81 % | -0,89 € (-1,57 € a -0,33 €) | 14 |
-| Rebote rapido | -1,78 € | 13 % | +2,39 € | -1,41 € | 52 % | -1,80 € (-2,60 € a -1,13 €) | 33 |
-| Tendencia H1 (diaria) | +0,00 € | 0 % | +2,75 € | +0,00 € | — | — | 0 |
+| Cruce 10/30 + filtro | -0,33 € | 4 % | +2,63 € | -0,22 € | 33 % | -0,23 € (-0,66 € a +0,08 €) | 3 |
+| Cruce 3/8 rapido | -0,58 € | 10 % | +2,47 € | -0,32 € | 81 % | -0,89 € (-1,57 € a -0,33 €) | 14 |
+| Rebote rapido | -1,78 € | 13 % | +2,38 € | -1,42 € | 52 % | -1,80 € (-2,60 € a -1,13 €) | 33 |
+| Tendencia H1 (diaria) | +0,00 € | 0 % | +2,74 € | +0,00 € | — | — | 0 |
 
 Cómo leerlo:
 - **Efecto de estar fuera**: lo que se ahorra (o se pierde) por no estar invertido todo el tiempo. En un mercado que cae es positivo aunque la señal no sirva.
