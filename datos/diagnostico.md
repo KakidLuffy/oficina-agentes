@@ -1,19 +1,19 @@
 # Diagnóstico de la señal (dinero ficticio)
 
-Actualizado: 2026-12-04T21:48:42Z · 22.9 días desde el inicio de la v5 · reglas: CRITERIOS.md §8
+Actualizado: 2026-12-04T22:18:40Z · 23.0 días desde el inicio de la v5 · reglas: CRITERIOS.md §8
 
-Mercado («Comprar y mantener (cesta)», BTC y ETH a partes iguales): -2,91 €.
+Mercado («Comprar y mantener (cesta)», BTC y ETH a partes iguales): -2,92 €.
 
 | Agente | Resultado | Tiempo invertido | Efecto de estar fuera | Efecto de la señal | Mejor que el azar | Azar: típico (5 %–95 %) | Cerradas |
 |---|---:|---:|---:|---:|---:|---|---:|
-| Cruce 10/30 | -2,03 € | 35 % | +1,88 € | -1,00 € | 24 % | -1,61 € (-2,67 € a -0,65 €) | 17 |
-| Cruce 5/20 | -1,85 € | 33 % | +1,96 € | -0,91 € | 66 % | -2,12 € (-3,21 € a -1,13 €) | 29 |
-| Momentum | -1,94 € | 35 % | +1,88 € | -0,91 € | 48 % | -1,91 € (-3,10 € a -0,91 €) | 23 |
-| Rebote | -1,90 € | 39 % | +1,78 € | -0,77 € | 59 % | -2,10 € (-3,26 € a -1,02 €) | 23 |
-| Cruce 10/30 + filtro | -0,33 € | 4 % | +2,79 € | -0,21 € | 34 % | -0,24 € (-0,66 € a +0,08 €) | 3 |
-| Cruce 3/8 rapido | -0,58 € | 10 % | +2,63 € | -0,30 € | 80 % | -0,90 € (-1,58 € a -0,32 €) | 14 |
-| Rebote rapido | -1,78 € | 13 % | +2,53 € | -1,40 € | 54 % | -1,83 € (-2,62 € a -1,11 €) | 33 |
-| Tendencia H1 (diaria) | +0,00 € | 0 % | +2,91 € | +0,00 € | — | — | 0 |
+| Cruce 10/30 | -2,03 € | 35 % | +1,88 € | -0,99 € | 24 % | -1,62 € (-2,72 € a -0,64 €) | 17 |
+| Cruce 5/20 | -1,85 € | 32 % | +1,97 € | -0,90 € | 67 % | -2,11 € (-3,30 € a -1,15 €) | 29 |
+| Momentum | -1,94 € | 35 % | +1,89 € | -0,90 € | 49 % | -1,92 € (-3,00 € a -0,84 €) | 23 |
+| Rebote | -1,92 € | 39 % | +1,78 € | -0,78 € | 60 % | -2,13 € (-3,23 € a -1,06 €) | 23 |
+| Cruce 10/30 + filtro | -0,33 € | 4 % | +2,80 € | -0,21 € | 33 % | -0,24 € (-0,66 € a +0,09 €) | 3 |
+| Cruce 3/8 rapido | -0,58 € | 10 % | +2,64 € | -0,30 € | 81 % | -0,91 € (-1,56 € a -0,33 €) | 14 |
+| Rebote rapido | -1,78 € | 13 % | +2,53 € | -1,39 € | 53 % | -1,82 € (-2,63 € a -1,10 €) | 33 |
+| Tendencia H1 (diaria) | +0,00 € | 0 % | +2,92 € | +0,00 € | — | — | 0 |
 
 Cómo leerlo:
 - **Efecto de estar fuera**: lo que se ahorra (o se pierde) por no estar invertido todo el tiempo. En un mercado que cae es positivo aunque la señal no sirva.
