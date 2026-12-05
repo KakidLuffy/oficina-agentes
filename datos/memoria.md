@@ -12,6 +12,7 @@ Aquí quedan las reglas y las decisiones. El director y el laboratorio la leen p
 
 ## Registro de decisiones y cambios (lo más reciente primero)
 
+- 2026-12-05 13:18 · **decision** · Rebote se apaga por riesgo (capital bajo 7 €).
 - 2026-12-04 22:48 · **decision** · Rebalanceo semanal se apaga por riesgo (capital bajo 7 €).
 - 2026-12-03 22:18 · **hito** · Rebote rapido ya es evaluable (22 días y 30 cierres). Resultado actual -1,27 €.
 - 2026-12-03 22:18 · **decision** · Veredicto de Rebote rapido (CRITERIOS §8.3): NO PASA (azar 79.0 %, señal -0,99 €, resultado -1,27 €), el 2026-12-03. Motivos: azar 79.0 % < 99,5 %; efecto de la señal -0,99 €; no gana dinero (-1,27 €).
