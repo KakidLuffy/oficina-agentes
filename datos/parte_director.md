@@ -1,16 +1,16 @@
 # Parte del director
 
-Actualizado: 2026-12-06T04:18:48Z
+Actualizado: 2026-12-06T04:48:41Z
 
 **Hay avisos de riesgo.**
 
-- Fondo de 90,00 € (10,00 € por agente): vale 74,70 € (-15,30 €).
-- Capital total 74,70 € (-15,30 €, -17,00 %).
+- Fondo de 90,00 € (10,00 € por agente): vale 74,68 € (-15,32 €).
+- Capital total 74,68 € (-15,32 €, -17,02 %).
 - Mejor agente: Tendencia H1 (diaria) (+0,00 €) (sin ninguna operación). Peor: Rebalanceo semanal (-3,16 €).
 - Ganan dinero 0 de 9 agentes; pierden 8; 1 están igual.
-- 9 de 9 agentes pierden menos que «Comprar y mantener» (6,15 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
-- 9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (6,56 €).
-- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (-0,19 €). Peor: Rebote rapido (-2,09 €).
+- 9 de 9 agentes pierden menos que «Comprar y mantener» (6,13 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
+- 9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (6,55 €).
+- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (-0,19 €). Peor: Rebote rapido (-2,08 €).
 - Frente a 2000 agentes que entran al azar con las mismas operaciones: 3 de 7 lo hacen mejor que la mitad; el mejor es Cruce 3/8 rapido (supera al 83 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
 - Veredictos (CRITERIOS §8.3): 0 de 1 agentes juzgados pasan. Pasar no basta para dinero real: haría falta una confirmación de 90 días.
 - Costes pagados entre todos: 6,32 €.
@@ -19,7 +19,7 @@ Actualizado: 2026-12-06T04:18:48Z
 
 Avisos:
 - Cruce 10/30 acumula una caída máxima del 21,9 %.
-- Cruce 5/20 acumula una caída máxima del 18,7 %.
+- Cruce 5/20 acumula una caída máxima del 18,8 %.
 - Momentum acumula una caída máxima del 19,7 %.
 - Rebote está apagado por riesgo.
 - Rebote rapido está cerca del límite de 7 € (7,47 €).
