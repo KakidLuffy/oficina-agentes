@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-06T01:18:19Z",
+ "generado": "2026-12-06T01:18:42Z",
  "criterios": "CRITERIOS.md §8",
  "desde": "2026-11-11T23:09:56+00:00",
  "dias": 24.1,
@@ -54,8 +54,8 @@
    "efecto_fuera": 2.386,
    "efecto_senal": -0.6829,
    "azar": {
-    "resultado_recalculado": -1.9272,
-    "percentil": 0.722,
+    "resultado_recalculado": -1.9237,
+    "percentil": 0.7255,
     "mediana": -2.3866,
     "p5": -3.7347,
     "p95": -1.1576,
@@ -74,7 +74,7 @@
    "azar": {
     "resultado_recalculado": -3.0936,
     "percentil": 0.2925,
-    "mediana": -2.617,
+    "mediana": -2.6169,
     "p5": -4.0956,
     "p95": -1.3231,
     "operaciones_usadas": 25,
@@ -127,7 +127,7 @@
    "efecto_senal": -2.0614,
    "azar": {
     "resultado_recalculado": -2.5251,
-    "percentil": 0.2425,
+    "percentil": 0.242,
     "mediana": -2.1056,
     "p5": -3.0348,
     "p95": -1.2855,
