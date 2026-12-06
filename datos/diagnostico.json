@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-06T18:19:11Z",
+ "generado": "2026-12-06T18:19:23Z",
  "criterios": "CRITERIOS.md §8",
  "desde": "2026-11-11T23:09:56+00:00",
  "dias": 24.8,
@@ -12,14 +12,14 @@
   {
    "nombre": "Cruce 10/30",
    "resultado": -1.7293,
-   "exposicion": 0.3438,
+   "exposicion": 0.3439,
    "operaciones": 19,
    "cerradas": 17,
    "efecto_fuera": 2.0866,
    "efecto_senal": -0.6359,
    "azar": {
-    "resultado_recalculado": -1.7658,
-    "percentil": 0.644,
+    "resultado_recalculado": -1.7669,
+    "percentil": 0.6435,
     "mediana": -2.0554,
     "p5": -3.5107,
     "p95": -0.7854,
@@ -36,7 +36,7 @@
    "efecto_fuera": 2.1567,
    "efecto_senal": -0.512,
    "azar": {
-    "resultado_recalculado": -1.5717,
+    "resultado_recalculado": -1.5726,
     "percentil": 0.8645,
     "mediana": -2.4339,
     "p5": -3.8331,
@@ -54,7 +54,7 @@
    "efecto_fuera": 2.0593,
    "efecto_senal": -0.2403,
    "azar": {
-    "resultado_recalculado": -1.3987,
+    "resultado_recalculado": -1.3996,
     "percentil": 0.8805,
     "mediana": -2.3528,
     "p5": -3.7918,
@@ -76,7 +76,7 @@
     "percentil": 0.246,
     "mediana": -2.5024,
     "p5": -4.0514,
-    "p95": -1.1826,
+    "p95": -1.1838,
     "operaciones_usadas": 25,
     "sin_precio": 0
    }
