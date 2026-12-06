@@ -1,17 +1,17 @@
 # Parte del director
 
-Actualizado: 2026-12-06T14:48:42Z
+Actualizado: 2026-12-06T15:18:41Z
 
 **Hay avisos de riesgo.**
 
-- Fondo de 90,00 € (10,00 € por agente): vale 75,51 € (-14,49 €).
-- Capital total 75,51 € (-14,49 €, -16,10 %).
+- Fondo de 90,00 € (10,00 € por agente): vale 75,58 € (-14,42 €).
+- Capital total 75,58 € (-14,42 €, -16,03 %).
 - Mejor agente: Tendencia H1 (diaria) (+0,00 €) (sin ninguna operación). Peor: Rebalanceo semanal (-3,16 €).
 - Ganan dinero 0 de 9 agentes; pierden 8; 1 están igual.
-- 9 de 9 agentes pierden menos que «Comprar y mantener» (6,40 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
-- 9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (6,77 €).
-- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (-0,20 €). Peor: Rebote rapido (-2,12 €).
-- Frente a 2000 agentes que entran al azar con las mismas operaciones: 4 de 7 lo hacen mejor que la mitad; el mejor es Momentum (supera al 90 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
+- 9 de 9 agentes pierden menos que «Comprar y mantener» (6,42 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
+- 9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (6,79 €).
+- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (-0,21 €). Peor: Rebote rapido (-2,12 €).
+- Frente a 2000 agentes que entran al azar con las mismas operaciones: 4 de 7 lo hacen mejor que la mitad; el mejor es Momentum (supera al 89 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
 - Veredictos (CRITERIOS §8.3): 0 de 1 agentes juzgados pasan. Pasar no basta para dinero real: haría falta una confirmación de 90 días.
 - Costes pagados entre todos: 6,35 €.
 - 3 con monedas, 4 en efectivo, 2 apagados.
