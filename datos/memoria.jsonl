@@ -39,3 +39,5 @@
 {"fecha": "2026-12-03T22:18:44Z", "tipo": "hito", "agente": "Rebote rapido", "texto": "Rebote rapido ya es evaluable (22 días y 30 cierres). Resultado actual -1,27 €."}
 {"fecha": "2026-12-04T22:48:42Z", "tipo": "decision", "agente": "Rebalanceo semanal", "texto": "Rebalanceo semanal se apaga por riesgo (capital bajo 7 €)."}
 {"fecha": "2026-12-05T13:18:42Z", "tipo": "decision", "agente": "Rebote", "texto": "Rebote se apaga por riesgo (capital bajo 7 €)."}
+{"fecha": "2026-12-07T15:18:41Z", "tipo": "decision", "agente": "Cruce 5/20", "texto": "Veredicto de Cruce 5/20 (CRITERIOS §8.3): NO PASA (azar 83.7 %, señal -0,52 €, resultado -1,57 €), el 2026-12-07. Motivos: azar 83.7 % < 99,5 %; efecto de la señal -0,52 €; no gana dinero (-1,57 €)."}
+{"fecha": "2026-12-07T15:18:41Z", "tipo": "hito", "agente": "Cruce 5/20", "texto": "Cruce 5/20 ya es evaluable (26 días y 31 cierres). Resultado actual -1,57 €."}

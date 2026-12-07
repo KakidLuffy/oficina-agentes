@@ -12,6 +12,8 @@ Aquí quedan las reglas y las decisiones. El director y el laboratorio la leen p
 
 ## Registro de decisiones y cambios (lo más reciente primero)
 
+- 2026-12-07 15:18 · **hito** · Cruce 5/20 ya es evaluable (26 días y 31 cierres). Resultado actual -1,57 €.
+- 2026-12-07 15:18 · **decision** · Veredicto de Cruce 5/20 (CRITERIOS §8.3): NO PASA (azar 83.7 %, señal -0,52 €, resultado -1,57 €), el 2026-12-07. Motivos: azar 83.7 % < 99,5 %; efecto de la señal -0,52 €; no gana dinero (-1,57 €).
 - 2026-12-05 13:18 · **decision** · Rebote se apaga por riesgo (capital bajo 7 €).
 - 2026-12-04 22:48 · **decision** · Rebalanceo semanal se apaga por riesgo (capital bajo 7 €).
 - 2026-12-03 22:18 · **hito** · Rebote rapido ya es evaluable (22 días y 30 cierres). Resultado actual -1,27 €.
