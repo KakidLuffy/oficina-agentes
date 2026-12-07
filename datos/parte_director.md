@@ -1,20 +1,20 @@
 # Parte del director
 
-Actualizado: 2026-12-07T02:48:48Z
+Actualizado: 2026-12-07T03:18:41Z
 
 **Hay avisos de riesgo.**
 
 - Fondo de 90,00 € (10,00 € por agente): vale 76,03 € (-13,97 €).
-- Capital total 76,03 € (-13,97 €, -15,52 %).
+- Capital total 76,03 € (-13,97 €, -15,53 %).
 - Mejor agente: Tendencia H1 (diaria) (+0,00 €) (sin ninguna operación). Peor: Rebalanceo semanal (-3,16 €).
 - Ganan dinero 0 de 9 agentes; pierden 8; 1 están igual.
 - 9 de 9 agentes pierden menos que «Comprar y mantener» (6,52 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
-- 8 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (6,90 €).
-- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 7 agentes con operaciones. Mejor: Momentum (-0,14 €). Peor: Rebote rapido (-2,10 €).
+- 7 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (6,92 €).
+- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 7 agentes con operaciones. Mejor: Momentum (-0,13 €). Peor: Rebote rapido (-2,10 €).
 - Frente a 2000 agentes que entran al azar con las mismas operaciones: 4 de 7 lo hacen mejor que la mitad; el mejor es Momentum (supera al 90 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
 - Veredictos (CRITERIOS §8.3): 0 de 1 agentes juzgados pasan. Pasar no basta para dinero real: haría falta una confirmación de 90 días.
-- Costes pagados entre todos: 6,40 €.
-- 3 con monedas, 4 en efectivo, 2 apagados.
+- Costes pagados entre todos: 6,44 €.
+- 4 con monedas, 3 en efectivo, 2 apagados.
 - Operaciones en las últimas 24 h: 6.
 
 Avisos:
