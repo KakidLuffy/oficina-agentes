@@ -1,11 +1,11 @@
 # Parte del director
 
-Actualizado: 2026-12-09T06:13:38Z
+Actualizado: 2026-12-09T06:18:43Z
 
 **Hay avisos de riesgo.**
 
-- Fondo de 90,00 € (10,00 € por agente): vale 74,76 € (-15,24 €).
-- Capital total 74,76 € (-15,24 €, -16,94 %).
+- Fondo de 90,00 € (10,00 € por agente): vale 74,75 € (-15,25 €).
+- Capital total 74,75 € (-15,25 €, -16,95 %).
 - Mejor agente: Tendencia H1 (diaria) (+0,00 €) (sin ninguna operación). Peor: Rebalanceo semanal (-3,16 €).
 - Ganan dinero 0 de 9 agentes; pierden 8; 1 están igual.
 - 9 de 9 agentes pierden menos que «Comprar y mantener» (6,57 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
