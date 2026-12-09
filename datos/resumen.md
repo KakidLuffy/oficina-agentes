@@ -1,6 +1,6 @@
 # Oficina de agentes (dinero ficticio)
 
-Ultima actualizacion: 2026-12-09T01:47:46+00:00 UTC · Precio BTC/EUR: 43718 (Kraken)
+Ultima actualizacion: 2026-12-09T02:17:44+00:00 UTC · Precio BTC/EUR: 43614 (Kraken)
 En marcha desde: 2026-11-11T23:09:56+00:00 UTC (27.1 dias)
 Monedas vigiladas: las 20 de mayor volumen contra EUR (con datos en esta ejecucion: 20) · cada agente puede tener hasta 2 a la vez, 5.00 EUR en cada una · los agentes de senales solo compran XBT, ETH
 Sin agente principal: Tendencia H1 no paso la prueba historica (ver CRITERIOS.md y backtest_h1.md). Todos los agentes son exploratorios: que alguno gane puede ser casualidad.
@@ -8,20 +8,20 @@ Costes simulados por operacion: comision 0.40 % + deslizamiento 0.05 % (0.3 % en
 
 | Agente | Capital (EUR) | Resultado (EUR) | Resultado (%) | Dif. vs Comprar y mantener (EUR, desde su inicio) | Operaciones | Costes pagados (EUR) | Antes de costes (EUR) | Desde | Estado |
 |---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| Cruce 10/30 | 8.23 | -1.77 | -17.66 % | +1.67 | 39 | 0.80 | -0.97 | 2026-11-11 | Con XBT |
-| Cruce 5/20 | 7.95 | -2.05 | -20.49 % | +1.39 | 71 | 1.46 | -0.59 | 2026-11-11 | Con XBT |
-| Momentum | 8.34 | -1.66 | -16.64 % | +1.78 | 54 | 1.09 | -0.57 | 2026-11-11 | En efectivo |
-| Rebote | 6.91 | -3.09 | -30.94 % | +0.35 | 50 | 1.03 | -2.06 | 2026-11-11 | Apagado por riesgo |
-| Cruce 10/30 + filtro | 9.67 | -0.33 | -3.27 % | +3.11 | 6 | 0.13 | -0.19 | 2026-11-11 | En efectivo |
-| Cruce 3/8 rapido | 9.23 | -0.77 | -7.70 % | +2.67 | 35 | 0.76 | -0.01 | 2026-11-11 | Con XBT |
-| Rebote rapido | 7.57 | -2.43 | -24.30 % | +1.01 | 84 | 1.74 | -0.69 | 2026-11-11 | En efectivo |
-| Rebalanceo semanal | 6.84 | -3.16 | -31.62 % | +0.28 | 10 | 0.08 | -3.09 | 2026-11-11 | Apagado por riesgo |
-| Tendencia H1 (diaria) | 10.00 | +0.00 | +0.00 % | +3.44 | 0 | 0.00 | +0.00 | 2026-11-11 | En efectivo |
-| Comprar y mantener (solo BTC) | 6.56 | -3.44 | -34.40 % | 0.00 | 1 | 0.04 | -3.39 | 2026-11-11 | Referencia |
-| Comprar y mantener (cesta) | 6.84 | -3.16 | -31.63 % | +0.28 | 2 | 0.04 | -3.12 | 2026-11-11 | Referencia: 2 monedas del inicio a partes iguales |
-| Mantener la cesta del Rebalanceo | 7.19 | -2.81 | -28.05 % | +0.63 | 5 | 0.04 | -2.76 | 2026-11-11 | Referencia del Rebalanceo: sus 5 monedas sin rebalancear |
+| Cruce 10/30 | 8.22 | -1.78 | -17.78 % | +1.68 | 39 | 0.80 | -0.98 | 2026-11-11 | Con XBT |
+| Cruce 5/20 | 7.94 | -2.06 | -20.61 % | +1.39 | 71 | 1.46 | -0.60 | 2026-11-11 | Con XBT |
+| Momentum | 8.34 | -1.66 | -16.64 % | +1.79 | 54 | 1.09 | -0.57 | 2026-11-11 | En efectivo |
+| Rebote | 6.91 | -3.09 | -30.94 % | +0.36 | 50 | 1.03 | -2.06 | 2026-11-11 | Apagado por riesgo |
+| Cruce 10/30 + filtro | 9.67 | -0.33 | -3.27 % | +3.13 | 6 | 0.13 | -0.19 | 2026-11-11 | En efectivo |
+| Cruce 3/8 rapido | 9.22 | -0.78 | -7.82 % | +2.67 | 35 | 0.76 | -0.02 | 2026-11-11 | Con XBT |
+| Rebote rapido | 7.57 | -2.43 | -24.30 % | +1.03 | 84 | 1.74 | -0.69 | 2026-11-11 | En efectivo |
+| Rebalanceo semanal | 6.84 | -3.16 | -31.62 % | +0.29 | 10 | 0.08 | -3.09 | 2026-11-11 | Apagado por riesgo |
+| Tendencia H1 (diaria) | 10.00 | +0.00 | +0.00 % | +3.46 | 0 | 0.00 | +0.00 | 2026-11-11 | En efectivo |
+| Comprar y mantener (solo BTC) | 6.54 | -3.46 | -34.55 % | 0.00 | 1 | 0.04 | -3.41 | 2026-11-11 | Referencia |
+| Comprar y mantener (cesta) | 6.82 | -3.18 | -31.84 % | +0.27 | 2 | 0.04 | -3.14 | 2026-11-11 | Referencia: 2 monedas del inicio a partes iguales |
+| Mantener la cesta del Rebalanceo | 7.18 | -2.82 | -28.22 % | +0.63 | 5 | 0.04 | -2.78 | 2026-11-11 | Referencia del Rebalanceo: sus 5 monedas sin rebalancear |
 
-Rebalanceo semanal frente a mantener sus mismas 5 monedas sin rebalancear: -0.36 EUR (la columna «Dif. vs Comprar y mantener» lo compara solo con BTC).
+Rebalanceo semanal frente a mantener sus mismas 5 monedas sin rebalancear: -0.34 EUR (la columna «Dif. vs Comprar y mantener» lo compara solo con BTC).
 
 Regla de Tendencia H1 (diaria) (ultimo cierre diario): ETH cierre del 2026-12-08 1315.61 frente a media de 100 dias 2000.32 (debajo: fuera); XBT cierre del 2026-12-08 43548.70 frente a media de 100 dias 66378.98 (debajo: fuera).
 
