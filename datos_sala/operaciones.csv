@@ -21,3 +21,5 @@ fecha_utc,agente,moneda,tipo,precio_eur,importe_eur,motivo,coste_eur
 2026-12-05T20:00+00:00,Sala: Ruptura 40/20 + filtro,STRKEUR,COMPRA,0.046503,1.6207,señal compradora,0.00729
 2026-12-07T20:00+00:00,Sala: Ruptura 40/20 + filtro,ZECEUR,VENTA,676.952355,1.9232,señal vendedora,0.00869
 2026-12-08T16:00+00:00,Sala: Ruptura 40/20 + filtro,ALGOEUR,VENTA,0.093323,2.3165,señal vendedora,0.01047
+2026-12-09T00:00+00:00,Sala: Ruptura 40/20 + filtro,PAXGEUR,VENTA,3422.98016,2.4594,señal vendedora,0.01731
+2026-12-09T04:00+00:00,Sala: Ruptura 40/20 + filtro,STRKEUR,VENTA,0.041369,1.4302,señal vendedora,0.00646
