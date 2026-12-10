@@ -1,16 +1,16 @@
 # Parte del director
 
-Actualizado: 2026-12-10T01:18:43Z
+Actualizado: 2026-12-10T01:48:43Z
 
 **Hay avisos de riesgo.**
 
-- Fondo de 90,00 € (10,00 € por agente): vale 75,66 € (-14,34 €).
-- Capital total 75,66 € (-14,34 €, -15,94 %).
+- Fondo de 90,00 € (10,00 € por agente): vale 75,31 € (-14,69 €).
+- Capital total 75,31 € (-14,69 €, -16,32 %).
 - Mejor agente: Tendencia H1 (diaria) (+0,00 €) (sin ninguna operación). Peor: Rebalanceo semanal (-3,16 €).
 - Ganan dinero 0 de 9 agentes; pierden 8; 1 están igual.
-- 9 de 9 agentes pierden menos que «Comprar y mantener» (6,83 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
-- 7 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (7,11 €).
-- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (-0,23 €). Peor: Rebote (-2,12 €).
+- 9 de 9 agentes pierden menos que «Comprar y mantener» (6,74 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
+- 7 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (7,02 €).
+- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (-0,23 €). Peor: Rebote (-2,09 €).
 - Frente a 2000 agentes que entran al azar con las mismas operaciones: 4 de 7 lo hacen mejor que la mitad; el mejor es Cruce 3/8 rapido (supera al 86 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
 - Veredictos (CRITERIOS §8.3): 0 de 2 agentes juzgados pasan. Pasar no basta para dinero real: haría falta una confirmación de 90 días.
 - Costes pagados entre todos: 7,17 €.
