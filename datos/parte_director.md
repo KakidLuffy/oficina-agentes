@@ -1,6 +1,6 @@
 # Parte del director
 
-Actualizado: 2026-12-11T18:48:45Z
+Actualizado: 2026-12-11T19:18:48Z
 
 **Hay avisos de riesgo.**
 
@@ -11,11 +11,11 @@ Actualizado: 2026-12-11T18:48:45Z
 - 9 de 9 agentes pierden menos que «Comprar y mantener» (6,51 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
 - 8 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (6,88 €).
 - Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (-0,23 €). Peor: Rebote rapido (-2,14 €).
-- Frente a 2000 agentes que entran al azar con las mismas operaciones: 4 de 7 lo hacen mejor que la mitad; el mejor es Cruce 3/8 rapido (supera al 88 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
+- Frente a 2000 agentes que entran al azar con las mismas operaciones: 4 de 7 lo hacen mejor que la mitad; el mejor es Cruce 3/8 rapido (supera al 87 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
 - Veredictos (CRITERIOS §8.3): 0 de 3 agentes juzgados pasan. Pasar no basta para dinero real: haría falta una confirmación de 90 días.
 - Costes pagados entre todos: 7,53 €.
 - 0 con monedas, 7 en efectivo, 2 apagados.
-- Operaciones en las últimas 24 h: 8.
+- Operaciones en las últimas 24 h: 7.
 
 Avisos:
 - Cruce 10/30 acumula una caída máxima del 21,9 %.
