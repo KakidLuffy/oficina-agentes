@@ -1,16 +1,16 @@
 # Parte del director
 
-Actualizado: 2026-12-11T09:18:50Z
+Actualizado: 2026-12-11T09:48:43Z
 
 **Hay avisos de riesgo.**
 
-- Fondo de 90,00 € (10,00 € por agente): vale 74,74 € (-15,26 €).
-- Capital total 74,74 € (-15,26 €, -16,95 %).
+- Fondo de 90,00 € (10,00 € por agente): vale 74,75 € (-15,25 €).
+- Capital total 74,75 € (-15,25 €, -16,94 %).
 - Mejor agente: Tendencia H1 (diaria) (+0,00 €) (sin ninguna operación). Peor: Rebalanceo semanal (-3,16 €).
 - Ganan dinero 0 de 9 agentes; pierden 8; 1 están igual.
-- 9 de 9 agentes pierden menos que «Comprar y mantener» (6,46 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
-- 9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (6,83 €).
-- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (-0,23 €). Peor: Rebote rapido (-2,20 €).
+- 9 de 9 agentes pierden menos que «Comprar y mantener» (6,47 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
+- 8 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (6,85 €).
+- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (-0,23 €). Peor: Rebote rapido (-2,19 €).
 - Frente a 2000 agentes que entran al azar con las mismas operaciones: 4 de 7 lo hacen mejor que la mitad; el mejor es Cruce 3/8 rapido (supera al 87 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
 - Veredictos (CRITERIOS §8.3): 0 de 3 agentes juzgados pasan. Pasar no basta para dinero real: haría falta una confirmación de 90 días.
 - Costes pagados entre todos: 7,46 €.
@@ -22,7 +22,7 @@ Avisos:
 - Cruce 5/20 acumula una caída máxima del 20,9 %.
 - Momentum acumula una caída máxima del 19,7 %.
 - Rebote está apagado por riesgo.
-- Rebote rapido está cerca del límite de 7 € (7,40 €).
+- Rebote rapido está cerca del límite de 7 € (7,41 €).
 - Rebalanceo semanal está apagado por riesgo.
 
 Revisión de datos: sin errores.
