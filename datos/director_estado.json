@@ -5,6 +5,7 @@
  ],
  "evaluables": [
   "Cruce 5/20",
+  "Momentum",
   "Rebote rapido"
  ],
  "lab_generado": "2026-12-07T17:19:22Z",
@@ -34,6 +35,19 @@
     "no gana dinero (-1,57 €)"
    ],
    "fecha": "2026-12-07T15:18:41Z"
+  },
+  "Momentum": {
+   "veredicto": "NO PASA",
+   "percentil": 0.773,
+   "efecto_senal": -0.5656,
+   "resultado": -1.6898,
+   "cierres": 30,
+   "motivos": [
+    "azar 77.3 % < 99,5 %",
+    "efecto de la señal -0,57 €",
+    "no gana dinero (-1,69 €)"
+   ],
+   "fecha": "2026-12-11T06:18:43Z"
   }
  },
  "semanas_candidatas": {
@@ -42,5 +56,5 @@
  "estado_prop": {
   "Ruptura 40/20 + filtro (6 h)": "Pendiente"
  },
- "actualizado": "2026-12-11T05:48:41Z"
+ "actualizado": "2026-12-11T06:18:43Z"
 }
