@@ -1,16 +1,16 @@
 # Parte del director
 
-Actualizado: 2026-12-11T00:18:44Z
+Actualizado: 2026-12-11T00:48:42Z
 
 **Hay avisos de riesgo.**
 
-- Fondo de 90,00 € (10,00 € por agente): vale 74,79 € (-15,21 €).
-- Capital total 74,79 € (-15,21 €, -16,90 %).
+- Fondo de 90,00 € (10,00 € por agente): vale 74,82 € (-15,18 €).
+- Capital total 74,82 € (-15,18 €, -16,87 %).
 - Mejor agente: Tendencia H1 (diaria) (+0,00 €) (sin ninguna operación). Peor: Rebalanceo semanal (-3,16 €).
 - Ganan dinero 0 de 9 agentes; pierden 8; 1 están igual.
-- 9 de 9 agentes pierden menos que «Comprar y mantener» (6,54 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
-- 7 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (6,91 €).
-- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (-0,23 €). Peor: Rebote rapido (-2,21 €).
+- 9 de 9 agentes pierden menos que «Comprar y mantener» (6,58 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
+- 7 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (6,95 €).
+- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (-0,23 €). Peor: Rebote rapido (-2,22 €).
 - Frente a 2000 agentes que entran al azar con las mismas operaciones: 4 de 7 lo hacen mejor que la mitad; el mejor es Cruce 3/8 rapido (supera al 87 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
 - Veredictos (CRITERIOS §8.3): 0 de 2 agentes juzgados pasan. Pasar no basta para dinero real: haría falta una confirmación de 90 días.
 - Costes pagados entre todos: 7,42 €.
@@ -28,14 +28,14 @@ Avisos:
 Revisión de datos: sin errores.
 
 Progreso hacia la evaluación (21 días y 30 cierres):
-- Cruce 10/30: 29.0 días, 21 cierres
-- Cruce 5/20: 29.0 días, 38 cierres ✔ evaluable · veredicto: NO PASA (azar 83.7 %, señal -0,52 €, resultado -1,57 €), el 2026-12-07
-- Momentum: 29.0 días, 29 cierres
-- Rebote: 29.0 días, 25 cierres
-- Cruce 10/30 + filtro: 29.0 días, 3 cierres
-- Cruce 3/8 rapido: 29.0 días, 18 cierres
-- Rebote rapido: 29.0 días, 44 cierres ✔ evaluable · veredicto: NO PASA (azar 79.0 %, señal -0,99 €, resultado -1,27 €), el 2026-12-03
-- Rebalanceo semanal: 29.0 días, 5 cierres
-- Tendencia H1 (diaria): 29.0 días, 0 cierres
+- Cruce 10/30: 29.1 días, 21 cierres
+- Cruce 5/20: 29.1 días, 38 cierres ✔ evaluable · veredicto: NO PASA (azar 83.7 %, señal -0,52 €, resultado -1,57 €), el 2026-12-07
+- Momentum: 29.1 días, 29 cierres
+- Rebote: 29.1 días, 25 cierres
+- Cruce 10/30 + filtro: 29.1 días, 3 cierres
+- Cruce 3/8 rapido: 29.1 días, 18 cierres
+- Rebote rapido: 29.1 días, 44 cierres ✔ evaluable · veredicto: NO PASA (azar 79.0 %, señal -0,99 €, resultado -1,27 €), el 2026-12-03
+- Rebalanceo semanal: 29.1 días, 5 cierres
+- Tendencia H1 (diaria): 29.1 días, 0 cierres
 
 Laboratorio: RUIDO (ver propuestas.md).
