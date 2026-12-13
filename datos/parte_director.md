@@ -1,6 +1,6 @@
 # Parte del director
 
-Actualizado: 2026-12-13T00:48:42Z
+Actualizado: 2026-12-13T01:18:42Z
 
 **Hay avisos de riesgo.**
 
@@ -15,7 +15,7 @@ Actualizado: 2026-12-13T00:48:42Z
 - Veredictos (CRITERIOS §8.3): 0 de 3 agentes juzgados pasan. Pasar no basta para dinero real: haría falta una confirmación de 90 días.
 - Costes pagados entre todos: 7,69 €.
 - 4 con monedas, 3 en efectivo, 2 apagados.
-- Operaciones en las últimas 24 h: 5.
+- Operaciones en las últimas 24 h: 3.
 
 Avisos:
 - Cruce 10/30 acumula una caída máxima del 21,9 %.
