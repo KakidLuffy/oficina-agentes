@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-13T03:18:47Z",
+ "generado": "2026-12-13T03:21:05Z",
  "criterios": "CRITERIOS.md §8",
  "desde": "2026-11-11T23:09:56+00:00",
  "dias": 31.2,
@@ -11,14 +11,14 @@
  "agentes": [
   {
    "nombre": "Cruce 10/30",
-   "resultado": -1.747,
-   "exposicion": 0.3704,
+   "resultado": -1.7443,
+   "exposicion": 0.3705,
    "operaciones": 23,
    "cerradas": 21,
    "efecto_fuera": 1.8698,
-   "efecto_senal": -0.6468,
+   "efecto_senal": -0.644,
    "azar": {
-    "resultado_recalculado": -1.7824,
+    "resultado_recalculado": -1.7826,
     "percentil": 0.634,
     "mediana": -2.0946,
     "p5": -3.7383,
@@ -29,14 +29,14 @@
   },
   {
    "nombre": "Cruce 5/20",
-   "resultado": -1.8394,
+   "resultado": -1.8366,
    "exposicion": 0.3503,
    "operaciones": 40,
    "cerradas": 38,
    "efecto_fuera": 1.9297,
-   "efecto_senal": -0.7991,
+   "efecto_senal": -0.7963,
    "azar": {
-    "resultado_recalculado": -1.8737,
+    "resultado_recalculado": -1.8739,
     "percentil": 0.83,
     "mediana": -2.7373,
     "p5": -4.2935,
@@ -47,14 +47,14 @@
   },
   {
    "nombre": "Momentum",
-   "resultado": -1.6017,
+   "resultado": -1.5989,
    "exposicion": 0.3649,
    "operaciones": 32,
    "cerradas": 30,
    "efecto_fuera": 1.8863,
-   "efecto_senal": -0.518,
+   "efecto_senal": -0.5152,
    "azar": {
-    "resultado_recalculado": -1.638,
+    "resultado_recalculado": -1.6382,
     "percentil": 0.809,
     "mediana": -2.4441,
     "p5": -4.1104,
@@ -69,8 +69,8 @@
    "exposicion": 0.3025,
    "operaciones": 25,
    "cerradas": 25,
-   "efecto_fuera": 2.0716,
-   "efecto_senal": -2.1957,
+   "efecto_fuera": 2.0717,
+   "efecto_senal": -2.1958,
    "azar": {
     "resultado_recalculado": -3.0936,
     "percentil": 0.1125,
@@ -83,12 +83,12 @@
   },
   {
    "nombre": "Cruce 10/30 + filtro",
-   "resultado": -0.2568,
+   "resultado": -0.2539,
    "exposicion": 0.0635,
    "operaciones": 5,
    "cerradas": 3,
-   "efecto_fuera": 2.7815,
-   "efecto_senal": -0.0684,
+   "efecto_fuera": 2.7814,
+   "efecto_senal": -0.0653,
    "azar": {
     "resultado_recalculado": -0.2988,
     "percentil": 0.5965,
