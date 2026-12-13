@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-13T17:48:28Z",
+ "generado": "2026-12-13T17:48:47Z",
  "titular": "Hay avisos de riesgo.",
  "lineas": [
   "Fondo de 90,00 € (10,00 € por agente): vale 75,10 € (-14,90 €).",
@@ -132,7 +132,7 @@
  "min_dias": 21,
  "min_cierres": 30,
  "diagnostico": {
-  "generado": "2026-12-13T17:48:28Z",
+  "generado": "2026-12-13T17:48:47Z",
   "agentes": [
    {
     "nombre": "Cruce 10/30",
