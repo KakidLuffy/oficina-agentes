@@ -233,6 +233,27 @@ parámetros fijos**, sin búsqueda de parámetros. Declarado: quien las eligió 
 - Se ejecuta **una sola vez** (`laboratorio_h2.py`, lanzado a mano). No se repite con otros parámetros. Cualquier cambio
   sería una hipótesis H3 con su propio registro.
 
+## 11. Sala Bitvavo: compra periódica (registrada el 14-dic-2026, ANTES de escribir su código)
+
+Dinero ficticio. Pedido del usuario: una sala nueva desde cero, con otro exchange y con los arreglos de realismo.
+**No es trading activo ni un agente de señales**: es la alternativa sencilla con la que comparar la oficina el 9-feb-2027.
+No toca la v5, ni la sala abierta, ni la regla de parada (§9).
+
+- **Exchange**: Bitvavo (MiCA, mercados en EUR). Precio = último precio de `GET /v2/ticker/price` de BTC-EUR y ETH-EUR.
+  Binance se descartó porque cierra las cuentas de España el 31-dic-2026.
+- **Costes**: comisión de taker de Bitvavo para quien opera menos de 100.000 € al mes, **0,25 %**, más un deslizamiento del
+  **0,05 %** (los mismos que la oficina usa con monedas de mucho volumen).
+- **Importe mínimo real**: antes de cada compra se lee `minOrderInQuoteAsset` de `GET /v2/markets`. Si la compra de esa
+  semana no llega al mínimo, ese dinero se guarda y se suma a la compra de la semana siguiente.
+- **Dos carteras de 90 €**, el mismo capital que el fondo de la oficina:
+  1. **«Compra semanal»**: 10 € cada 7 días (5 € de BTC y 5 € de ETH) durante 9 semanas, empezando en la primera
+     ejecución. Después solo mantiene. Así termina de invertir alrededor del 9-feb.
+  2. **«Todo de golpe al inicio»**: 45 € de BTC y 45 € de ETH en la primera ejecución, y mantener.
+- No vende nunca, no tiene stops ni se apaga.
+- **Qué se mira el 9-feb**: el valor de las dos carteras frente al fondo de la oficina (90 €) en el mismo periodo.
+  Es una comparación descriptiva, no un examen: no hay veredicto ni puede justificar dinero real por sí sola.
+- Código: `sala_bitvavo.py`. Datos: `datos_bitvavo/`. Se ejecuta cada 6 horas. En el panel: «Sala Bitvavo».
+
 ## Registro de resultados
 
 - **11-nov-2026, prueba histórica de H1: NO PASA** (`datos/backtest_h1.md`). Con datos de Coinbase desde el 2-sep-2017, H1 se apagó por su propia regla del −15 % el 30-dic-2017, a los 4 meses. Hasta ese día ganó un +65,4 %, frente al +72,4 % de la cesta al 50 %, y su caída máxima fue mayor (−19,3 % frente a −17,6 %). Las medias de 50, 150 y 200 días tampoco superan a la cesta. Sin la regla del −15 % (dato solo informativo) habría ganado un +328 %, frente al +525 % de la cesta al 50 %, aunque con menos caída (−43 % frente a −69 %). **Conforme a la sección 2, H1 queda descartada como hipótesis principal.** La v5 sigue en marcha como exploración. Una variante de H1 sin la regla del −15 % sería una hipótesis NUEVA y contaría como una comparación más.
