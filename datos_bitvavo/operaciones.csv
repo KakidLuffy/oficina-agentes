@@ -1,0 +1,5 @@
+fecha_utc,agente,moneda,tipo,precio_eur,importe_eur,motivo,coste_eur
+2026-12-14T12:55+00:00,Compra semanal,XBTEUR,COMPRA,43558.77,5.0,compra semanal 1 de 9,0.015
+2026-12-14T12:55+00:00,Compra semanal,ETHEUR,COMPRA,1348.67,5.0,compra semanal 1 de 9,0.015
+2026-12-14T12:55+00:00,Todo de golpe al inicio,XBTEUR,COMPRA,43558.77,45.0,todo de golpe al inicio,0.1349
+2026-12-14T12:55+00:00,Todo de golpe al inicio,ETHEUR,COMPRA,1348.67,45.0,todo de golpe al inicio,0.1349

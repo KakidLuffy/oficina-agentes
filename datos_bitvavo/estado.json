@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "exchange": "Bitvavo",
+  "capital_inicial": 90.0,
+  "fee": 0.0025,
+  "slip": 0.0005,
+  "min_dias": 57,
+  "min_cerradas": 0,
+  "inicio": "2026-12-14T12:55:54+00:00",
+  "precios": {
+    "XBTEUR": 43537.0,
+    "ETHEUR": 1348.0
+  },
+  "minimos": {
+    "XBTEUR": 5.0,
+    "ETHEUR": 5.0
+  },
+  "agentes": [
+    {
+      "nombre": "Compra semanal",
+      "efectivo": 80.0,
+      "posiciones": {
+        "XBTEUR": 0.00011450048226225681,
+        "ETHEUR": 0.003698076777634922
+      },
+      "apagado": false,
+      "operaciones": 2,
+      "costes": 0.02998500749625066,
+      "inicio": "2026-12-14T12:55:54+00:00",
+      "precio_inicio": 43537.0,
+      "pendiente": {
+        "XBTEUR": 0.0,
+        "ETHEUR": 0.0
+      },
+      "semanas_hechas": 1
+    },
+    {
+      "nombre": "Todo de golpe al inicio",
+      "efectivo": 0.0,
+      "posiciones": {
+        "XBTEUR": 0.0010305043403603113,
+        "ETHEUR": 0.033282690998714295
+      },
+      "apagado": false,
+      "operaciones": 2,
+      "costes": 0.26986506746625594,
+      "inicio": "2026-12-14T12:55:54+00:00",
+      "precio_inicio": 43537.0,
+      "pendiente": {
+        "XBTEUR": 0.0,
+        "ETHEUR": 0.0
+      },
+      "semanas_hechas": 0
+    }
+  ]
+}
