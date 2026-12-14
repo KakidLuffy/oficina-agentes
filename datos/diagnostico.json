@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-14T12:49:09Z",
+ "generado": "2026-12-14T12:49:21Z",
  "criterios": "CRITERIOS.md §8",
  "desde": "2026-11-11T23:09:56+00:00",
  "dias": 32.6,
@@ -48,7 +48,7 @@
   {
    "nombre": "Momentum",
    "resultado": -1.6751,
-   "exposicion": 0.3685,
+   "exposicion": 0.3684,
    "operaciones": 32,
    "cerradas": 32,
    "efecto_fuera": 1.9515,

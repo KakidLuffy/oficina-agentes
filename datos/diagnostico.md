@@ -1,6 +1,6 @@
 # Diagnóstico de la señal (dinero ficticio)
 
-Actualizado: 2026-12-14T12:49:09Z · 32.6 días desde el inicio de la v5 · reglas: CRITERIOS.md §8
+Actualizado: 2026-12-14T12:49:21Z · 32.6 días desde el inicio de la v5 · reglas: CRITERIOS.md §8
 
 Mercado («Comprar y mantener (cesta)», BTC y ETH a partes iguales): -3,09 €.
 

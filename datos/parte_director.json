@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-14T12:49:09Z",
+ "generado": "2026-12-14T12:49:21Z",
  "titular": "Hay avisos de riesgo.",
  "lineas": [
   "Fondo de 90,00 € (10,00 € por agente): vale 74,70 € (-15,30 €).",
@@ -141,7 +141,7 @@
  "min_dias": 21,
  "min_cierres": 30,
  "diagnostico": {
-  "generado": "2026-12-14T12:49:09Z",
+  "generado": "2026-12-14T12:49:21Z",
   "agentes": [
    {
     "nombre": "Cruce 10/30",
@@ -182,7 +182,7 @@
    {
     "nombre": "Momentum",
     "resultado": -1.6751,
-    "exposicion": 0.3685,
+    "exposicion": 0.3684,
     "operaciones": 32,
     "cerradas": 32,
     "efecto_fuera": 1.9515,
