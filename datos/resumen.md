@@ -1,25 +1,25 @@
 # Oficina de agentes (dinero ficticio)
 
-Ultima actualizacion: 2026-12-14T00:17:43+00:00 UTC · Precio BTC/EUR: 44299 (Kraken)
-En marcha desde: 2026-11-11T23:09:56+00:00 UTC (32.0 dias)
+Ultima actualizacion: 2026-12-14T00:47:45+00:00 UTC · Precio BTC/EUR: 44272 (Kraken)
+En marcha desde: 2026-11-11T23:09:56+00:00 UTC (32.1 dias)
 Monedas vigiladas: las 20 de mayor volumen contra EUR (con datos en esta ejecucion: 20) · cada agente puede tener hasta 2 a la vez, 5.00 EUR en cada una · los agentes de senales solo compran XBT, ETH
 Sin agente principal: Tendencia H1 no paso la prueba historica (ver CRITERIOS.md y backtest_h1.md). Todos los agentes son exploratorios: que alguno gane puede ser casualidad.
 Costes simulados por operacion: comision 0.40 % + deslizamiento 0.05 % (0.3 % en monedas de poco volumen) · limite de perdida diaria: 0.40 EUR
 
 | Agente | Capital (EUR) | Resultado (EUR) | Resultado (%) | Dif. vs Comprar y mantener (EUR, desde su inicio) | Operaciones | Costes pagados (EUR) | Antes de costes (EUR) | Desde | Estado |
 |---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| Cruce 10/30 | 8.24 | -1.76 | -17.64 % | +1.59 | 45 | 0.91 | -0.85 | 2026-11-11 | Con ETH |
-| Cruce 5/20 | 8.05 | -1.95 | -19.51 % | +1.40 | 82 | 1.67 | -0.28 | 2026-11-11 | En efectivo |
-| Momentum | 8.38 | -1.62 | -16.21 % | +1.73 | 63 | 1.27 | -0.35 | 2026-11-11 | Con ETH |
+| Cruce 10/30 | 8.24 | -1.76 | -17.62 % | +1.59 | 45 | 0.91 | -0.85 | 2026-11-11 | Con ETH |
+| Cruce 5/20 | 8.05 | -1.95 | -19.51 % | +1.41 | 82 | 1.67 | -0.28 | 2026-11-11 | En efectivo |
+| Momentum | 8.38 | -1.62 | -16.18 % | +1.74 | 63 | 1.27 | -0.35 | 2026-11-11 | Con ETH |
 | Rebote | 6.91 | -3.09 | -30.94 % | +0.26 | 50 | 1.03 | -2.06 | 2026-11-11 | Apagado por riesgo |
-| Cruce 10/30 + filtro | 9.73 | -0.27 | -2.71 % | +3.08 | 9 | 0.20 | -0.07 | 2026-11-11 | Con ETH |
-| Cruce 3/8 rapido | 9.42 | -0.58 | -5.78 % | +2.77 | 36 | 0.78 | +0.21 | 2026-11-11 | En efectivo |
-| Rebote rapido | 7.47 | -2.53 | -25.28 % | +0.82 | 92 | 1.89 | -0.63 | 2026-11-11 | En efectivo |
+| Cruce 10/30 + filtro | 9.73 | -0.27 | -2.68 % | +3.09 | 9 | 0.20 | -0.07 | 2026-11-11 | Con ETH |
+| Cruce 3/8 rapido | 9.42 | -0.58 | -5.78 % | +2.78 | 36 | 0.78 | +0.21 | 2026-11-11 | En efectivo |
+| Rebote rapido | 7.47 | -2.53 | -25.28 % | +0.83 | 92 | 1.89 | -0.63 | 2026-11-11 | En efectivo |
 | Rebalanceo semanal | 6.84 | -3.16 | -31.62 % | +0.19 | 10 | 0.08 | -3.09 | 2026-11-11 | Apagado por riesgo |
-| Tendencia H1 (diaria) | 10.00 | +0.00 | +0.00 % | +3.35 | 0 | 0.00 | +0.00 | 2026-11-11 | En efectivo |
-| Comprar y mantener (solo BTC) | 6.65 | -3.35 | -33.53 % | 0.00 | 1 | 0.04 | -3.31 | 2026-11-11 | Referencia |
-| Comprar y mantener (cesta) | 7.02 | -2.98 | -29.81 % | +0.37 | 2 | 0.04 | -2.94 | 2026-11-11 | Referencia: 2 monedas del inicio a partes iguales |
-| Mantener la cesta del Rebalanceo | 7.20 | -2.80 | -27.99 % | +0.55 | 5 | 0.04 | -2.75 | 2026-11-11 | Referencia del Rebalanceo: sus 5 monedas sin rebalancear |
+| Tendencia H1 (diaria) | 10.00 | +0.00 | +0.00 % | +3.36 | 0 | 0.00 | +0.00 | 2026-11-11 | En efectivo |
+| Comprar y mantener (solo BTC) | 6.64 | -3.36 | -33.57 % | 0.00 | 1 | 0.04 | -3.31 | 2026-11-11 | Referencia |
+| Comprar y mantener (cesta) | 7.02 | -2.98 | -29.80 % | +0.38 | 2 | 0.04 | -2.94 | 2026-11-11 | Referencia: 2 monedas del inicio a partes iguales |
+| Mantener la cesta del Rebalanceo | 7.20 | -2.80 | -27.99 % | +0.56 | 5 | 0.04 | -2.75 | 2026-11-11 | Referencia del Rebalanceo: sus 5 monedas sin rebalancear |
 
 Rebalanceo semanal frente a mantener sus mismas 5 monedas sin rebalancear: -0.36 EUR (la columna «Dif. vs Comprar y mantener» lo compara solo con BTC).
 
