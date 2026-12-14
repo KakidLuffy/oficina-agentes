@@ -292,10 +292,14 @@ def main():
             verbo = "pierden menos que" if cesta < START else "van por encima de"
             lineas.append(f"{len(sup_c)} de {len(ag)} agentes {verbo} «Comprar y mantener (cesta)», las monedas del inicio a partes iguales ({euros(cesta)}).")
         lineas += lineas_diagnostico(diag)
-        if veredictos:
+        # Un agente apagado sin veredicto ya no puede llegar a 30 cierres: para la regla de parada (§9) cuenta como no aprobado
+        sin_veredicto = [x["nombre"] for x in ag if x["apagado"] and x["nombre"] not in veredictos]
+        if veredictos or sin_veredicto:
             pasan = [n for n, v in veredictos.items() if v["veredicto"] == "PASA"]
             lineas.append(f"Veredictos (CRITERIOS §8.3): {len(pasan)} de {len(veredictos)} agentes juzgados pasan"
-                          + (f" ({', '.join(pasan)})" if pasan else "") + ". Pasar no basta para dinero real: haría falta una confirmación de 90 días.")
+                          + (f" ({', '.join(pasan)})" if pasan else "")
+                          + (f"; además {len(sin_veredicto)} apagados sin veredicto ({', '.join(sin_veredicto)}), que cuentan como no aprobados (§9)" if sin_veredicto else "")
+                          + ". Pasar no basta para dinero real: haría falta una confirmación de 90 días.")
         costes = sum(num(a["raw"].get("costes")) for a in ag)
         if costes:
             lineas.append("Costes pagados entre todos: " + euros(costes) + ".")
@@ -380,7 +384,7 @@ def main():
         f.write("\n".join(md) + "\n")
 
     # parte
-    progreso = [{"nombre": x["nombre"], "dias": round(x["dias"], 1), "cierres": x["cierres"], "evaluable": x["evaluable"],
+    progreso = [{"nombre": x["nombre"], "dias": round(x["dias"], 1), "cierres": x["cierres"], "evaluable": x["evaluable"], "apagado": x["apagado"],
                  "veredicto": veredictos.get(x["nombre"])} for x in ag]
     if errores:
         titular = "Hay un problema con los datos: revisa antes de fiarte de las cifras."
@@ -402,10 +406,13 @@ def main():
     pm += [f"- ({p['nivel']}) {p['texto']}" for p in problemas]
     pm += ["", f"Progreso hacia la evaluación ({MIN_DIAS} días y {MIN_CIERRES} cierres):"]
     pm += [f"- {p['nombre']}: {p['dias']} días, {p['cierres']} cierres{' ✔ evaluable' if p['evaluable'] else ''}"
-           + (f" · veredicto: {texto_veredicto(p['veredicto'])}" if p.get("veredicto") else (" · veredicto pendiente del diagnóstico" if p["evaluable"] else ""))
+           + (f" · veredicto: {texto_veredicto(p['veredicto'])}" if p.get("veredicto") else
+              (" · apagado sin veredicto: cuenta como no aprobado (§9)" if p.get("apagado") else
+               (" · veredicto pendiente del diagnóstico" if p["evaluable"] else "")))
            for p in progreso]
     if veredicto:
-        pm += ["", f"Laboratorio: {str(veredicto).upper()} (ver propuestas.md)."]
+        pm += ["", f"Laboratorio: {str(veredicto).upper()} (ver propuestas.md). Parado desde el 14-dic: por la regla de parada (§9) "
+               "sus ideas ya no pueden entrar en la simulación."]
     with open(os.path.join(carpeta, "parte_director.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(pm) + "\n")
     with open(os.path.join(carpeta, "director_estado.json"), "w", encoding="utf-8") as f:

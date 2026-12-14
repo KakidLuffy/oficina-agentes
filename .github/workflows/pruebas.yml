@@ -1,0 +1,28 @@
+name: Pruebas del código
+
+# Pasa todas las pruebas cada vez que se sube código (no con las subidas de datos de los bots, que no tocan .py).
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**.py"
+      - ".github/workflows/**"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Todas las pruebas (sin internet)
+        run: python -m unittest discover -p "test_*.py" -v

@@ -1,9 +1,9 @@
-name: Laboratorio de estrategias (semanal)
+name: Laboratorio de estrategias (parado)
 
+# Parado el 14-dic-2026: por la regla de parada (CRITERIOS.md §9) sus ideas ya no pueden entrar en la simulación,
+# así que repetirlo cada lunes solo añadía ruido. Se puede lanzar a mano desde la pestaña Actions si hiciera falta.
 on:
-  schedule:
-    - cron: "23 5 * * 1"   # cada lunes
-  workflow_dispatch:       # o a mano desde la pestaña Actions
+  workflow_dispatch:
 
 permissions:
   contents: write

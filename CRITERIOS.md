@@ -245,3 +245,8 @@ parámetros fijos**, sin búsqueda de parámetros. Declarado: quien las eligió 
   Superan al azar (100 % y 99,7 %) y ganan dinero en total, pero eso no rescata el veredicto: las tres condiciones
   eran obligatorias. Detalle en `datos/laboratorio_h2.md`. Según §9, si el 9-feb-2027 ningún agente de la v5 pasa
   §8.3, se cierra el trading activo.
+- **14-dic-2026 · Mantenimiento, sin cambiar reglas de trading**: (a) el parte del director cuenta a los agentes apagados
+  sin veredicto (Rebote y Rebalanceo semanal, que ya no pueden llegar a 30 cierres) como no aprobados a efectos de §9;
+  solo es la forma de contarlo, porque §9 ya exigía un PASA. (b) El laboratorio semanal se para: según §9 sus ideas
+  ya no pueden entrar en la simulación. (c) Si dos rondas chocan al guardar, se queda la que guardó primero y la otra
+  se descarta con un aviso (antes fallaba la ejecución). (d) Las pruebas se pasan cada vez que se sube código.
