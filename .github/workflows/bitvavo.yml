@@ -1,0 +1,49 @@
+name: Sala Bitvavo (compra periódica)
+
+# CRITERIOS.md §11: dos carteras de 90 € con precios y mínimos reales de Bitvavo. No es trading activo.
+on:
+  schedule:
+    - cron: "53 */6 * * *"   # cada 6 horas; la compra semanal solo se hace una vez por semana
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bitvavo
+  cancel-in-progress: false
+
+jobs:
+  paso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Pruebas
+        run: python -m unittest test_sala_bitvavo
+
+      - name: Ejecutar la sala Bitvavo
+        run: python sala_bitvavo.py
+
+      - name: Guardar resultados en el repositorio
+        run: |
+          git config user.name "agentes-bot"
+          git config user.email "agentes-bot@users.noreply.github.com"
+          git add datos_bitvavo
+          git diff --staged --quiet || git commit -m "Actualizar sala Bitvavo"
+          for i in 1 2 3; do
+            if git pull --rebase; then
+              git push && exit 0
+            elif [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
+              git rebase --abort
+              echo "::warning::Sala Bitvavo: otra ejecución guardó los mismos datos antes; esta se descarta."
+              exit 0
+            fi
+            sleep 5                     # fallo de red u otro: se reintenta
+          done
+          exit 1

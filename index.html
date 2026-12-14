@@ -215,7 +215,7 @@ header{display:flex;align-items:center;gap:28px;padding:14px 22px;border-bottom:
 <body>
 <header>
   <div class="brand"><b>Oficina de agentes</b><span id="subtit">Sala de operaciones con dinero ficticio</span></div>
-  <nav class="salas" aria-label="Elegir sala"><a href="?" id="s-principal">Oficina principal</a><a href="?sala=abierta" id="s-abierta">Sala abierta</a></nav>
+  <nav class="salas" aria-label="Elegir sala"><a href="?" id="s-principal">Oficina principal</a><a href="?sala=abierta" id="s-abierta">Sala abierta</a><a href="?sala=bitvavo" id="s-bitvavo">Sala Bitvavo</a></nav>
   <div class="kpis" id="kpis"></div>
   <div class="pills" id="pills"></div>
 </header>
@@ -258,8 +258,10 @@ header{display:flex;align-items:center;gap:28px;padding:14px 22px;border-bottom:
 /* ===== configuración ===== */
 var REPO = "KakidLuffy/oficina-agentes";
 var RAIZ = "https://raw.githubusercontent.com/" + REPO + "/main/";
-var SALA_ABIERTA = new URLSearchParams(location.search).get("sala") === "abierta";   /* simulación aparte (CRITERIOS 7) */
-var CARPETA = SALA_ABIERTA ? "datos_sala" : "datos";
+var SALA_PARAM = new URLSearchParams(location.search).get("sala");
+var SALA_BITVAVO = SALA_PARAM === "bitvavo";                     /* compra periódica en Bitvavo (CRITERIOS 11) */
+var SALA_ABIERTA = SALA_PARAM === "abierta" || SALA_BITVAVO;      /* simulación aparte (CRITERIOS 7): sin parte del director */
+var CARPETA = SALA_BITVAVO ? "datos_bitvavo" : (SALA_ABIERTA ? "datos_sala" : "datos");
 var BASE = (new URLSearchParams(location.search).get("base")) || RAIZ + CARPETA + "/";
 var BASE_LAB = RAIZ + "datos/";            /* el laboratorio y el parte del director son de la oficina principal */
 var REFRESH_MS = 5 * 60 * 1000;
@@ -383,7 +385,7 @@ function pintarCabecera(){
   if (pd) {
     pd.className = "parada" + (viejo && !DEMO ? " on" : "");
     pd.innerHTML = viejo && !DEMO ? '<div><b>La oficina lleva ' + hace(Date.now() - D.ultimaMs).replace("hace ", "") + ' sin trabajar.</b><br>GitHub no ha lanzado la última ronda. El vigilante la relanza solo cada hora; si quieres que trabaje ya, lánzala a mano.</div>' +
-      '<a href="https://github.com/' + REPO + '/actions/workflows/' + (SALA_ABIERTA ? 'sala.yml' : 'agentes.yml') + '" target="_blank" rel="noopener">Lanzar ronda en GitHub</a>' : "";
+      '<a href="https://github.com/' + REPO + '/actions/workflows/' + (SALA_BITVAVO ? 'bitvavo.yml' : (SALA_ABIERTA ? 'sala.yml' : 'agentes.yml')) + '" target="_blank" rel="noopener">Lanzar ronda en GitHub</a>' : "";
   }
   var pills = "";
   if (DEMO) pills += '<span class="pill demo">Datos de ejemplo</span>';
@@ -955,8 +957,11 @@ document.getElementById("tabs").addEventListener("click", function(e){
   if (window.matchMedia && matchMedia("(max-width:760px)").matches) { var pn = $("p-" + TAB) || $("mktbox"); if (pn && pn.scrollIntoView) pn.scrollIntoView({behavior: "smooth", block: "start"}); }
 });
 (function(){
-  $(SALA_ABIERTA ? "s-abierta" : "s-principal").setAttribute("aria-current", "page");
-  if (SALA_ABIERTA) {
+  $(SALA_BITVAVO ? "s-bitvavo" : (SALA_ABIERTA ? "s-abierta" : "s-principal")).setAttribute("aria-current", "page");
+  if (SALA_BITVAVO) {
+    $("subtit").textContent = "Sala Bitvavo: compra semanal frente a todo de golpe, con precios y mínimos reales (no es trading activo)";
+    document.title = "Sala Bitvavo · Oficina de agentes";
+  } else if (SALA_ABIERTA) {
     $("subtit").textContent = "Sala abierta: 2 agentes que pueden comprar todas las monedas (simulación aparte)";
     document.title = "Sala abierta · Oficina de agentes";
   }

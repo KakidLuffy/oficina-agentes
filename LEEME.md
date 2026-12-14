@@ -14,6 +14,7 @@ Diez agentes de trading con **dinero ficticio** (10 € cada uno, 100 € en tot
 | `comparar_estrategias.py` y `.github/workflows/comparar.yml` | Comparador manual de estrategias sobre el historial de BTC/EUR (se lanza a mano desde Actions). |
 | `laboratorio.py` y `.github/workflows/laboratorio.yml` | El laboratorio: prueba 101 variantes de estrategias con años de historia y las examina (ver más abajo). **Parado desde el 14-dic-2026** por la regla de parada (CRITERIOS.md §9); solo se lanza a mano. |
 | `.github/workflows/pruebas.yml` | Pasa todas las pruebas (`test_*.py`) cada vez que se sube código. |
+| `sala_bitvavo.py` y `.github/workflows/bitvavo.yml` | Sala Bitvavo (CRITERIOS.md §11): compra semanal frente a todo de golpe, 90 € cada una, con precios, comisión y mínimos reales de Bitvavo. Cada 6 horas. Datos en `datos_bitvavo/`; en el panel, botón «Sala Bitvavo». No es trading activo. |
 | `index.html` | El panel «Sala de trading», publicado con GitHub Pages. |
 | `manifest.webmanifest`, `icon-192.png`, `icon-512.png` | Permiten instalar el panel en la pantalla de inicio del móvil. |
 | `director.py` y `.github/workflows/director.yml` | El director: tras cada ejecución de los agentes o del laboratorio revisa los datos y escribe el parte, la memoria y las propuestas. |
