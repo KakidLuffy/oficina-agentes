@@ -1,28 +1,28 @@
 {
- "generado": "2026-12-15T09:48:41Z",
+ "generado": "2026-12-15T10:18:48Z",
  "criterios": "CRITERIOS.md §8",
  "desde": "2026-11-11T23:09:56+00:00",
- "dias": 33.4,
+ "dias": 33.5,
  "n_azar": 2000,
  "semilla": 20261126,
- "mercado_cesta": -3.42,
- "mercado_btc": -3.74,
+ "mercado_cesta": -3.38,
+ "mercado_btc": -3.7,
  "fallos_precios": [],
  "agentes": [
   {
    "nombre": "Cruce 10/30",
    "resultado": -1.8169,
-   "exposicion": 0.3624,
+   "exposicion": 0.3622,
    "operaciones": 23,
    "cerradas": 23,
-   "efecto_fuera": 2.1805,
-   "efecto_senal": -0.5774,
+   "efecto_fuera": 2.1558,
+   "efecto_senal": -0.5927,
    "azar": {
     "resultado_recalculado": -1.8171,
-    "percentil": 0.6415,
-    "mediana": -2.1379,
-    "p5": -3.7429,
-    "p95": -0.6806,
+    "percentil": 0.634,
+    "mediana": -2.1183,
+    "p5": -3.701,
+    "p95": -0.642,
     "operaciones_usadas": 23,
     "sin_precio": 0
    }
@@ -30,17 +30,17 @@
   {
    "nombre": "Cruce 5/20",
    "resultado": -2.0797,
-   "exposicion": 0.3396,
+   "exposicion": 0.3394,
    "operaciones": 42,
    "cerradas": 42,
-   "efecto_fuera": 2.2586,
-   "efecto_senal": -0.9183,
+   "efecto_fuera": 2.2329,
+   "efecto_senal": -0.9326,
    "azar": {
     "resultado_recalculado": -2.0793,
-    "percentil": 0.8195,
-    "mediana": -2.9301,
-    "p5": -4.5552,
-    "p95": -1.4443,
+    "percentil": 0.8245,
+    "mediana": -2.9483,
+    "p5": -4.4672,
+    "p95": -1.4559,
     "operaciones_usadas": 42,
     "sin_precio": 0
    }
@@ -48,17 +48,17 @@
   {
    "nombre": "Momentum",
    "resultado": -1.6751,
-   "exposicion": 0.3588,
+   "exposicion": 0.3586,
    "operaciones": 32,
    "cerradas": 32,
-   "efecto_fuera": 2.1929,
-   "efecto_senal": -0.448,
+   "efecto_fuera": 2.168,
+   "efecto_senal": -0.4631,
    "azar": {
     "resultado_recalculado": -1.6756,
-    "percentil": 0.8165,
-    "mediana": -2.5163,
-    "p5": -4.0656,
-    "p95": -1.0588,
+    "percentil": 0.8235,
+    "mediana": -2.5182,
+    "p5": -4.1431,
+    "p95": -1.0729,
     "operaciones_usadas": 32,
     "sin_precio": 0
    }
@@ -66,17 +66,17 @@
   {
    "nombre": "Rebote",
    "resultado": -3.0941,
-   "exposicion": 0.2819,
+   "exposicion": 0.2818,
    "operaciones": 25,
    "cerradas": 25,
-   "efecto_fuera": 2.4558,
-   "efecto_senal": -2.1299,
+   "efecto_fuera": 2.4276,
+   "efecto_senal": -2.1417,
    "azar": {
     "resultado_recalculado": -3.0936,
-    "percentil": 0.1165,
-    "mediana": -2.0351,
-    "p5": -3.4728,
-    "p95": -0.6485,
+    "percentil": 0.102,
+    "mediana": -2.0098,
+    "p5": -3.4272,
+    "p95": -0.6675,
     "operaciones_usadas": 25,
     "sin_precio": 0
    }
@@ -84,17 +84,17 @@
   {
    "nombre": "Cruce 10/30 + filtro",
    "resultado": -0.3482,
-   "exposicion": 0.0803,
+   "exposicion": 0.0802,
    "operaciones": 5,
    "cerradas": 5,
-   "efecto_fuera": 3.1454,
-   "efecto_senal": -0.0736,
+   "efecto_fuera": 3.1088,
+   "efecto_senal": -0.077,
    "azar": {
     "resultado_recalculado": -0.3482,
-    "percentil": 0.607,
-    "mediana": -0.468,
-    "p5": -1.3132,
-    "p95": 0.2127,
+    "percentil": 0.6055,
+    "mediana": -0.4637,
+    "p5": -1.3114,
+    "p95": 0.2262,
     "operaciones_usadas": 5,
     "sin_precio": 0
    }
@@ -105,32 +105,32 @@
    "exposicion": 0.0921,
    "operaciones": 18,
    "cerradas": 18,
-   "efecto_fuera": 3.1049,
-   "efecto_senal": -0.2627,
+   "efecto_fuera": 3.0688,
+   "efecto_senal": -0.2666,
    "azar": {
     "resultado_recalculado": -0.5779,
-    "percentil": 0.8865,
-    "mediana": -1.1334,
-    "p5": -2.0587,
-    "p95": -0.3827,
+    "percentil": 0.8945,
+    "mediana": -1.1388,
+    "p5": -2.0264,
+    "p95": -0.3609,
     "operaciones_usadas": 18,
     "sin_precio": 0
    }
   },
   {
    "nombre": "Rebote rapido",
-   "resultado": -2.8674,
-   "exposicion": 0.1225,
+   "resultado": -2.8856,
+   "exposicion": 0.1219,
    "operaciones": 50,
-   "cerradas": 49,
-   "efecto_fuera": 3.0012,
-   "efecto_senal": -2.4486,
+   "cerradas": 50,
+   "efecto_fuera": 2.9681,
+   "efecto_senal": -2.4737,
    "azar": {
-    "resultado_recalculado": -2.8909,
-    "percentil": 0.276,
-    "mediana": -2.5601,
-    "p5": -3.5424,
-    "p95": -1.6219,
+    "resultado_recalculado": -2.8851,
+    "percentil": 0.277,
+    "mediana": -2.5355,
+    "p5": -3.5473,
+    "p95": -1.6322,
     "operaciones_usadas": 50,
     "sin_precio": 0
    }
@@ -141,7 +141,7 @@
    "exposicion": 0.0,
    "operaciones": 0,
    "cerradas": 0,
-   "efecto_fuera": 3.42,
+   "efecto_fuera": 3.38,
    "efecto_senal": 0.0
   }
  ]
