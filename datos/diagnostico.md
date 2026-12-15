@@ -1,6 +1,6 @@
 # Diagnóstico de la señal (dinero ficticio)
 
-Actualizado: 2026-12-15T05:12:05Z · 33.3 días desde el inicio de la v5 · reglas: CRITERIOS.md §8
+Actualizado: 2026-12-15T05:18:40Z · 33.3 días desde el inicio de la v5 · reglas: CRITERIOS.md §8
 
 Mercado («Comprar y mantener (cesta)», BTC y ETH a partes iguales): -3,40 €.
 
@@ -12,7 +12,7 @@ Mercado («Comprar y mantener (cesta)», BTC y ETH a partes iguales): -3,40 €.
 | Rebote | -3,09 € | 28 % | +2,44 € | -2,13 € | 10 % | -1,98 € (-3,41 € a -0,69 €) | 25 |
 | Cruce 10/30 + filtro | -0,35 € | 8 % | +3,13 € | -0,07 € | 60 % | -0,45 € (-1,31 € a +0,21 €) | 5 |
 | Cruce 3/8 rapido | -0,58 € | 9 % | +3,08 € | -0,26 € | 86 % | -1,12 € (-2,01 € a -0,34 €) | 18 |
-| Rebote rapido | -2,84 € | 12 % | +2,99 € | -2,43 € | 25 % | -2,49 € (-3,44 € a -1,59 €) | 48 |
+| Rebote rapido | -2,84 € | 12 % | +2,99 € | -2,43 € | 24 % | -2,49 € (-3,44 € a -1,59 €) | 48 |
 | Tendencia H1 (diaria) | +0,00 € | 0 % | +3,40 € | +0,00 € | — | — | 0 |
 
 Cómo leerlo:
