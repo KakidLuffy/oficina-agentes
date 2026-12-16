@@ -1,14 +1,14 @@
 {
- "generado": "2026-12-16T11:18:44Z",
+ "generado": "2026-12-16T11:48:41Z",
  "titular": "Hay avisos de riesgo.",
  "lineas": [
-  "Fondo de 90,00 € (10,00 € por agente): vale 73,53 € (-16,47 €).",
-  "Capital total 73,53 € (-16,47 €, -18,30 %).",
+  "Fondo de 90,00 € (10,00 € por agente): vale 73,56 € (-16,44 €).",
+  "Capital total 73,56 € (-16,44 €, -18,27 %).",
   "Mejor agente: Tendencia H1 (diaria) (+0,00 €) (sin ninguna operación). Peor: Rebalanceo semanal (-3,16 €).",
   "Ganan dinero 0 de 9 agentes; pierden 8; 1 están igual.",
-  "9 de 9 agentes pierden menos que «Comprar y mantener» (6,13 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).",
-  "9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (6,53 €).",
-  "Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (-0,08 €). Peor: Rebote rapido (-2,46 €).",
+  "9 de 9 agentes pierden menos que «Comprar y mantener» (6,15 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).",
+  "9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (6,54 €).",
+  "Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (-0,08 €). Peor: Rebote rapido (-2,44 €).",
   "Frente a 2000 agentes que entran al azar con las mismas operaciones: 5 de 7 lo hacen mejor que la mitad; el mejor es Cruce 3/8 rapido (supera al 88 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).",
   "Veredictos (CRITERIOS §8.3): 0 de 3 agentes juzgados pasan; además 2 apagados sin veredicto (Rebote, Rebalanceo semanal), que cuentan como no aprobados (§9). Pasar no basta para dinero real: haría falta una confirmación de 90 días.",
   "Costes pagados entre todos: 8,48 €.",
@@ -20,7 +20,7 @@
   "Cruce 5/20 está cerca del límite de 7 € (7,49 €).",
   "Momentum acumula una caída máxima del 20,4 %.",
   "Rebote está apagado por riesgo.",
-  "Rebote rapido está cerca del límite de 7 € (7,12 €).",
+  "Rebote rapido está cerca del límite de 7 € (7,14 €).",
   "Rebalanceo semanal está apagado por riesgo."
  ],
  "revision": {
@@ -141,19 +141,19 @@
  "min_dias": 21,
  "min_cierres": 30,
  "diagnostico": {
-  "generado": "2026-12-16T11:18:44Z",
+  "generado": "2026-12-16T11:48:41Z",
   "agentes": [
    {
     "nombre": "Cruce 10/30",
-    "resultado": -1.8651,
-    "exposicion": 0.3581,
+    "resultado": -1.8586,
+    "exposicion": 0.3582,
     "operaciones": 24,
     "cerradas": 23,
-    "efecto_fuera": 2.2274,
-    "efecto_senal": -0.6225,
+    "efecto_fuera": 2.2207,
+    "efecto_senal": -0.6193,
     "azar": {
-     "resultado_recalculado": -1.8913,
-     "percentil": 0.6475,
+     "resultado_recalculado": -1.8804,
+     "percentil": 0.652,
      "mediana": -2.253,
      "p5": -3.9045,
      "p95": -0.8013,
@@ -164,11 +164,11 @@
    {
     "nombre": "Cruce 5/20",
     "resultado": -2.5115,
-    "exposicion": 0.3421,
+    "exposicion": 0.3419,
     "operaciones": 46,
     "cerradas": 46,
-    "efecto_fuera": 2.2828,
-    "efecto_senal": -1.3243,
+    "efecto_fuera": 2.277,
+    "efecto_senal": -1.3284,
     "azar": {
      "resultado_recalculado": -2.5111,
      "percentil": 0.7505,
@@ -182,11 +182,11 @@
    {
     "nombre": "Momentum",
     "resultado": -2.0312,
-    "exposicion": 0.3574,
+    "exposicion": 0.3572,
     "operaciones": 35,
     "cerradas": 35,
-    "efecto_fuera": 2.2298,
-    "efecto_senal": -0.791,
+    "efecto_fuera": 2.2241,
+    "efecto_senal": -0.7953,
     "azar": {
      "resultado_recalculado": -2.0316,
      "percentil": 0.7815,
@@ -200,17 +200,17 @@
    {
     "nombre": "Rebote",
     "resultado": -3.0941,
-    "exposicion": 0.2733,
+    "exposicion": 0.2731,
     "operaciones": 25,
     "cerradas": 25,
-    "efecto_fuera": 2.5218,
-    "efecto_senal": -2.1459,
+    "efecto_fuera": 2.5151,
+    "efecto_senal": -2.1492,
     "azar": {
      "resultado_recalculado": -3.0936,
      "percentil": 0.1125,
-     "mediana": -2.0211,
-     "p5": -3.5093,
-     "p95": -0.7408,
+     "mediana": -2.0185,
+     "p5": -3.5007,
+     "p95": -0.7375,
      "operaciones_usadas": 25,
      "sin_precio": 0
     }
@@ -221,8 +221,8 @@
     "exposicion": 0.0778,
     "operaciones": 5,
     "cerradas": 5,
-    "efecto_fuera": 3.2,
-    "efecto_senal": -0.0782,
+    "efecto_fuera": 3.1909,
+    "efecto_senal": -0.0791,
     "azar": {
      "resultado_recalculado": -0.3482,
      "percentil": 0.629,
@@ -236,15 +236,15 @@
    {
     "nombre": "Cruce 3/8 rapido",
     "resultado": -0.5778,
-    "exposicion": 0.0893,
+    "exposicion": 0.0892,
     "operaciones": 18,
     "cerradas": 18,
-    "efecto_fuera": 3.1601,
-    "efecto_senal": -0.268,
+    "efecto_fuera": 3.1512,
+    "efecto_senal": -0.2691,
     "azar": {
      "resultado_recalculado": -0.5779,
-     "percentil": 0.881,
-     "mediana": -1.1202,
+     "percentil": 0.8805,
+     "mediana": -1.1201,
      "p5": -1.9866,
      "p95": -0.368,
      "operaciones_usadas": 18,
@@ -253,18 +253,18 @@
    },
    {
     "nombre": "Rebote rapido",
-    "resultado": -2.8785,
-    "exposicion": 0.122,
+    "resultado": -2.8608,
+    "exposicion": 0.1222,
     "operaciones": 52,
     "cerradas": 51,
-    "efecto_fuera": 3.0467,
-    "efecto_senal": -2.4552,
+    "efecto_fuera": 3.0371,
+    "efecto_senal": -2.4378,
     "azar": {
-     "resultado_recalculado": -2.8966,
-     "percentil": 0.3435,
-     "mediana": -2.6301,
-     "p5": -3.6829,
-     "p95": -1.7428,
+     "resultado_recalculado": -2.8815,
+     "percentil": 0.3505,
+     "mediana": -2.6291,
+     "p5": -3.6771,
+     "p95": -1.7406,
      "operaciones_usadas": 52,
      "sin_precio": 0
     }
@@ -275,7 +275,7 @@
     "exposicion": 0.0,
     "operaciones": 0,
     "cerradas": 0,
-    "efecto_fuera": 3.47,
+    "efecto_fuera": 3.46,
     "efecto_senal": 0.0
    }
   ]
