@@ -35,3 +35,5 @@ fecha_utc,agente,moneda,tipo,precio_eur,importe_eur,motivo,coste_eur
 2026-12-03T00:00+00:00,Sala: Ruptura 40/20 + filtro,JUPEUR,VENTA,0.210675,2.2714,señal vendedora,0.01026
 2026-12-03T16:00+00:00,Sala: Cruce 10/80 + filtro,JUPEUR,VENTA,0.209125,2.2829,señal vendedora,0.01031
 2026-12-13T08:00+00:00,Sala: Cruce 10/80 + filtro,ALGOEUR,VENTA,0.086257,2.3739,señal vendedora,0.01073
+2026-12-15T20:00+00:00,Sala: Ruptura 40/20 + filtro,HYPEEUR,COMPRA,59.639805,2.5,señal compradora,0.01124
+2026-12-16T00:00+00:00,Sala: Ruptura 40/20 + filtro,LTCEUR,COMPRA,37.928955,2.5,señal compradora,0.01124
