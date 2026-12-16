@@ -1,6 +1,6 @@
 # Oficina de agentes (dinero ficticio)
 
-Ultima actualizacion: 2026-12-16T20:17:45+00:00 UTC · Precio BTC/EUR: 41026 (Kraken)
+Ultima actualizacion: 2026-12-16T20:47:44+00:00 UTC · Precio BTC/EUR: 41026 (Kraken)
 En marcha desde: 2026-11-11T23:09:56+00:00 UTC (34.9 dias)
 Monedas vigiladas: las 20 de mayor volumen contra EUR (con datos en esta ejecucion: 20) · cada agente puede tener hasta 2 a la vez, 5.00 EUR en cada una · los agentes de senales solo compran XBT, ETH
 Sin agente principal: Tendencia H1 no paso la prueba historica (ver CRITERIOS.md y backtest_h1.md). Todos los agentes son exploratorios: que alguno gane puede ser casualidad.
@@ -18,10 +18,10 @@ Costes simulados por operacion: comision 0.40 % + deslizamiento 0.05 % (0.3 % en
 | Rebalanceo semanal | 6.84 | -3.16 | -31.62 % | +0.68 | 10 | 0.08 | -3.09 | 2026-11-11 | Apagado por riesgo |
 | Tendencia H1 (diaria) | 10.00 | +0.00 | +0.00 % | +3.84 | 0 | 0.00 | +0.00 | 2026-11-11 | En efectivo |
 | Comprar y mantener (solo BTC) | 6.16 | -3.84 | -38.44 % | 0.00 | 1 | 0.04 | -3.80 | 2026-11-11 | Referencia |
-| Comprar y mantener (cesta) | 6.50 | -3.50 | -34.95 % | +0.35 | 2 | 0.04 | -3.45 | 2026-11-11 | Referencia: 2 monedas del inicio a partes iguales |
-| Mantener la cesta del Rebalanceo | 6.79 | -3.21 | -32.05 % | +0.64 | 5 | 0.04 | -3.16 | 2026-11-11 | Referencia del Rebalanceo: sus 5 monedas sin rebalancear |
+| Comprar y mantener (cesta) | 6.50 | -3.50 | -35.01 % | +0.34 | 2 | 0.04 | -3.46 | 2026-11-11 | Referencia: 2 monedas del inicio a partes iguales |
+| Mantener la cesta del Rebalanceo | 6.78 | -3.22 | -32.15 % | +0.63 | 5 | 0.04 | -3.17 | 2026-11-11 | Referencia del Rebalanceo: sus 5 monedas sin rebalancear |
 
-Rebalanceo semanal frente a mantener sus mismas 5 monedas sin rebalancear: +0.04 EUR (la columna «Dif. vs Comprar y mantener» lo compara solo con BTC).
+Rebalanceo semanal frente a mantener sus mismas 5 monedas sin rebalancear: +0.05 EUR (la columna «Dif. vs Comprar y mantener» lo compara solo con BTC).
 
 Regla de Tendencia H1 (diaria) (ultimo cierre diario): ETH cierre del 2026-12-15 1282.84 frente a media de 100 dias 1945.45 (debajo: fuera); XBT cierre del 2026-12-15 41113.60 frente a media de 100 dias 64657.23 (debajo: fuera).
 
