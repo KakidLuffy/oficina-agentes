@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-16T21:46:02Z",
+ "generado": "2026-12-16T21:48:45Z",
  "titular": "Hay avisos de riesgo.",
  "lineas": [
   "Fondo de 90,00 € (10,00 € por agente): vale 73,34 € (-16,66 €).",
@@ -141,7 +141,7 @@
  "min_dias": 21,
  "min_cierres": 30,
  "diagnostico": {
-  "generado": "2026-12-16T21:46:02Z",
+  "generado": "2026-12-16T21:48:45Z",
   "agentes": [
    {
     "nombre": "Cruce 10/30",
@@ -149,8 +149,8 @@
     "exposicion": 0.3546,
     "operaciones": 24,
     "cerradas": 24,
-    "efecto_fuera": 2.2523,
-    "efecto_senal": -0.6609,
+    "efecto_fuera": 2.2524,
+    "efecto_senal": -0.661,
     "azar": {
      "resultado_recalculado": -1.8987,
      "percentil": 0.651,
@@ -164,17 +164,17 @@
    {
     "nombre": "Cruce 5/20",
     "resultado": -2.5115,
-    "exposicion": 0.3379,
+    "exposicion": 0.3378,
     "operaciones": 46,
     "cerradas": 46,
     "efecto_fuera": 2.3109,
-    "efecto_senal": -1.3323,
+    "efecto_senal": -1.3324,
     "azar": {
      "resultado_recalculado": -2.5111,
      "percentil": 0.7485,
      "mediana": -3.1292,
      "p5": -4.6974,
-     "p95": -1.6374,
+     "p95": -1.6389,
      "operaciones_usadas": 46,
      "sin_precio": 0
     }
@@ -182,7 +182,7 @@
    {
     "nombre": "Momentum",
     "resultado": -2.0312,
-    "exposicion": 0.353,
+    "exposicion": 0.3529,
     "operaciones": 35,
     "cerradas": 35,
     "efecto_fuera": 2.2582,
@@ -190,7 +190,7 @@
     "azar": {
      "resultado_recalculado": -2.0316,
      "percentil": 0.7815,
-     "mediana": -2.7606,
+     "mediana": -2.7607,
      "p5": -4.4865,
      "p95": -1.277,
      "operaciones_usadas": 35,
@@ -200,11 +200,11 @@
    {
     "nombre": "Rebote",
     "resultado": -3.0941,
-    "exposicion": 0.2699,
+    "exposicion": 0.2698,
     "operaciones": 25,
     "cerradas": 25,
-    "efecto_fuera": 2.5482,
-    "efecto_senal": -2.1523,
+    "efecto_fuera": 2.5483,
+    "efecto_senal": -2.1524,
     "azar": {
      "resultado_recalculado": -3.0936,
      "percentil": 0.117,
@@ -218,7 +218,7 @@
    {
     "nombre": "Cruce 10/30 + filtro",
     "resultado": -0.3482,
-    "exposicion": 0.0769,
+    "exposicion": 0.0768,
     "operaciones": 5,
     "cerradas": 5,
     "efecto_fuera": 3.2218,
@@ -239,7 +239,7 @@
     "exposicion": 0.0882,
     "operaciones": 18,
     "cerradas": 18,
-    "efecto_fuera": 3.1822,
+    "efecto_fuera": 3.1823,
     "efecto_senal": -0.2701,
     "azar": {
      "resultado_recalculado": -0.5779,
@@ -257,8 +257,8 @@
     "exposicion": 0.1227,
     "operaciones": 53,
     "cerradas": 53,
-    "efecto_fuera": 3.0618,
-    "efecto_senal": -2.6132,
+    "efecto_fuera": 3.0619,
+    "efecto_senal": -2.6133,
     "azar": {
      "resultado_recalculado": -3.0409,
      "percentil": 0.2915,
