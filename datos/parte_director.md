@@ -1,6 +1,6 @@
 # Parte del director
 
-Actualizado: 2026-12-16T01:14:35Z
+Actualizado: 2026-12-16T01:18:43Z
 
 **Hay avisos de riesgo.**
 
@@ -8,7 +8,7 @@ Actualizado: 2026-12-16T01:14:35Z
 - Capital total 73,87 € (-16,13 €, -17,92 %).
 - Mejor agente: Tendencia H1 (diaria) (+0,00 €) (sin ninguna operación). Peor: Rebalanceo semanal (-3,16 €).
 - Ganan dinero 0 de 9 agentes; pierden 8; 1 están igual.
-- 9 de 9 agentes pierden menos que «Comprar y mantener» (6,19 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
+- 9 de 9 agentes pierden menos que «Comprar y mantener» (6,20 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
 - 9 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (6,58 €).
 - Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (-0,08 €). Peor: Rebote rapido (-2,47 €).
 - Frente a 2000 agentes que entran al azar con las mismas operaciones: 5 de 7 lo hacen mejor que la mitad; el mejor es Cruce 3/8 rapido (supera al 88 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
@@ -22,7 +22,7 @@ Avisos:
 - Cruce 5/20 está cerca del límite de 7 € (7,65 €).
 - Momentum acumula una caída máxima del 19,7 %.
 - Rebote está apagado por riesgo.
-- Rebote rapido está cerca del límite de 7 € (7,11 €).
+- Rebote rapido está cerca del límite de 7 € (7,12 €).
 - Rebalanceo semanal está apagado por riesgo.
 
 Revisión de datos: sin errores.
