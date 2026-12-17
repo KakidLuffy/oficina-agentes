@@ -427,3 +427,4 @@ fecha_utc,agente,moneda,tipo,precio_eur,importe_eur,motivo,coste_eur
 2026-12-17T03:00+00:00,Cruce 10/30,XBTEUR,COMPRA,42222.80085,5.0,senal compradora,0.0225
 2026-12-17T04:00+00:00,Cruce 10/30,ETHEUR,COMPRA,1307.47341,3.1,senal compradora,0.0139
 2026-12-17T11:00+00:00,Cruce 3/8 rapido,XBTEUR,COMPRA,42736.05735,5.0,senal compradora,0.0225
+2026-12-17T21:00+00:00,Cruce 3/8 rapido,XBTEUR,VENTA,42800.08925,4.97,senal vendedora,0.0224
