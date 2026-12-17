@@ -1,6 +1,6 @@
 # Diagnóstico de la señal (dinero ficticio)
 
-Actualizado: 2026-12-17T21:18:53Z · 35.9 días desde el inicio de la v5 · reglas: CRITERIOS.md §8
+Actualizado: 2026-12-17T21:31:37Z · 35.9 días desde el inicio de la v5 · reglas: CRITERIOS.md §8
 
 Mercado («Comprar y mantener (cesta)», BTC y ETH a partes iguales): -3,03 €.
 
@@ -8,11 +8,11 @@ Mercado («Comprar y mantener (cesta)», BTC y ETH a partes iguales): -3,03 €.
 |---|---:|---:|---:|---:|---:|---|---:|
 | Cruce 10/30 | -1,67 € | 36 % | +1,93 € | -0,57 € | 73 % | -2,29 € (-3,92 € a -0,73 €) | 24 |
 | Cruce 5/20 | -2,32 € | 34 % | +1,99 € | -1,29 € | 80 % | -3,10 € (-4,73 € a -1,63 €) | 46 |
-| Momentum | -1,79 € | 36 % | +1,93 € | -0,70 € | 82 % | -2,73 € (-4,43 € a -1,18 €) | 35 |
+| Momentum | -1,79 € | 36 % | +1,93 € | -0,69 € | 82 % | -2,73 € (-4,43 € a -1,18 €) | 35 |
 | Rebote | -3,09 € | 26 % | +2,23 € | -2,30 € | 9 % | -1,94 € (-3,41 € a -0,60 €) | 25 |
 | Cruce 10/30 + filtro | -0,35 € | 7 % | +2,80 € | -0,12 € | 60 % | -0,48 € (-1,32 € a +0,20 €) | 5 |
 | Cruce 3/8 rapido | -0,59 € | 9 % | +2,75 € | -0,31 € | 86 % | -1,12 € (-2,01 € a -0,34 €) | 18 |
-| Rebote rapido | -3,04 € | 12 % | +2,67 € | -2,68 € | 25 % | -2,63 € (-3,61 € a -1,70 €) | 53 |
+| Rebote rapido | -3,04 € | 12 % | +2,67 € | -2,68 € | 25 % | -2,63 € (-3,61 € a -1,69 €) | 53 |
 | Tendencia H1 (diaria) | +0,00 € | 0 % | +3,03 € | +0,00 € | — | — | 0 |
 
 Cómo leerlo:
