@@ -47,6 +47,10 @@ jobs:
             gh workflow run director.yml --ref main \
               && echo "$(date -u +%H:%M) director lanzado" \
               || echo "$(date -u +%H:%M) no se pudo lanzar el director"
+            # Sala Bitvavo (CRITERIOS §11): solo actualiza precios; la compra semanal se hace una vez por semana igualmente.
+            gh workflow run bitvavo.yml --ref main \
+              && echo "$(date -u +%H:%M) sala Bitvavo lanzada" \
+              || echo "$(date -u +%H:%M) no se pudo lanzar la sala Bitvavo"
           done
 
       - name: Volver a lanzarse (cadena)

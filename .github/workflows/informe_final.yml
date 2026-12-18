@@ -1,0 +1,39 @@
+name: Informe final (9-feb-2027)
+
+# CRITERIOS.md §12: se genera una sola vez el 9-feb-2027. El script se niega antes de esa fecha y si ya existe.
+on:
+  schedule:
+    - cron: "17 10 9 2 *"   # 9 de febrero, 10:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agentes
+  cancel-in-progress: false
+
+jobs:
+  informe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Pruebas
+        run: python -m unittest test_informe_final
+
+      - name: Generar el informe final
+        run: python informe_final.py
+
+      - name: Guardar en el repositorio
+        run: |
+          git config user.name "agentes-bot"
+          git config user.email "agentes-bot@users.noreply.github.com"
+          git add datos/informe_final.md
+          git diff --staged --quiet || git commit -m "Informe final de la oficina (CRITERIOS §12)"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 10; done; exit 1

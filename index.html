@@ -375,8 +375,8 @@ function spark(serie, color){
 function pintarCabecera(){
   var r = D.total - D.base, p = r / D.base * 100, fondo = D.total, rf = r;
   $("kpis").innerHTML =
-    kpi("Fondo de " + D.base.toFixed(0) + " €", fondo.toFixed(2).replace(".", ",") + " €") +
-    kpi("Resultado del fondo", '<span class="'+(rf >= 0 ? "up" : "down")+'">' + eur(rf, true) + ' (' + (p >= 0 ? "+" : "") + p.toFixed(2).replace(".", ",") + ' %)</span>') +
+    kpi(SALA_BITVAVO ? "Las 2 carteras (90 € cada una)" : "Fondo de " + D.base.toFixed(0) + " €", fondo.toFixed(2).replace(".", ",") + " €") +
+    kpi(SALA_BITVAVO ? "Resultado sumado de las 2" : "Resultado del fondo", '<span class="'+(rf >= 0 ? "up" : "down")+'">' + eur(rf, true) + ' (' + (p >= 0 ? "+" : "") + p.toFixed(2).replace(".", ",") + ' %)</span>') +
     kpi("Costes pagados", '<span style="color:var(--amber)">' + eur(D.costes) + '</span>') +
     kpi("Con monedas", D.enPos + " de " + D.agentes.length) +
     kpi("Peor caída", D.peorDD.toFixed(1).replace(".", ",") + " %");
@@ -410,7 +410,9 @@ function pintarRanking(){
       '<div style="min-width:0"><div class="nm"><span class="rank">'+(k + 1)+'</span>' + esc(a.nombre) + '</div>' + tag + '</div>' +
       spark(a.serie, col) +
       '<div class="res" style="color:'+col+'">' + eur(a.res, true) + '<small>vs mantener ' + eur(a.vsHold, true) + '</small></div></div>';
-  }).join("") + '<p class="note">«vs mantener» compara a cada agente con haber comprado solo BTC el día en que él empezó. «Costes» es lo que ha pagado en comisiones y deslizamiento. Pulsa una fila o un puesto para ver su ficha.</p><p class="note"><b>Fondo de ' + D.base.toFixed(0) + ' €:</b> cada uno de los ' + D.agentes.length + ' agentes maneja ' + START.toFixed(0) + ' € ficticios, así que el fondo total es la suma de todos ellos.</p>';
+  }).join("") + '<p class="note">«vs mantener» compara a cada agente con haber comprado solo BTC el día en que él empezó' + (SALA_BITVAVO ? ' (estas carteras son mitad BTC y mitad ETH, así que es solo orientativo)' : '') + '. «Costes» es lo que ha pagado en comisiones y deslizamiento. Pulsa una fila o un puesto para ver su ficha.</p>' + (SALA_BITVAVO
+    ? '<p class="note"><b>Dos carteras separadas de 90 €:</b> son dos formas de invertir el mismo dinero y no se suman. Compáralas entre sí y con el fondo de la oficina principal.</p>'
+    : '<p class="note"><b>Fondo de ' + D.base.toFixed(0) + ' €:</b> cada uno de los ' + D.agentes.length + ' agentes maneja ' + START.toFixed(0) + ' € ficticios, así que el fondo total es la suma de todos ellos.</p>');
 }
 function horaLocal(f){                     /* las horas del archivo están en UTC; aquí se enseñan en tu hora */
   var t = Date.parse(String(f).length <= 16 ? f + ":00Z" : f);
@@ -610,7 +612,7 @@ function pintarSala(){
   led += '<rect x="-8" y="-8" width="346" height="102" rx="6" fill="#0a0d12" stroke="#33415a"/>';
   led += '<text x="4" y="30" font-family="Doto,monospace" font-weight="900" font-size="30" fill="#f0a43a">' + esc(D.total.toFixed(2).replace(".", ",")) + ' €</text>';
   led += '<text x="326" y="30" text-anchor="end" font-family="Doto,monospace" font-weight="900" font-size="20" fill="' + (r >= 0 ? "#42d392" : "#ff6f61") + '">' + esc((pr >= 0 ? "+" : "") + pr.toFixed(1).replace(".", ",")) + ' %</text>';
-  led += '<text x="4" y="50" font-family="Archivo,sans-serif" font-size="11" fill="#8d9aab">Fondo de ' + D.base.toFixed(0) + ' € ficticios · BTC ' + Math.round(D.btc).toLocaleString("es-ES") + ' €</text>';
+  led += '<text x="4" y="50" font-family="Archivo,sans-serif" font-size="11" fill="#8d9aab">' + (SALA_BITVAVO ? '2 carteras de 90 € ficticios' : 'Fondo de ' + D.base.toFixed(0) + ' € ficticios') + ' · BTC ' + Math.round(D.btc).toLocaleString("es-ES") + ' €</text>';
   var cinta = D.ops.slice(-14).reverse().map(function(o){
     var compra = String(o.tipo).toUpperCase() === "COMPRA";
     return (compra ? "▲ " : "▼ ") + o.agente + (compra ? " compra " : " vende ") + corto(o.moneda);
@@ -853,7 +855,7 @@ function pintarFicha(){
   $("ficha").innerHTML = '<div class="who"><div class="av">' + robot(a.color, 34) + '</div><div><b>' + esc(a.nombre) + '</b><span>' + esc(estado) + ' · desde ' + esc(a.inicio.slice(0, 10)) + '</span></div></div>' +
     st("Capital", a.eq.toFixed(2).replace(".", ",") + " €") +
     st("Resultado", '<span class="' + c + '">' + eur(a.res, true) + '</span>') +
-    st("vs mantener", '<span class="' + cv + '">' + eur(a.vsHold, true) + '</span>') +
+    st(SALA_BITVAVO ? "vs mantener solo BTC" : "vs mantener", '<span class="' + cv + '">' + eur(a.vsHold, true) + '</span>') +
     st("Costes pagados", '<span style="color:var(--amber)">' + eur(a.costes) + '</span>') +
     st("Operaciones", a.ops + ' <span style="color:var(--mute);font-size:13px;font-weight:500">(' + a.cerradas + ' cerradas, ' + a.gan + ' ganadoras)</span>') +
     st("Caída máx.", a.dd.toFixed(1).replace(".", ",") + " %");
