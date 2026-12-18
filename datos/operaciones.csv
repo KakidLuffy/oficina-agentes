@@ -429,3 +429,4 @@ fecha_utc,agente,moneda,tipo,precio_eur,importe_eur,motivo,coste_eur
 2026-12-17T11:00+00:00,Cruce 3/8 rapido,XBTEUR,COMPRA,42736.05735,5.0,senal compradora,0.0225
 2026-12-17T21:00+00:00,Cruce 3/8 rapido,XBTEUR,VENTA,42800.08925,4.97,senal vendedora,0.0224
 2026-12-17T23:00+00:00,Momentum,XBTEUR,VENTA,41728.5253,4.91,senal vendedora,0.0222
+2026-12-18T00:00+00:00,Cruce 5/20,XBTEUR,VENTA,42106.03645,5.08,senal vendedora,0.0229
