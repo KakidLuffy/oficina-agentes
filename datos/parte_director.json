@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-18T19:19:49Z",
+ "generado": "2026-12-18T19:20:07Z",
  "titular": "Hay avisos de riesgo.",
  "lineas": [
   "Fondo de 90,00 € (10,00 € por agente): vale 73,29 € (-16,71 €).",
@@ -141,7 +141,7 @@
  "min_dias": 21,
  "min_cierres": 30,
  "diagnostico": {
-  "generado": "2026-12-18T19:19:49Z",
+  "generado": "2026-12-18T19:20:07Z",
   "agentes": [
    {
     "nombre": "Cruce 10/30",
@@ -152,8 +152,8 @@
     "efecto_fuera": 1.9225,
     "efecto_senal": -0.9194,
     "azar": {
-     "resultado_recalculado": -2.0294,
-     "percentil": 0.613,
+     "resultado_recalculado": -2.0267,
+     "percentil": 0.6155,
      "mediana": -2.3151,
      "p5": -3.9358,
      "p95": -0.7751,
@@ -170,8 +170,8 @@
     "efecto_fuera": 1.9909,
     "efecto_senal": -1.4296,
     "azar": {
-     "resultado_recalculado": -2.4832,
-     "percentil": 0.769,
+     "resultado_recalculado": -2.4794,
+     "percentil": 0.7705,
      "mediana": -3.1372,
      "p5": -4.7826,
      "p95": -1.543,
@@ -188,8 +188,8 @@
     "efecto_fuera": 1.9263,
     "efecto_senal": -0.918,
     "azar": {
-     "resultado_recalculado": -2.0391,
-     "percentil": 0.7715,
+     "resultado_recalculado": -2.035,
+     "percentil": 0.773,
      "mediana": -2.7539,
      "p5": -4.4209,
      "p95": -1.2091,
@@ -224,8 +224,8 @@
     "efecto_fuera": 2.7866,
     "efecto_senal": -0.1464,
     "azar": {
-     "resultado_recalculado": -0.3921,
-     "percentil": 0.581,
+     "resultado_recalculado": -0.3895,
+     "percentil": 0.5825,
      "mediana": -0.4933,
      "p5": -1.3648,
      "p95": 0.1655,
@@ -239,12 +239,12 @@
     "exposicion": 0.0917,
     "operaciones": 20,
     "cerradas": 19,
-    "efecto_fuera": 2.7339,
+    "efecto_fuera": 2.7338,
     "efecto_senal": -0.3105,
     "azar": {
-     "resultado_recalculado": -0.6111,
-     "percentil": 0.877,
-     "mediana": -1.1863,
+     "resultado_recalculado": -0.6087,
+     "percentil": 0.8775,
+     "mediana": -1.186,
      "p5": -2.0891,
      "p95": -0.3779,
      "operaciones_usadas": 20,
@@ -264,7 +264,7 @@
      "percentil": 0.234,
      "mediana": -2.6041,
      "p5": -3.6289,
-     "p95": -1.6923,
+     "p95": -1.6899,
      "operaciones_usadas": 53,
      "sin_precio": 0
     }
