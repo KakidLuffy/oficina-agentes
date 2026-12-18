@@ -254,6 +254,27 @@ No toca la v5, ni la sala abierta, ni la regla de parada (§9).
   Es una comparación descriptiva, no un examen: no hay veredicto ni puede justificar dinero real por sí sola.
 - Código: `sala_bitvavo.py`. Datos: `datos_bitvavo/`. Se ejecuta cada 6 horas. En el panel: «Sala Bitvavo».
 
+## 12. Informe final del 9-feb-2027 (registrado el 18-dic-2026, ANTES de conocer el resultado)
+
+El informe se genera solo (`informe_final.py`, flujo `informe_final.yml`) el **9-feb-2027** con los datos de ese momento.
+Se ejecuta una sola vez y no se rehace. Su formato está fijado aquí para no elegir después qué se muestra:
+
+1. **Regla de parada (§9)**: si algún agente de la v5 tiene PASA (§8.3), lo dice y lo nombra. Si no, dice
+   **«SE APLICA LA PARADA»**. Los apagados sin veredicto y los que no llegaron a 30 cierres cuentan como no aprobados.
+2. **Veredictos**: tabla de cada agente con su veredicto (o «sin veredicto» y el motivo), cierres, resultado, efecto de la
+   señal y percentil frente al azar.
+3. **Fondo de la oficina** desde su inicio (11-nov-2026): valor, resultado, costes pagados, y comparación con «Comprar y
+   mantener» y «Comprar y mantener (cesta)» de la oficina.
+4. **Comparación con la Sala Bitvavo en el mismo periodo** (desde el 14-dic-2026 12:55 UTC, cuando empezó). El fondo de la
+   oficina se pasa a la escala de 90 € a esa hora, con el registro más cercano de `historial_v2.csv`, y se compara con
+   «Compra semanal» y «Todo de golpe al inicio». Es una comparación descriptiva y no da veredicto.
+5. **Sala abierta**: su resumen tal cual, con la nota de que su juicio de 90 días llega el 11-feb y que no evita la parada.
+6. **Qué se apaga en cada opción** (la elección es del usuario, §9):
+   - **Apagar la oficina**: desactivar los flujos `relojero`, `agentes`, `director`, `sala`, `bitvavo` y `vigilante`.
+     Los datos y el panel se quedan como registro.
+   - **Dejarla como registro**: no se añaden agentes; los flujos siguen como están.
+   Se dice también que, sin un PASA, **nada de esto justifica dinero real**.
+
 ## Registro de resultados
 
 - **11-nov-2026, prueba histórica de H1: NO PASA** (`datos/backtest_h1.md`). Con datos de Coinbase desde el 2-sep-2017, H1 se apagó por su propia regla del −15 % el 30-dic-2017, a los 4 meses. Hasta ese día ganó un +65,4 %, frente al +72,4 % de la cesta al 50 %, y su caída máxima fue mayor (−19,3 % frente a −17,6 %). Las medias de 50, 150 y 200 días tampoco superan a la cesta. Sin la regla del −15 % (dato solo informativo) habría ganado un +328 %, frente al +525 % de la cesta al 50 %, aunque con menos caída (−43 % frente a −69 %). **Conforme a la sección 2, H1 queda descartada como hipótesis principal.** La v5 sigue en marcha como exploración. Una variante de H1 sin la regla del −15 % sería una hipótesis NUEVA y contaría como una comparación más.
