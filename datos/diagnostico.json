@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-18T11:48:56Z",
+ "generado": "2026-12-18T12:18:45Z",
  "criterios": "CRITERIOS.md §8",
  "desde": "2026-11-11T23:09:56+00:00",
  "dias": 36.5,
@@ -12,17 +12,17 @@
   {
    "nombre": "Cruce 10/30",
    "resultado": -1.9853,
-   "exposicion": 0.3631,
+   "exposicion": 0.3628,
    "operaciones": 26,
    "cerradas": 26,
-   "efecto_fuera": 2.0701,
-   "efecto_senal": -0.8054,
+   "efecto_fuera": 2.0708,
+   "efecto_senal": -0.8061,
    "azar": {
     "resultado_recalculado": -1.9855,
-    "percentil": 0.6275,
-    "mediana": -2.2963,
-    "p5": -3.9163,
-    "p95": -0.7626,
+    "percentil": 0.618,
+    "mediana": -2.289,
+    "p5": -3.9589,
+    "p95": -0.7621,
     "operaciones_usadas": 26,
     "sin_precio": 0
    }
@@ -30,17 +30,17 @@
   {
    "nombre": "Cruce 5/20",
    "resultado": -2.4329,
-   "exposicion": 0.338,
+   "exposicion": 0.3378,
    "operaciones": 47,
    "cerradas": 47,
-   "efecto_fuera": 2.1514,
-   "efecto_senal": -1.3343,
+   "efecto_fuera": 2.152,
+   "efecto_senal": -1.3349,
    "azar": {
     "resultado_recalculado": -2.4325,
-    "percentil": 0.757,
-    "mediana": -3.0865,
-    "p5": -4.7568,
-    "p95": -1.5909,
+    "percentil": 0.761,
+    "mediana": -3.101,
+    "p5": -4.7534,
+    "p95": -1.5417,
     "operaciones_usadas": 47,
     "sin_precio": 0
    }
@@ -48,17 +48,17 @@
   {
    "nombre": "Momentum",
    "resultado": -2.104,
-   "exposicion": 0.3587,
+   "exposicion": 0.3585,
    "operaciones": 37,
    "cerradas": 37,
-   "efecto_fuera": 2.0844,
-   "efecto_senal": -0.9384,
+   "efecto_fuera": 2.085,
+   "efecto_senal": -0.939,
    "azar": {
     "resultado_recalculado": -2.1044,
-    "percentil": 0.7385,
-    "mediana": -2.7015,
-    "p5": -4.4802,
-    "p95": -1.0853,
+    "percentil": 0.748,
+    "mediana": -2.7276,
+    "p5": -4.4786,
+    "p95": -1.2224,
     "operaciones_usadas": 37,
     "sin_precio": 0
    }
@@ -66,17 +66,17 @@
   {
    "nombre": "Rebote",
    "resultado": -3.0941,
-   "exposicion": 0.2581,
+   "exposicion": 0.258,
    "operaciones": 25,
    "cerradas": 25,
-   "efecto_fuera": 2.411,
-   "efecto_senal": -2.2552,
+   "efecto_fuera": 2.4115,
+   "efecto_senal": -2.2556,
    "azar": {
     "resultado_recalculado": -3.0936,
-    "percentil": 0.098,
-    "mediana": -1.9472,
-    "p5": -3.4145,
-    "p95": -0.619,
+    "percentil": 0.0895,
+    "mediana": -1.9116,
+    "p5": -3.3939,
+    "p95": -0.5532,
     "operaciones_usadas": 25,
     "sin_precio": 0
    }
@@ -87,14 +87,14 @@
    "exposicion": 0.0735,
    "operaciones": 5,
    "cerradas": 5,
-   "efecto_fuera": 3.0111,
-   "efecto_senal": -0.1093,
+   "efecto_fuera": 3.0112,
+   "efecto_senal": -0.1094,
    "azar": {
     "resultado_recalculado": -0.3482,
-    "percentil": 0.599,
-    "mediana": -0.4433,
-    "p5": -1.2797,
-    "p95": 0.2085,
+    "percentil": 0.595,
+    "mediana": -0.4427,
+    "p5": -1.2744,
+    "p95": 0.2114,
     "operaciones_usadas": 5,
     "sin_precio": 0
    }
@@ -102,17 +102,17 @@
   {
    "nombre": "Cruce 3/8 rapido",
    "resultado": -0.6103,
-   "exposicion": 0.0901,
+   "exposicion": 0.09,
    "operaciones": 19,
    "cerradas": 19,
-   "efecto_fuera": 2.9573,
-   "efecto_senal": -0.3176,
+   "efecto_fuera": 2.9575,
+   "efecto_senal": -0.3178,
    "azar": {
     "resultado_recalculado": -0.6104,
-    "percentil": 0.8635,
-    "mediana": -1.1319,
-    "p5": -2.0748,
-    "p95": -0.3603,
+    "percentil": 0.8705,
+    "mediana": -1.1542,
+    "p5": -2.051,
+    "p95": -0.382,
     "operaciones_usadas": 19,
     "sin_precio": 0
    }
@@ -120,17 +120,17 @@
   {
    "nombre": "Rebote rapido",
    "resultado": -3.0414,
-   "exposicion": 0.1174,
+   "exposicion": 0.1173,
    "operaciones": 53,
    "cerradas": 53,
-   "efecto_fuera": 2.8686,
-   "efecto_senal": -2.66,
+   "efecto_fuera": 2.8688,
+   "efecto_senal": -2.6602,
    "azar": {
     "resultado_recalculado": -3.0409,
-    "percentil": 0.266,
-    "mediana": -2.647,
-    "p5": -3.6795,
-    "p95": -1.6978,
+    "percentil": 0.2565,
+    "mediana": -2.6523,
+    "p5": -3.6364,
+    "p95": -1.692,
     "operaciones_usadas": 53,
     "sin_precio": 0
    }
