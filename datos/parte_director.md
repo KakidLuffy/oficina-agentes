@@ -1,6 +1,6 @@
 # Parte del director
 
-Actualizado: 2026-12-19T18:18:51Z
+Actualizado: 2026-12-19T18:29:07Z
 
 **Hay avisos de riesgo.**
 
