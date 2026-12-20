@@ -1,6 +1,6 @@
 # Oficina de agentes (dinero ficticio)
 
-Ultima actualizacion: 2026-12-20T00:48:02+00:00 UTC · Precio BTC/EUR: 44034 (Kraken)
+Ultima actualizacion: 2026-12-20T00:59:38+00:00 UTC · Precio BTC/EUR: 44000 (Kraken)
 En marcha desde: 2026-11-11T23:09:56+00:00 UTC (38.1 dias)
 Monedas vigiladas: las 20 de mayor volumen contra EUR (con datos en esta ejecucion: 20) · cada agente puede tener hasta 2 a la vez, 5.00 EUR en cada una · los agentes de senales solo compran XBT, ETH
 Sin agente principal: Tendencia H1 no paso la prueba historica (ver CRITERIOS.md y backtest_h1.md). Todos los agentes son exploratorios: que alguno gane puede ser casualidad.
@@ -8,20 +8,20 @@ Costes simulados por operacion: comision 0.40 % + deslizamiento 0.05 % (0.3 % en
 
 | Agente | Capital (EUR) | Resultado (EUR) | Resultado (%) | Dif. vs Comprar y mantener (EUR, desde su inicio) | Operaciones | Costes pagados (EUR) | Antes de costes (EUR) | Desde | Estado |
 |---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| Cruce 10/30 | 8.31 | -1.69 | -16.92 % | +1.70 | 54 | 1.08 | -0.61 | 2026-11-11 | Con ETH, XBT |
-| Cruce 5/20 | 7.75 | -2.25 | -22.49 % | +1.14 | 98 | 1.99 | -0.26 | 2026-11-11 | En efectivo |
-| Momentum | 8.23 | -1.77 | -17.72 % | +1.62 | 77 | 1.54 | -0.24 | 2026-11-11 | Con XBT |
+| Cruce 10/30 | 8.30 | -1.70 | -17.01 % | +1.70 | 54 | 1.08 | -0.62 | 2026-11-11 | Con ETH, XBT |
+| Cruce 5/20 | 7.75 | -2.25 | -22.49 % | +1.15 | 98 | 1.99 | -0.26 | 2026-11-11 | En efectivo |
+| Momentum | 8.23 | -1.77 | -17.75 % | +1.62 | 77 | 1.54 | -0.24 | 2026-11-11 | Con XBT |
 | Rebote | 6.91 | -3.09 | -30.94 % | +0.30 | 50 | 1.03 | -2.06 | 2026-11-11 | Apagado por riesgo |
-| Cruce 10/30 + filtro | 9.87 | -0.13 | -1.31 % | +3.26 | 11 | 0.24 | +0.11 | 2026-11-11 | Con ETH |
-| Cruce 3/8 rapido | 9.52 | -0.48 | -4.84 % | +2.91 | 41 | 0.90 | +0.41 | 2026-11-11 | Con ETH |
-| Rebote rapido | 6.96 | -3.04 | -30.41 % | +0.35 | 106 | 2.21 | -0.83 | 2026-11-11 | Apagado por riesgo |
-| Rebalanceo semanal | 6.84 | -3.16 | -31.62 % | +0.23 | 10 | 0.08 | -3.09 | 2026-11-11 | Apagado por riesgo |
-| Tendencia H1 (diaria) | 10.00 | +0.00 | +0.00 % | +3.39 | 0 | 0.00 | +0.00 | 2026-11-11 | En efectivo |
-| Comprar y mantener (solo BTC) | 6.61 | -3.39 | -33.92 % | 0.00 | 1 | 0.04 | -3.35 | 2026-11-11 | Referencia |
-| Comprar y mantener (cesta) | 7.26 | -2.74 | -27.36 % | +0.66 | 2 | 0.04 | -2.69 | 2026-11-11 | Referencia: 2 monedas del inicio a partes iguales |
-| Mantener la cesta del Rebalanceo | 7.53 | -2.47 | -24.72 % | +0.92 | 5 | 0.04 | -2.43 | 2026-11-11 | Referencia del Rebalanceo: sus 5 monedas sin rebalancear |
+| Cruce 10/30 + filtro | 9.86 | -0.14 | -1.37 % | +3.26 | 11 | 0.24 | +0.11 | 2026-11-11 | Con ETH |
+| Cruce 3/8 rapido | 9.51 | -0.49 | -4.90 % | +2.91 | 41 | 0.90 | +0.41 | 2026-11-11 | Con ETH |
+| Rebote rapido | 6.96 | -3.04 | -30.41 % | +0.36 | 106 | 2.21 | -0.83 | 2026-11-11 | Apagado por riesgo |
+| Rebalanceo semanal | 6.84 | -3.16 | -31.62 % | +0.24 | 10 | 0.08 | -3.09 | 2026-11-11 | Apagado por riesgo |
+| Tendencia H1 (diaria) | 10.00 | +0.00 | +0.00 % | +3.40 | 0 | 0.00 | +0.00 | 2026-11-11 | En efectivo |
+| Comprar y mantener (solo BTC) | 6.60 | -3.40 | -33.97 % | 0.00 | 1 | 0.04 | -3.35 | 2026-11-11 | Referencia |
+| Comprar y mantener (cesta) | 7.26 | -2.74 | -27.43 % | +0.65 | 2 | 0.04 | -2.70 | 2026-11-11 | Referencia: 2 monedas del inicio a partes iguales |
+| Mantener la cesta del Rebalanceo | 7.52 | -2.48 | -24.80 % | +0.92 | 5 | 0.04 | -2.44 | 2026-11-11 | Referencia del Rebalanceo: sus 5 monedas sin rebalancear |
 
-Rebalanceo semanal frente a mantener sus mismas 5 monedas sin rebalancear: -0.69 EUR (la columna «Dif. vs Comprar y mantener» lo compara solo con BTC).
+Rebalanceo semanal frente a mantener sus mismas 5 monedas sin rebalancear: -0.68 EUR (la columna «Dif. vs Comprar y mantener» lo compara solo con BTC).
 
 Regla de Tendencia H1 (diaria) (ultimo cierre diario): ETH cierre del 2026-12-19 1465.74 frente a media de 100 dias 1915.42 (debajo: fuera); XBT cierre del 2026-12-19 44113.30 frente a media de 100 dias 63668.76 (debajo: fuera).
 
