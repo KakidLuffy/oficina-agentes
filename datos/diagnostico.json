@@ -1,12 +1,12 @@
 {
- "generado": "2026-12-20T13:48:45Z",
+ "generado": "2026-12-20T13:50:27Z",
  "criterios": "CRITERIOS.md §8",
  "desde": "2026-11-11T23:09:56+00:00",
  "dias": 38.6,
  "n_azar": 2000,
  "semilla": 20261126,
  "mercado_cesta": -2.71,
- "mercado_btc": -3.36,
+ "mercado_btc": -3.35,
  "fallos_precios": [],
  "agentes": [
   {
@@ -38,7 +38,7 @@
    "azar": {
     "resultado_recalculado": -2.3393,
     "percentil": 0.7485,
-    "mediana": -2.9898,
+    "mediana": -2.9897,
     "p5": -4.7291,
     "p95": -1.3844,
     "operaciones_usadas": 50,
@@ -52,7 +52,7 @@
    "operaciones": 39,
    "cerradas": 39,
    "efecto_fuera": 1.7213,
-   "efecto_senal": -0.8176,
+   "efecto_senal": -0.8177,
    "azar": {
     "resultado_recalculado": -1.8066,
     "percentil": 0.766,
@@ -101,15 +101,15 @@
   },
   {
    "nombre": "Cruce 3/8 rapido",
-   "resultado": -0.4724,
+   "resultado": -0.4707,
    "exposicion": 0.0991,
    "operaciones": 21,
    "cerradas": 20,
-   "efecto_fuera": 2.4414,
-   "efecto_senal": -0.2038,
+   "efecto_fuera": 2.4413,
+   "efecto_senal": -0.202,
    "azar": {
-    "resultado_recalculado": -0.4943,
-    "percentil": 0.912,
+    "resultado_recalculado": -0.4899,
+    "percentil": 0.913,
     "mediana": -1.1927,
     "p5": -2.1603,
     "p95": -0.3502,
@@ -128,7 +128,7 @@
    "azar": {
     "resultado_recalculado": -3.0409,
     "percentil": 0.21,
-    "mediana": -2.5347,
+    "mediana": -2.5344,
     "p5": -3.5441,
     "p95": -1.6417,
     "operaciones_usadas": 53,
