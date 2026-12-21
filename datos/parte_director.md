@@ -1,6 +1,6 @@
 # Parte del director
 
-Actualizado: 2026-12-21T13:18:44Z
+Actualizado: 2026-12-21T13:48:48Z
 
 **Hay avisos de riesgo.**
 
@@ -8,7 +8,7 @@ Actualizado: 2026-12-21T13:18:44Z
 - Capital total 73,47 € (-16,53 €, -18,37 %).
 - Mejor agente: Tendencia H1 (diaria) (+0,00 €) (sin ninguna operación). Peor: Rebalanceo semanal (-3,16 €).
 - Ganan dinero 0 de 9 agentes; pierden 8; 1 están igual.
-- 9 de 9 agentes pierden menos que «Comprar y mantener» (6,31 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
+- 9 de 9 agentes pierden menos que «Comprar y mantener» (6,32 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
 - 8 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (6,90 €).
 - Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 1 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (+0,06 €). Peor: Rebote rapido (-2,71 €).
 - Frente a 2000 agentes que entran al azar con las mismas operaciones: 5 de 7 lo hacen mejor que la mitad; el mejor es Cruce 3/8 rapido (supera al 83 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
