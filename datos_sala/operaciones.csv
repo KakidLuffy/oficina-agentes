@@ -42,3 +42,4 @@ fecha_utc,agente,moneda,tipo,precio_eur,importe_eur,motivo,coste_eur
 2026-12-18T16:00+00:00,Sala: Cruce 10/80 + filtro,ALGOEUR,COMPRA,0.098539,2.5,señal compradora,0.01124
 2026-12-16T20:00+00:00,Sala: Cruce 10/80 + filtro,VVVEUR,COMPRA,23.517753,2.5,señal compradora,0.01124
 2026-12-19T20:00+00:00,Sala: Cruce 10/80 + filtro,STRKEUR,COMPRA,0.041981,1.6028,señal compradora,0.00721
+2026-12-21T20:00+00:00,Sala: Ruptura 40/20 + filtro,BASEDEUR,VENTA,0.051445,2.2574,señal vendedora,0.01589
