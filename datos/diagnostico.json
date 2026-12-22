@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-22T16:48:56Z",
+ "generado": "2026-12-22T16:49:15Z",
  "criterios": "CRITERIOS.md §8",
  "desde": "2026-11-11T23:09:56+00:00",
  "dias": 40.7,
@@ -18,7 +18,7 @@
    "efecto_fuera": 2.002,
    "efecto_senal": -0.7175,
    "azar": {
-    "resultado_recalculado": -1.8476,
+    "resultado_recalculado": -1.8468,
     "percentil": 0.6565,
     "mediana": -2.2847,
     "p5": -4.0335,
@@ -36,7 +36,7 @@
    "efecto_fuera": 2.0708,
    "efecto_senal": -1.7219,
    "azar": {
-    "resultado_recalculado": -2.7824,
+    "resultado_recalculado": -2.7816,
     "percentil": 0.6935,
     "mediana": -3.2743,
     "p5": -5.0381,
@@ -54,7 +54,7 @@
    "efecto_fuera": 2.0062,
    "efecto_senal": -0.9185,
    "azar": {
-    "resultado_recalculado": -2.0363,
+    "resultado_recalculado": -2.0358,
     "percentil": 0.7745,
     "mediana": -2.7778,
     "p5": -4.6093,
@@ -109,7 +109,7 @@
    "efecto_senal": -0.4671,
    "azar": {
     "resultado_recalculado": -0.7611,
-    "percentil": 0.836,
+    "percentil": 0.8355,
     "mediana": -1.2906,
     "p5": -2.2147,
     "p95": -0.4233,
@@ -129,7 +129,7 @@
     "resultado_recalculado": -3.0409,
     "percentil": 0.2025,
     "mediana": -2.5708,
-    "p5": -3.522,
+    "p5": -3.5203,
     "p95": -1.6461,
     "operaciones_usadas": 53,
     "sin_precio": 0
