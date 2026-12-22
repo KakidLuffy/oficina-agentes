@@ -1,12 +1,12 @@
 {
- "generado": "2026-12-22T01:19:04Z",
+ "generado": "2026-12-22T01:28:36Z",
  "criterios": "CRITERIOS.md §8",
  "desde": "2026-11-11T23:09:56+00:00",
  "dias": 40.1,
  "n_azar": 2000,
  "semilla": 20261126,
  "mercado_cesta": -3.12,
- "mercado_btc": -3.71,
+ "mercado_btc": -3.7,
  "fallos_precios": [],
  "agentes": [
   {
@@ -15,8 +15,8 @@
    "exposicion": 0.3579,
    "operaciones": 28,
    "cerradas": 28,
-   "efecto_fuera": 2.0032,
-   "efecto_senal": -0.6991,
+   "efecto_fuera": 2.0034,
+   "efecto_senal": -0.6993,
    "azar": {
     "resultado_recalculado": -1.8161,
     "percentil": 0.6495,
@@ -33,8 +33,8 @@
    "exposicion": 0.3323,
    "operaciones": 52,
    "cerradas": 52,
-   "efecto_fuera": 2.0831,
-   "efecto_senal": -1.614,
+   "efecto_fuera": 2.0832,
+   "efecto_senal": -1.6142,
    "azar": {
     "resultado_recalculado": -2.6505,
     "percentil": 0.7015,
@@ -48,11 +48,11 @@
   {
    "nombre": "Momentum",
    "resultado": -1.8063,
-   "exposicion": 0.3514,
+   "exposicion": 0.3513,
    "operaciones": 39,
    "cerradas": 39,
-   "efecto_fuera": 2.0237,
-   "efecto_senal": -0.7101,
+   "efecto_fuera": 2.0239,
+   "efecto_senal": -0.7102,
    "azar": {
     "resultado_recalculado": -1.8066,
     "percentil": 0.8075,
@@ -69,8 +69,8 @@
    "exposicion": 0.2352,
    "operaciones": 25,
    "cerradas": 25,
-   "efecto_fuera": 2.3862,
-   "efecto_senal": -2.3603,
+   "efecto_fuera": 2.3863,
+   "efecto_senal": -2.3604,
    "azar": {
     "resultado_recalculado": -3.0936,
     "percentil": 0.0685,
@@ -106,7 +106,7 @@
    "operaciones": 22,
    "cerradas": 22,
    "efecto_fuera": 2.8204,
-   "efecto_senal": -0.4614,
+   "efecto_senal": -0.4615,
    "azar": {
     "resultado_recalculado": -0.7611,
     "percentil": 0.8375,
