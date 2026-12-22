@@ -1,17 +1,17 @@
 # Parte del director
 
-Actualizado: 2026-12-22T21:48:46Z
+Actualizado: 2026-12-22T21:59:47Z
 
 **Hay avisos de riesgo.**
 
-- Fondo de 90,00 € (10,00 € por agente): vale 74,07 € (-15,93 €).
-- Capital total 74,07 € (-15,93 €, -17,70 %).
+- Fondo de 90,00 € (10,00 € por agente): vale 74,17 € (-15,83 €).
+- Capital total 74,17 € (-15,83 €, -17,58 %).
 - Mejor agente: Tendencia H1 (diaria) (+0,00 €) (sin ninguna operación). Peor: Rebalanceo semanal (-3,16 €).
 - Ganan dinero 0 de 9 agentes; pierden 8; 1 están igual.
-- 9 de 9 agentes pierden menos que «Comprar y mantener» (6,70 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
-- 6 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (7,24 €).
-- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 1 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (+0,03 €). Peor: Rebote rapido (-2,75 €).
-- Frente a 2000 agentes que entran al azar con las mismas operaciones: 5 de 7 lo hacen mejor que la mitad; el mejor es Momentum (supera al 86 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
+- 9 de 9 agentes pierden menos que «Comprar y mantener» (6,73 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
+- 6 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (7,27 €).
+- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 1 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (+0,02 €). Peor: Rebote rapido (-2,76 €).
+- Frente a 2000 agentes que entran al azar con las mismas operaciones: 5 de 7 lo hacen mejor que la mitad; el mejor es Momentum (supera al 87 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
 - Veredictos (CRITERIOS §8.3): 0 de 3 agentes juzgados pasan; además 2 apagados sin veredicto (Rebote, Rebalanceo semanal), que cuentan como no aprobados (§9). Pasar no basta para dinero real: haría falta una confirmación de 90 días.
 - Costes pagados entre todos: 9,52 €.
 - 4 con monedas, 2 en efectivo, 3 apagados.
@@ -19,7 +19,7 @@ Actualizado: 2026-12-22T21:48:46Z
 
 Avisos:
 - Cruce 10/30 acumula una caída máxima del 21,9 %.
-- Cruce 5/20 está cerca del límite de 7 € (7,50 €).
+- Cruce 5/20 está cerca del límite de 7 € (7,52 €).
 - Momentum acumula una caída máxima del 21,2 %.
 - Rebote está apagado por riesgo.
 - Rebote rapido está apagado por riesgo.
@@ -28,14 +28,14 @@ Avisos:
 Revisión de datos: sin errores.
 
 Progreso hacia la evaluación (21 días y 30 cierres):
-- Cruce 10/30: 40.9 días, 28 cierres
-- Cruce 5/20: 40.9 días, 53 cierres ✔ evaluable · veredicto: NO PASA (azar 83.7 %, señal -0,52 €, resultado -1,57 €), el 2026-12-07
-- Momentum: 40.9 días, 40 cierres ✔ evaluable · veredicto: NO PASA (azar 77.3 %, señal -0,57 €, resultado -1,69 €), el 2026-12-11
-- Rebote: 40.9 días, 25 cierres · apagado sin veredicto: cuenta como no aprobado (§9)
-- Cruce 10/30 + filtro: 40.9 días, 6 cierres
-- Cruce 3/8 rapido: 40.9 días, 22 cierres
-- Rebote rapido: 40.9 días, 53 cierres ✔ evaluable · veredicto: NO PASA (azar 79.0 %, señal -0,99 €, resultado -1,27 €), el 2026-12-03
-- Rebalanceo semanal: 40.9 días, 5 cierres · apagado sin veredicto: cuenta como no aprobado (§9)
-- Tendencia H1 (diaria): 40.9 días, 0 cierres
+- Cruce 10/30: 41.0 días, 28 cierres
+- Cruce 5/20: 41.0 días, 53 cierres ✔ evaluable · veredicto: NO PASA (azar 83.7 %, señal -0,52 €, resultado -1,57 €), el 2026-12-07
+- Momentum: 41.0 días, 40 cierres ✔ evaluable · veredicto: NO PASA (azar 77.3 %, señal -0,57 €, resultado -1,69 €), el 2026-12-11
+- Rebote: 41.0 días, 25 cierres · apagado sin veredicto: cuenta como no aprobado (§9)
+- Cruce 10/30 + filtro: 41.0 días, 6 cierres
+- Cruce 3/8 rapido: 41.0 días, 22 cierres
+- Rebote rapido: 41.0 días, 53 cierres ✔ evaluable · veredicto: NO PASA (azar 79.0 %, señal -0,99 €, resultado -1,27 €), el 2026-12-03
+- Rebalanceo semanal: 41.0 días, 5 cierres · apagado sin veredicto: cuenta como no aprobado (§9)
+- Tendencia H1 (diaria): 41.0 días, 0 cierres
 
 Laboratorio: RUIDO (ver propuestas.md). Parado desde el 14-dic: por la regla de parada (§9) sus ideas ya no pueden entrar en la simulación.
