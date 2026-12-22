@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-22T17:16:55Z",
+ "generado": "2026-12-22T17:18:45Z",
  "titular": "Hay avisos de riesgo.",
  "lineas": [
   "Fondo de 90,00 € (10,00 € por agente): vale 73,06 € (-16,94 €).",
@@ -141,21 +141,21 @@
  "min_dias": 21,
  "min_cierres": 30,
  "diagnostico": {
-  "generado": "2026-12-22T17:16:54Z",
+  "generado": "2026-12-22T17:18:45Z",
   "agentes": [
    {
     "nombre": "Cruce 10/30",
-    "resultado": -1.8522,
+    "resultado": -1.8532,
     "exposicion": 0.3563,
     "operaciones": 29,
     "cerradas": 28,
-    "efecto_fuera": 2.0147,
-    "efecto_senal": -0.7368,
+    "efecto_fuera": 2.0146,
+    "efecto_senal": -0.7379,
     "azar": {
-     "resultado_recalculado": -1.8741,
-     "percentil": 0.6435,
+     "resultado_recalculado": -1.8764,
+     "percentil": 0.642,
      "mediana": -2.2823,
-     "p5": -4.0564,
+     "p5": -4.0568,
      "p95": -0.6027,
      "operaciones_usadas": 29,
      "sin_precio": 0
@@ -163,32 +163,32 @@
    },
    {
     "nombre": "Cruce 5/20",
-    "resultado": -2.7875,
+    "resultado": -2.7886,
     "exposicion": 0.3342,
     "operaciones": 54,
     "cerradas": 53,
     "efecto_fuera": 2.0839,
-    "efecto_senal": -1.7414,
+    "efecto_senal": -1.7425,
     "azar": {
-     "resultado_recalculado": -2.8087,
-     "percentil": 0.717,
+     "resultado_recalculado": -2.811,
+     "percentil": 0.7165,
      "mediana": -3.3242,
      "p5": -4.9881,
-     "p95": -1.668,
+     "p95": -1.6682,
      "operaciones_usadas": 54,
      "sin_precio": 0
     }
    },
    {
     "nombre": "Momentum",
-    "resultado": -2.039,
+    "resultado": -2.0397,
     "exposicion": 0.3549,
     "operaciones": 41,
     "cerradas": 40,
     "efecto_fuera": 2.0192,
-    "efecto_senal": -0.9282,
+    "efecto_senal": -0.9289,
     "azar": {
-     "resultado_recalculado": -2.053,
+     "resultado_recalculado": -2.0544,
      "percentil": 0.7775,
      "mediana": -2.7661,
      "p5": -4.5298,
@@ -203,8 +203,8 @@
     "exposicion": 0.2314,
     "operaciones": 25,
     "cerradas": 25,
-    "efecto_fuera": 2.4058,
-    "efecto_senal": -2.3699,
+    "efecto_fuera": 2.4059,
+    "efecto_senal": -2.37,
     "azar": {
      "resultado_recalculado": -3.0936,
      "percentil": 0.0675,
