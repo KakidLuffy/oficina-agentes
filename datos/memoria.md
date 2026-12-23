@@ -12,6 +12,7 @@ Aquí quedan las reglas y las decisiones. El director y el laboratorio la leen p
 
 ## Registro de decisiones y cambios (lo más reciente primero)
 
+- 2026-12-23 02:49 · **revision** · El diagnóstico no pudo descargar precios nuevos de Kraken y usó los guardados.
 - 2026-12-16 16:18 · **decision** · Rebote rapido se apaga por riesgo (capital bajo 7 €).
 - 2026-12-11 06:18 · **hito** · Momentum ya es evaluable (29 días y 30 cierres). Resultado actual -1,69 €.
 - 2026-12-11 06:18 · **decision** · Veredicto de Momentum (CRITERIOS §8.3): NO PASA (azar 77.3 %, señal -0,57 €, resultado -1,69 €), el 2026-12-11. Motivos: azar 77.3 % < 99,5 %; efecto de la señal -0,57 €; no gana dinero (-1,69 €).
@@ -51,4 +52,3 @@ Aquí quedan las reglas y las decisiones. El director y el laboratorio la leen p
 - 2026-11-02 13:39 · **revision** · Los datos llevan 5,3 h sin actualizarse (GitHub a veces se retrasa),
 - 2026-10-26 11:17 · **laboratorio** · Laboratorio del 2026-10-26: veredicto NINGUNA; candidatas: ninguna.
 - 2026-10-26 11:17 · **revision** · Los datos llevan 3,1 h sin actualizarse (GitHub a veces se retrasa),
-- 2026-10-21 18:23 · **laboratorio** · Laboratorio del 2026-10-21: veredicto NINGUNA; candidatas: ninguna.

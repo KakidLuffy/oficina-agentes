@@ -45,3 +45,4 @@
 {"fecha": "2026-12-11T06:18:43Z", "tipo": "decision", "agente": "Momentum", "texto": "Veredicto de Momentum (CRITERIOS §8.3): NO PASA (azar 77.3 %, señal -0,57 €, resultado -1,69 €), el 2026-12-11. Motivos: azar 77.3 % < 99,5 %; efecto de la señal -0,57 €; no gana dinero (-1,69 €)."}
 {"fecha": "2026-12-11T06:18:43Z", "tipo": "hito", "agente": "Momentum", "texto": "Momentum ya es evaluable (29 días y 30 cierres). Resultado actual -1,69 €."}
 {"fecha": "2026-12-16T16:18:52Z", "tipo": "decision", "agente": "Rebote rapido", "texto": "Rebote rapido se apaga por riesgo (capital bajo 7 €)."}
+{"fecha": "2026-12-23T02:49:09Z", "tipo": "revision", "agente": "", "texto": "El diagnóstico no pudo descargar precios nuevos de Kraken y usó los guardados."}
