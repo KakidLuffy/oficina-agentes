@@ -45,3 +45,9 @@ fecha_utc,agente,moneda,tipo,precio_eur,importe_eur,motivo,coste_eur
 2026-12-21T20:00+00:00,Sala: Ruptura 40/20 + filtro,BASEDEUR,VENTA,0.051445,2.2574,señal vendedora,0.01589
 2026-12-22T08:00+00:00,Sala: Ruptura 40/20 + filtro,HYPEEUR,VENTA,59.87005,2.4896,señal vendedora,0.01125
 2026-12-22T08:00+00:00,Sala: Ruptura 40/20 + filtro,LTCEUR,VENTA,38.650665,2.5272,señal vendedora,0.01142
+2026-12-23T00:00+00:00,Sala: Ruptura 40/20 + filtro,ZECEUR,COMPRA,730.222929,2.5,señal compradora,0.01124
+2026-12-23T00:00+00:00,Sala: Ruptura 40/20 + filtro,HYPEEUR,COMPRA,63.95196,2.5,señal compradora,0.01124
+2026-12-23T00:00+00:00,Sala: Ruptura 40/20 + filtro,XDGEUR,COMPRA,0.047822,2.2996,señal compradora,0.01034
+2026-12-23T02:56+00:00,Sala: Ruptura 40/20 + filtro,ZECEUR,VENTA,681.160249,2.3134,apagado por riesgo,0.01045
+2026-12-23T02:56+00:00,Sala: Ruptura 40/20 + filtro,HYPEEUR,VENTA,62.20888,2.4124,apagado por riesgo,0.0109
+2026-12-23T02:56+00:00,Sala: Ruptura 40/20 + filtro,XDGEUR,VENTA,0.04619,2.2034,apagado por riesgo,0.00996
