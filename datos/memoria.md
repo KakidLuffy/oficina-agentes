@@ -12,6 +12,8 @@ Aquí quedan las reglas y las decisiones. El director y el laboratorio la leen p
 
 ## Registro de decisiones y cambios (lo más reciente primero)
 
+- 2026-12-23 23:18 · **hito** · Cruce 10/30 ya es evaluable (42 días y 30 cierres). Resultado actual -1,73 €.
+- 2026-12-23 23:18 · **decision** · Veredicto de Cruce 10/30 (CRITERIOS §8.3): NO PASA (azar 68.5 %, señal -0,69 €, resultado -1,73 €), el 2026-12-23. Motivos: azar 68.5 % < 99,5 %; efecto de la señal -0,69 €; no gana dinero (-1,73 €).
 - 2026-12-23 02:49 · **revision** · El diagnóstico no pudo descargar precios nuevos de Kraken y usó los guardados.
 - 2026-12-16 16:18 · **decision** · Rebote rapido se apaga por riesgo (capital bajo 7 €).
 - 2026-12-11 06:18 · **hito** · Momentum ya es evaluable (29 días y 30 cierres). Resultado actual -1,69 €.
@@ -50,5 +52,3 @@ Aquí quedan las reglas y las decisiones. El director y el laboratorio la leen p
 - 2026-11-06 10:56 · **decision** · Momentum se apaga por riesgo (capital bajo 7 €).
 - 2026-11-02 13:39 · **laboratorio** · Laboratorio del 2026-11-02: veredicto NINGUNA; candidatas: ninguna.
 - 2026-11-02 13:39 · **revision** · Los datos llevan 5,3 h sin actualizarse (GitHub a veces se retrasa),
-- 2026-10-26 11:17 · **laboratorio** · Laboratorio del 2026-10-26: veredicto NINGUNA; candidatas: ninguna.
-- 2026-10-26 11:17 · **revision** · Los datos llevan 3,1 h sin actualizarse (GitHub a veces se retrasa),

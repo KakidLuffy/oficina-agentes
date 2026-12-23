@@ -5,6 +5,7 @@
   "Rebote rapido"
  ],
  "evaluables": [
+  "Cruce 10/30",
   "Cruce 5/20",
   "Momentum",
   "Rebote rapido"
@@ -49,6 +50,19 @@
     "no gana dinero (-1,69 €)"
    ],
    "fecha": "2026-12-11T06:18:43Z"
+  },
+  "Cruce 10/30": {
+   "veredicto": "NO PASA",
+   "percentil": 0.6855,
+   "efecto_senal": -0.6893,
+   "resultado": -1.7322,
+   "cierres": 30,
+   "motivos": [
+    "azar 68.5 % < 99,5 %",
+    "efecto de la señal -0,69 €",
+    "no gana dinero (-1,73 €)"
+   ],
+   "fecha": "2026-12-23T23:18:48Z"
   }
  },
  "semanas_candidatas": {
@@ -57,5 +71,5 @@
  "estado_prop": {
   "Ruptura 40/20 + filtro (6 h)": "Pendiente"
  },
- "actualizado": "2026-12-23T22:58:55Z"
+ "actualizado": "2026-12-23T23:18:48Z"
 }

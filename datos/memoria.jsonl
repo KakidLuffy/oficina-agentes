@@ -46,3 +46,5 @@
 {"fecha": "2026-12-11T06:18:43Z", "tipo": "hito", "agente": "Momentum", "texto": "Momentum ya es evaluable (29 días y 30 cierres). Resultado actual -1,69 €."}
 {"fecha": "2026-12-16T16:18:52Z", "tipo": "decision", "agente": "Rebote rapido", "texto": "Rebote rapido se apaga por riesgo (capital bajo 7 €)."}
 {"fecha": "2026-12-23T02:49:09Z", "tipo": "revision", "agente": "", "texto": "El diagnóstico no pudo descargar precios nuevos de Kraken y usó los guardados."}
+{"fecha": "2026-12-23T23:18:48Z", "tipo": "decision", "agente": "Cruce 10/30", "texto": "Veredicto de Cruce 10/30 (CRITERIOS §8.3): NO PASA (azar 68.5 %, señal -0,69 €, resultado -1,73 €), el 2026-12-23. Motivos: azar 68.5 % < 99,5 %; efecto de la señal -0,69 €; no gana dinero (-1,73 €)."}
+{"fecha": "2026-12-23T23:18:48Z", "tipo": "hito", "agente": "Cruce 10/30", "texto": "Cruce 10/30 ya es evaluable (42 días y 30 cierres). Resultado actual -1,73 €."}
