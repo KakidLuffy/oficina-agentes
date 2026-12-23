@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-23T18:15:43Z",
+ "generado": "2026-12-23T18:18:47Z",
  "criterios": "CRITERIOS.md §8",
  "desde": "2026-11-11T23:09:56+00:00",
  "dias": 41.8,
@@ -11,14 +11,14 @@
  "agentes": [
   {
    "nombre": "Cruce 10/30",
-   "resultado": -1.7334,
+   "resultado": -1.7343,
    "exposicion": 0.3667,
    "operaciones": 30,
    "cerradas": 28,
    "efecto_fuera": 1.824,
-   "efecto_senal": -0.6774,
+   "efecto_senal": -0.6782,
    "azar": {
-    "resultado_recalculado": -1.7709,
+    "resultado_recalculado": -1.7706,
     "percentil": 0.683,
     "mediana": -2.2575,
     "p5": -4.0123,
@@ -33,7 +33,7 @@
    "exposicion": 0.3357,
    "operaciones": 54,
    "cerradas": 54,
-   "efecto_fuera": 1.9131,
+   "efecto_fuera": 1.9132,
    "efecto_senal": -1.642,
    "azar": {
     "resultado_recalculado": -2.6085,
@@ -52,7 +52,7 @@
    "operaciones": 42,
    "cerradas": 42,
    "efecto_fuera": 1.8482,
-   "efecto_senal": -0.7697,
+   "efecto_senal": -0.7698,
    "azar": {
     "resultado_recalculado": -1.8019,
     "percentil": 0.823,
@@ -83,15 +83,15 @@
   },
   {
    "nombre": "Cruce 10/30 + filtro",
-   "resultado": -0.331,
+   "resultado": -0.3338,
    "exposicion": 0.0913,
    "operaciones": 7,
    "cerradas": 6,
-   "efecto_fuera": 2.6171,
-   "efecto_senal": -0.0681,
+   "efecto_fuera": 2.617,
+   "efecto_senal": -0.0708,
    "azar": {
-    "resultado_recalculado": -0.3524,
-    "percentil": 0.6425,
+    "resultado_recalculado": -0.355,
+    "percentil": 0.6405,
     "mediana": -0.546,
     "p5": -1.5017,
     "p95": 0.3261,
@@ -110,7 +110,7 @@
    "azar": {
     "resultado_recalculado": -0.6265,
     "percentil": 0.8845,
-    "mediana": -1.2774,
+    "mediana": -1.2769,
     "p5": -2.216,
     "p95": -0.3942,
     "operaciones_usadas": 23,
