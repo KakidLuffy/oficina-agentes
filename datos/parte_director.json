@@ -1,12 +1,12 @@
 {
- "generado": "2026-12-24T03:44:40Z",
+ "generado": "2026-12-24T03:48:48Z",
  "titular": "Hay avisos de riesgo.",
  "lineas": [
-  "Fondo de 90,00 € (10,00 € por agente): vale 73,59 € (-16,41 €).",
-  "Capital total 73,59 € (-16,41 €, -18,23 %).",
+  "Fondo de 90,00 € (10,00 € por agente): vale 73,60 € (-16,40 €).",
+  "Capital total 73,60 € (-16,40 €, -18,22 %).",
   "Mejor agente: Tendencia H1 (diaria) (+0,00 €) (sin ninguna operación). Peor: Rebalanceo semanal (-3,16 €).",
   "Ganan dinero 0 de 9 agentes; pierden 8; 1 están igual.",
-  "9 de 9 agentes pierden menos que «Comprar y mantener» (6,60 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).",
+  "9 de 9 agentes pierden menos que «Comprar y mantener» (6,61 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).",
   "6 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (7,16 €).",
   "Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (-0,06 €). Peor: Rebote rapido (-2,75 €).",
   "Frente a 2000 agentes que entran al azar con las mismas operaciones: 5 de 7 lo hacen mejor que la mitad; el mejor es Cruce 3/8 rapido (supera al 89 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).",
@@ -17,7 +17,7 @@
  ],
  "alertas": [
   "Cruce 10/30 acumula una caída máxima del 21,9 %.",
-  "Cruce 5/20 está cerca del límite de 7 € (7,39 €).",
+  "Cruce 5/20 está cerca del límite de 7 € (7,40 €).",
   "Momentum acumula una caída máxima del 21,2 %.",
   "Rebote está apagado por riesgo.",
   "Rebote rapido está apagado por riesgo.",
@@ -153,7 +153,7 @@
  "min_dias": 21,
  "min_cierres": 30,
  "diagnostico": {
-  "generado": "2026-12-24T03:44:40Z",
+  "generado": "2026-12-24T03:48:47Z",
   "agentes": [
    {
     "nombre": "Cruce 10/30",
@@ -162,12 +162,12 @@
     "operaciones": 30,
     "cerradas": 30,
     "efecto_fuera": 1.8017,
-    "efecto_senal": -0.6938,
+    "efecto_senal": -0.6939,
     "azar": {
      "resultado_recalculado": -1.7322,
-     "percentil": 0.6735,
+     "percentil": 0.673,
      "mediana": -2.2261,
-     "p5": -4.0275,
+     "p5": -4.0259,
      "p95": -0.5417,
      "operaciones_usadas": 30,
      "sin_precio": 0
@@ -175,15 +175,15 @@
    },
    {
     "nombre": "Cruce 5/20",
-    "resultado": -2.6059,
+    "resultado": -2.6033,
     "exposicion": 0.3359,
     "operaciones": 55,
     "cerradas": 54,
     "efecto_fuera": 1.886,
-    "efecto_senal": -1.6519,
+    "efecto_senal": -1.6493,
     "azar": {
-     "resultado_recalculado": -2.6281,
-     "percentil": 0.7335,
+     "resultado_recalculado": -2.6255,
+     "percentil": 0.734,
      "mediana": -3.2336,
      "p5": -4.9519,
      "p95": -1.6508,
@@ -193,15 +193,15 @@
    },
    {
     "nombre": "Momentum",
-    "resultado": -1.8347,
+    "resultado": -1.8321,
     "exposicion": 0.3563,
     "operaciones": 43,
     "cerradas": 42,
     "efecto_fuera": 1.8282,
-    "efecto_senal": -0.8228,
+    "efecto_senal": -0.8203,
     "azar": {
-     "resultado_recalculado": -1.8575,
-     "percentil": 0.8025,
+     "resultado_recalculado": -1.8549,
+     "percentil": 0.8035,
      "mediana": -2.7752,
      "p5": -4.5393,
      "p95": -1.1197,
@@ -234,7 +234,7 @@
     "operaciones": 7,
     "cerradas": 7,
     "efecto_fuera": 2.5807,
-    "efecto_senal": -0.0631,
+    "efecto_senal": -0.0632,
     "azar": {
      "resultado_recalculado": -0.3224,
      "percentil": 0.6685,
@@ -247,14 +247,14 @@
    },
    {
     "nombre": "Cruce 3/8 rapido",
-    "resultado": -0.6138,
+    "resultado": -0.6112,
     "exposicion": 0.0966,
     "operaciones": 24,
     "cerradas": 23,
-    "efecto_fuera": 2.5658,
-    "efecto_senal": -0.3395,
+    "efecto_fuera": 2.5657,
+    "efecto_senal": -0.3369,
     "azar": {
-     "resultado_recalculado": -0.6365,
+     "resultado_recalculado": -0.6339,
      "percentil": 0.891,
      "mediana": -1.3203,
      "p5": -2.2997,

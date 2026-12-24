@@ -1,13 +1,13 @@
 # Diagnóstico de la señal (dinero ficticio)
 
-Actualizado: 2026-12-24T03:44:40Z · 42.2 días desde el inicio de la v5 · reglas: CRITERIOS.md §8
+Actualizado: 2026-12-24T03:48:47Z · 42.2 días desde el inicio de la v5 · reglas: CRITERIOS.md §8
 
 Mercado («Comprar y mantener (cesta)», BTC y ETH a partes iguales): -2,84 €.
 
 | Agente | Resultado | Tiempo invertido | Efecto de estar fuera | Efecto de la señal | Mejor que el azar | Azar: típico (5 %–95 %) | Cerradas |
 |---|---:|---:|---:|---:|---:|---|---:|
 | Cruce 10/30 | -1,73 € | 37 % | +1,80 € | -0,69 € | 67 % | -2,23 € (-4,03 € a -0,54 €) | 30 |
-| Cruce 5/20 | -2,61 € | 34 % | +1,89 € | -1,65 € | 73 % | -3,23 € (-4,95 € a -1,65 €) | 54 |
+| Cruce 5/20 | -2,60 € | 34 % | +1,89 € | -1,65 € | 73 % | -3,23 € (-4,95 € a -1,65 €) | 54 |
 | Momentum | -1,83 € | 36 % | +1,83 € | -0,82 € | 80 % | -2,78 € (-4,54 € a -1,12 €) | 42 |
 | Rebote | -3,09 € | 22 % | +2,21 € | -2,46 € | 5 % | -1,67 € (-3,13 € a -0,32 €) | 25 |
 | Cruce 10/30 + filtro | -0,32 € | 9 % | +2,58 € | -0,06 € | 67 % | -0,54 € (-1,51 € a +0,34 €) | 7 |
