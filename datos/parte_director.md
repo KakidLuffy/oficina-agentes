@@ -1,11 +1,11 @@
 # Parte del director
 
-Actualizado: 2026-12-24T16:18:48Z
+Actualizado: 2026-12-24T16:48:46Z
 
 **Hay avisos de riesgo.**
 
-- Fondo de 90,00 € (10,00 € por agente): vale 74,78 € (-15,22 €).
-- Capital total 74,78 € (-15,22 €, -16,91 %).
+- Fondo de 90,00 € (10,00 € por agente): vale 74,77 € (-15,23 €).
+- Capital total 74,77 € (-15,23 €, -16,92 %).
 - Mejor agente: Cruce 10/30 + filtro (+0,00 €). Peor: Rebalanceo semanal (-3,16 €).
 - Ganan dinero 0 de 9 agentes; pierden 7; 2 están igual.
 - 6 de 9 agentes pierden menos que «Comprar y mantener» (6,98 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
@@ -19,7 +19,7 @@ Actualizado: 2026-12-24T16:18:48Z
 
 Avisos:
 - Cruce 10/30 acumula una caída máxima del 21,9 %.
-- Cruce 5/20 está cerca del límite de 7 € (7,58 €).
+- Cruce 5/20 está cerca del límite de 7 € (7,57 €).
 - Momentum acumula una caída máxima del 21,2 %.
 - Rebote está apagado por riesgo.
 - Rebote rapido está apagado por riesgo.
