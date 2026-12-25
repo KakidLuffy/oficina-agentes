@@ -110,6 +110,11 @@ header{display:flex;align-items:center;gap:28px;padding:14px 22px;border-bottom:
 .tip b{font-size:15px}
 
 .parte{padding:10px 12px 0}.parte[hidden]{display:none}
+.cmp{margin:12px 14px;padding:12px 14px;background:var(--panel2);border:1px solid var(--line);border-radius:10px}
+.cmp h3{margin:0 0 4px;font-size:15px}.cmp p{margin:0 0 6px;font-size:13px}
+.cmp h4{margin:10px 0 2px;font-size:12.5px;color:var(--mute);font-weight:600}
+.cmp .cl{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:14px;border-bottom:1px solid var(--line)}
+.cmp .cl b{white-space:nowrap}.cmp .cl.yo{font-weight:700}.cmp small{display:block;margin-top:8px;font-size:12px;color:var(--mute)}
 .pt{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .pt.aviso{box-shadow:inset 3px 0 0 var(--amber)}.pt.error{box-shadow:inset 3px 0 0 var(--down)}
 .pt h3{margin:0 0 2px;font-size:12.5px;color:var(--mute);font-weight:600}
@@ -229,7 +234,7 @@ header{display:flex;align-items:center;gap:28px;padding:14px 22px;border-bottom:
       <button class="tab" role="tab" aria-selected="false" data-t="ctl">Control</button>
     </div>
     <div id="banner"></div>
-    <section class="pane" id="p-rank" role="tabpanel"></section>
+    <section class="pane" id="p-rank" role="tabpanel"><div id="cmp"></div><div id="rank"></div></section>
     <section class="pane" id="p-mkt" role="tabpanel" hidden></section>
     <section class="pane" id="p-ops" role="tabpanel" hidden></section>
     <section class="pane" id="p-inf" role="tabpanel" hidden></section>
@@ -400,7 +405,7 @@ function kpi(l, v){ return '<div class="kpi"><small>' + l + '</small><strong>' +
 /* ===== pestañas ===== */
 function pintarRanking(){
   var ord = D.agentes.slice().sort(function(a, b){ return b.res - a.res; });
-  $("p-rank").innerHTML = ord.map(function(a, k){
+  $("rank").innerHTML = ord.map(function(a, k){
     var cst = ' <span class="cst">costes ' + eur(a.costes) + '</span>';
     var tag = a.apagado ? '<span class="tag off">Apagado por riesgo ·' + cst + '</span>'
             : a.pos.length ? '<span class="tag pos">' + esc(a.pos.join(", ")) + ' ·' + cst + '</span>' : '<span class="tag">En efectivo ·' + cst + '</span>';
@@ -479,6 +484,42 @@ var LAB = null;
 function cargarLab(){
   var b = BASE_LAB;
   return get(b + "laboratorio.json", "json").then(function(l){ LAB = l; }).catch(function(){ LAB = null; }).then(function(){ if (VIEW === "lab") pintarLab(); });
+}
+
+/* ===== ¿supera la oficina a comprar y no hacer nada? (misma cuenta que informe_final.py, CRITERIOS 12) ===== */
+function totalFila(r, nombres){ return nombres.reduce(function(t, n){ return t + parseFloat(r[n]); }, 0); }
+function comparar(estado, ho, hb){
+  var nombres = estado.agentes.map(function(a){ return a.nombre; }), ini = estado.capital_inicial * nombres.length;
+  var fin = ho[ho.length - 1], t0 = Date.parse(hb[0].fecha_utc), cerca = ho[0];
+  ho.forEach(function(r){ if (Math.abs(Date.parse(r.fecha_utc) - t0) < Math.abs(Date.parse(cerca.fecha_utc) - t0)) cerca = r; });
+  function pc(v, base){ return (v / base - 1) * 100; }
+  var fb = hb[hb.length - 1], ahora = totalFila(fin, nombres);
+  return {
+    dias: (Date.parse(fb.fecha_utc) - t0) / 86400000,
+    diasTodo: (Date.parse(fin.fecha_utc) - Date.parse(estado.inicio)) / 86400000,
+    corto: [["Oficina", pc(ahora, totalFila(cerca, nombres)), 1], ["Compra semanal (BTC y ETH)", pc(+fb["Compra semanal"], 90)], ["Todo de golpe (BTC y ETH)", pc(+fb["Todo de golpe al inicio"], 90)]],
+    largo: [["Oficina", pc(ahora, ini), 1], ["Mantener BTC y ETH", pc(+fin["Comprar y mantener (cesta)"], estado.capital_inicial)], ["Mantener solo BTC", pc(+fin["Comprar y mantener"], estado.capital_inicial)]]
+  };
+}
+function pintarComparacion(c){
+  function lista(l){
+    return l.slice().sort(function(a, b){ return b[1] - a[1]; }).map(function(x){
+      return '<div class="cl' + (x[2] ? " yo" : "") + '"><span>' + esc(x[0]) + '</span><b class="' + (x[1] >= 0 ? "up" : "down") + '">' + (x[1] >= 0 ? "+" : "") + x[1].toFixed(1).replace(".", ",") + ' %</b></div>';
+    }).join("");
+  }
+  function gana(l){ return l.slice(1).filter(function(x){ return l[0][1] > x[1]; }).length; }
+  $("cmp").innerHTML = '<div class="cmp"><h3>¿Supera la oficina a comprar y no hacer nada?</h3>' +
+    '<p>Supera a ' + gana(c.corto) + ' de 2 en el periodo reciente y a ' + gana(c.largo) + ' de 2 desde el inicio.</p>' +
+    '<h4>Desde el 14-dic (' + Math.floor(c.dias) + ' días), frente a la Sala Bitvavo</h4>' + lista(c.corto) +
+    '<h4>Desde el 11-nov (' + Math.floor(c.diasTodo) + ' días), con costes de Kraken</h4>' + lista(c.largo) +
+    '<small>Comparación orientativa, sin veredicto. La oficina y la compra semanal tienen parte del dinero en efectivo: por eso caen menos cuando el mercado baja y suben menos cuando sube.</small></div>';
+}
+function cargarComparacion(){
+  if (SALA_ABIERTA && !SALA_BITVAVO) return Promise.resolve();
+  return Promise.all([get(RAIZ + "datos/estado.json", "json"), get(RAIZ + "datos/historial_v2.csv", "text").then(parseCSV),
+    get(RAIZ + "datos_bitvavo/historial_v2.csv", "text").then(parseCSV)])
+    .then(function(r){ var c = comparar(r[0], r[1], r[2]); if (c.corto.concat(c.largo).some(function(x){ return !isFinite(x[1]); })) throw new Error("faltan datos"); pintarComparacion(c); })
+    .catch(function(){ $("cmp").innerHTML = ""; });      /* sin datos fiables no se enseña nada */
 }
 
 /* ===== parte del director ===== */
@@ -925,7 +966,7 @@ function aviso(txt, err, boton){
   var b = $("reint"); if (b) b.onclick = recargar;
 }
 function recargar(){
-  return cargar().then(function(d){ D = d; DEMO = false; aviso(""); pintarTodo(); cargarLab(); cargarParte(); })
+  return cargar().then(function(d){ D = d; DEMO = false; aviso(""); pintarTodo(); cargarLab(); cargarParte(); cargarComparacion(); })
     .catch(function(e){
       if (!D) { D = ejemplo(); DEMO = true; pintarTodo(); }
       aviso("No se pudo leer la simulación de la nube (" + esc(e.message || e) + "). " + (DEMO ? "Se muestran datos de ejemplo para ver el diseño." : "Se muestran los últimos datos cargados.") +

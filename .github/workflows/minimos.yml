@@ -1,0 +1,47 @@
+name: Comprobar mínimos de Kraken (solo lectura)
+
+# Mira si las operaciones simuladas llegan al mínimo real por orden. No cambia la simulación.
+# Se lanza a mano, o al cambiar su propio código.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "comprobar_minimos.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: minimos
+  cancel-in-progress: false
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Pruebas
+        run: python -m unittest test_comprobar_minimos
+
+      - name: Comprobar
+        run: python comprobar_minimos.py
+
+      - name: Guardar el informe
+        run: |
+          git config user.name "agentes-bot"
+          git config user.email "agentes-bot@users.noreply.github.com"
+          git add datos/minimos_kraken.md datos/minimos_kraken.json
+          git diff --staged --quiet && exit 0
+          git commit -m "Informe de mínimos de Kraken"
+          for i in 1 2 3 4 5; do
+            git pull --rebase && git push && exit 0
+            sleep 5
+          done
+          exit 1
