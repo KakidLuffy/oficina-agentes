@@ -1,16 +1,16 @@
 # Parte del director
 
-Actualizado: 2026-12-25T11:18:47Z
+Actualizado: 2026-12-25T11:48:45Z
 
 **Hay avisos de riesgo.**
 
-- Fondo de 90,00 € (10,00 € por agente): vale 74,98 € (-15,02 €).
-- Capital total 74,98 € (-15,02 €, -16,69 %).
-- Mejor agente: Cruce 10/30 + filtro (+0,13 €). Peor: Rebalanceo semanal (-3,16 €).
+- Fondo de 90,00 € (10,00 € por agente): vale 75,02 € (-14,98 €).
+- Capital total 75,02 € (-14,98 €, -16,64 %).
+- Mejor agente: Cruce 10/30 + filtro (+0,14 €). Peor: Rebalanceo semanal (-3,16 €).
 - Ganan dinero 1 de 9 agentes; pierden 7; 1 están igual.
-- 6 de 9 agentes pierden menos que «Comprar y mantener» (7,05 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
-- 5 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (7,58 €).
-- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 1 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (+0,41 €). Peor: Rebote rapido (-2,80 €).
+- 6 de 9 agentes pierden menos que «Comprar y mantener» (7,06 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
+- 5 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (7,59 €).
+- Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 1 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (+0,42 €). Peor: Rebote rapido (-2,80 €).
 - Frente a 2000 agentes que entran al azar con las mismas operaciones: 5 de 7 lo hacen mejor que la mitad; el mejor es Cruce 3/8 rapido (supera al 95 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
 - Veredictos (CRITERIOS §8.3): 0 de 4 agentes juzgados pasan; además 2 apagados sin veredicto (Rebote, Rebalanceo semanal), que cuentan como no aprobados (§9). Pasar no basta para dinero real: haría falta una confirmación de 90 días.
 - Costes pagados entre todos: 9,99 €.
