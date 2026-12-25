@@ -1,11 +1,11 @@
 # Parte del director
 
-Actualizado: 2026-12-25T18:48:46Z
+Actualizado: 2026-12-25T19:18:48Z
 
 **Hay avisos de riesgo.**
 
-- Fondo de 90,00 € (10,00 € por agente): vale 74,28 € (-15,72 €).
-- Capital total 74,28 € (-15,72 €, -17,47 %).
+- Fondo de 90,00 € (10,00 € por agente): vale 74,27 € (-15,73 €).
+- Capital total 74,27 € (-15,73 €, -17,48 %).
 - Mejor agente: Tendencia H1 (diaria) (+0,00 €) (sin ninguna operación). Peor: Rebalanceo semanal (-3,16 €).
 - Ganan dinero 0 de 9 agentes; pierden 8; 1 están igual.
 - 7 de 9 agentes pierden menos que «Comprar y mantener» (6,94 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
@@ -15,7 +15,7 @@ Actualizado: 2026-12-25T18:48:46Z
 - Veredictos (CRITERIOS §8.3): 0 de 4 agentes juzgados pasan; además 2 apagados sin veredicto (Rebote, Rebalanceo semanal), que cuentan como no aprobados (§9). Pasar no basta para dinero real: haría falta una confirmación de 90 días.
 - Costes pagados entre todos: 10,04 €.
 - 3 con monedas, 3 en efectivo, 3 apagados.
-- Operaciones en las últimas 24 h: 7.
+- Operaciones en las últimas 24 h: 6.
 
 Avisos:
 - Cruce 10/30 acumula una caída máxima del 21,9 %.
