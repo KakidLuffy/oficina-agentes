@@ -1,0 +1,233 @@
+{
+ "generado": "2026-12-25T18:38:09+00:00",
+ "minimos": {
+  "ADAEUR": {
+   "ordermin": 20.0,
+   "costmin": 0.45
+  },
+  "ALGOEUR": {
+   "ordermin": 41.0,
+   "costmin": 0.45
+  },
+  "BASEDEUR": {
+   "ordermin": 110.0,
+   "costmin": 0.45
+  },
+  "ETHEUR": {
+   "ordermin": 0.002,
+   "costmin": 0.45
+  },
+  "HYPEEUR": {
+   "ordermin": 0.06,
+   "costmin": 0.45
+  },
+  "INJEUR": {
+   "ordermin": 0.8,
+   "costmin": 0.45
+  },
+  "JUPEUR": {
+   "ordermin": 20.0,
+   "costmin": 0.45
+  },
+  "LTCEUR": {
+   "ordermin": 0.08,
+   "costmin": 0.45
+  },
+  "NEAREUR": {
+   "ordermin": 1.0,
+   "costmin": 0.45
+  },
+  "NIGHTEUR": {
+   "ordermin": 100.0,
+   "costmin": 0.45
+  },
+  "PAXGEUR": {
+   "ordermin": 0.0012,
+   "costmin": 0.45
+  },
+  "PUMPEUR": {
+   "ordermin": 1700.0,
+   "costmin": 0.45
+  },
+  "SOLEUR": {
+   "ordermin": 0.05,
+   "costmin": 0.45
+  },
+  "STRKEUR": {
+   "ordermin": 200.0,
+   "costmin": 0.45
+  },
+  "VVVEUR": {
+   "ordermin": 0.2,
+   "costmin": 0.45
+  },
+  "XBTEUR": {
+   "ordermin": 6e-05,
+   "costmin": 0.45
+  },
+  "XDCEUR": {
+   "ordermin": 200.0,
+   "costmin": 0.45
+  },
+  "XDGEUR": {
+   "ordermin": 50.0,
+   "costmin": 0.45
+  },
+  "XRPEUR": {
+   "ordermin": 4.0,
+   "costmin": 0.45
+  },
+  "ZECEUR": {
+   "ordermin": 0.004,
+   "costmin": 0.45
+  }
+ },
+ "salas": [
+  {
+   "nombre": "Oficina principal",
+   "compra": 5.0,
+   "revision": {
+    "total": 494,
+    "no_llegan": 16,
+    "sin_dato": 0,
+    "agentes": {
+     "Rebalanceo semanal": {
+      "total": 10,
+      "no_llegan": 10
+     },
+     "Rebote": {
+      "total": 50,
+      "no_llegan": 0
+     },
+     "Rebote rapido": {
+      "total": 106,
+      "no_llegan": 6
+     },
+     "Momentum": {
+      "total": 88,
+      "no_llegan": 0
+     },
+     "Cruce 5/20": {
+      "total": 112,
+      "no_llegan": 0
+     },
+     "Cruce 10/30": {
+      "total": 62,
+      "no_llegan": 0
+     },
+     "Cruce 3/8 rapido": {
+      "total": 50,
+      "no_llegan": 0
+     },
+     "Cruce 10/30 + filtro": {
+      "total": 16,
+      "no_llegan": 0
+     }
+    },
+    "monedas": {
+     "XBTEUR": {
+      "total": 243,
+      "no_llegan": 2
+     },
+     "ETHEUR": {
+      "total": 245,
+      "no_llegan": 8
+     },
+     "SOLEUR": {
+      "total": 2,
+      "no_llegan": 2
+     },
+     "XRPEUR": {
+      "total": 2,
+      "no_llegan": 2
+     },
+     "ADAEUR": {
+      "total": 2,
+      "no_llegan": 2
+     }
+    }
+   }
+  },
+  {
+   "nombre": "Sala abierta",
+   "compra": 2.5,
+   "revision": {
+    "total": 52,
+    "no_llegan": 52,
+    "sin_dato": 0,
+    "agentes": {
+     "Sala: Cruce 10/80 + filtro": {
+      "total": 16,
+      "no_llegan": 16
+     },
+     "Sala: Ruptura 40/20 + filtro": {
+      "total": 36,
+      "no_llegan": 36
+     }
+    },
+    "monedas": {
+     "INJEUR": {
+      "total": 2,
+      "no_llegan": 2
+     },
+     "NIGHTEUR": {
+      "total": 8,
+      "no_llegan": 8
+     },
+     "XDCEUR": {
+      "total": 2,
+      "no_llegan": 2
+     },
+     "VVVEUR": {
+      "total": 9,
+      "no_llegan": 9
+     },
+     "NEAREUR": {
+      "total": 2,
+      "no_llegan": 2
+     },
+     "ZECEUR": {
+      "total": 4,
+      "no_llegan": 4
+     },
+     "PAXGEUR": {
+      "total": 2,
+      "no_llegan": 2
+     },
+     "ALGOEUR": {
+      "total": 5,
+      "no_llegan": 5
+     },
+     "STRKEUR": {
+      "total": 3,
+      "no_llegan": 3
+     },
+     "JUPEUR": {
+      "total": 4,
+      "no_llegan": 4
+     },
+     "HYPEEUR": {
+      "total": 4,
+      "no_llegan": 4
+     },
+     "LTCEUR": {
+      "total": 2,
+      "no_llegan": 2
+     },
+     "BASEDEUR": {
+      "total": 2,
+      "no_llegan": 2
+     },
+     "PUMPEUR": {
+      "total": 1,
+      "no_llegan": 1
+     },
+     "XDGEUR": {
+      "total": 2,
+      "no_llegan": 2
+     }
+    }
+   }
+  }
+ ]
+}
