@@ -1,14 +1,14 @@
 # Parte del director
 
-Actualizado: 2026-12-25T23:18:45Z
+Actualizado: 2026-12-25T23:48:48Z
 
 **Hay avisos de riesgo.**
 
 - Fondo de 90,00 € (10,00 € por agente): vale 74,44 € (-15,56 €).
-- Capital total 74,44 € (-15,56 €, -17,29 %).
-- Mejor agente: Cruce 10/30 + filtro (+0,04 €). Peor: Rebalanceo semanal (-3,16 €).
+- Capital total 74,44 € (-15,56 €, -17,28 %).
+- Mejor agente: Cruce 10/30 + filtro (+0,05 €). Peor: Rebalanceo semanal (-3,16 €).
 - Ganan dinero 1 de 9 agentes; pierden 7; 1 están igual.
-- 6 de 9 agentes pierden menos que «Comprar y mantener» (7,00 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
+- 6 de 9 agentes pierden menos que «Comprar y mantener» (7,01 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
 - 5 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (7,52 €).
 - Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 1 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (+0,36 €). Peor: Rebote rapido (-2,80 €).
 - Frente a 2000 agentes que entran al azar con las mismas operaciones: 5 de 7 lo hacen mejor que la mitad; el mejor es Cruce 3/8 rapido (supera al 92 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
