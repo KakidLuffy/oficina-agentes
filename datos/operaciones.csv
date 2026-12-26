@@ -501,3 +501,4 @@ fecha_utc,agente,moneda,tipo,precio_eur,importe_eur,motivo,coste_eur
 2026-12-26T03:00+00:00,Cruce 10/30 + filtro,XBTEUR,VENTA,45802.0875,4.76,senal vendedora,0.0215
 2026-12-26T04:00+00:00,Cruce 10/30,ETHEUR,VENTA,1457.600835,5.05,senal vendedora,0.0228
 2026-12-26T04:00+00:00,Cruce 10/30 + filtro,ETHEUR,VENTA,1457.600835,5.05,senal vendedora,0.0228
+2026-12-26T14:00+00:00,Cruce 5/20,ETHEUR,COMPRA,1472.736,5.0,senal compradora,0.0225
