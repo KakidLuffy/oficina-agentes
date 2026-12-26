@@ -1,6 +1,6 @@
 # Parte del director
 
-Actualizado: 2026-12-26T07:18:45Z
+Actualizado: 2026-12-26T07:48:46Z
 
 **Hay avisos de riesgo.**
 
@@ -28,14 +28,14 @@ Avisos:
 Revisión de datos: sin errores.
 
 Progreso hacia la evaluación (21 días y 30 cierres):
-- Cruce 10/30: 44.3 días, 32 cierres ✔ evaluable · veredicto: NO PASA (azar 68.5 %, señal -0,69 €, resultado -1,73 €), el 2026-12-23
-- Cruce 5/20: 44.3 días, 57 cierres ✔ evaluable · veredicto: NO PASA (azar 83.7 %, señal -0,52 €, resultado -1,57 €), el 2026-12-07
-- Momentum: 44.3 días, 45 cierres ✔ evaluable · veredicto: NO PASA (azar 77.3 %, señal -0,57 €, resultado -1,69 €), el 2026-12-11
-- Rebote: 44.3 días, 25 cierres · apagado sin veredicto: cuenta como no aprobado (§9)
-- Cruce 10/30 + filtro: 44.3 días, 9 cierres
-- Cruce 3/8 rapido: 44.3 días, 25 cierres
-- Rebote rapido: 44.3 días, 53 cierres ✔ evaluable · veredicto: NO PASA (azar 79.0 %, señal -0,99 €, resultado -1,27 €), el 2026-12-03
-- Rebalanceo semanal: 44.3 días, 5 cierres · apagado sin veredicto: cuenta como no aprobado (§9)
-- Tendencia H1 (diaria): 44.3 días, 0 cierres
+- Cruce 10/30: 44.4 días, 32 cierres ✔ evaluable · veredicto: NO PASA (azar 68.5 %, señal -0,69 €, resultado -1,73 €), el 2026-12-23
+- Cruce 5/20: 44.4 días, 57 cierres ✔ evaluable · veredicto: NO PASA (azar 83.7 %, señal -0,52 €, resultado -1,57 €), el 2026-12-07
+- Momentum: 44.4 días, 45 cierres ✔ evaluable · veredicto: NO PASA (azar 77.3 %, señal -0,57 €, resultado -1,69 €), el 2026-12-11
+- Rebote: 44.4 días, 25 cierres · apagado sin veredicto: cuenta como no aprobado (§9)
+- Cruce 10/30 + filtro: 44.4 días, 9 cierres
+- Cruce 3/8 rapido: 44.4 días, 25 cierres
+- Rebote rapido: 44.4 días, 53 cierres ✔ evaluable · veredicto: NO PASA (azar 79.0 %, señal -0,99 €, resultado -1,27 €), el 2026-12-03
+- Rebalanceo semanal: 44.4 días, 5 cierres · apagado sin veredicto: cuenta como no aprobado (§9)
+- Tendencia H1 (diaria): 44.4 días, 0 cierres
 
 Laboratorio: RUIDO (ver propuestas.md). Parado desde el 14-dic: por la regla de parada (§9) sus ideas ya no pueden entrar en la simulación.
