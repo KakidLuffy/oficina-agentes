@@ -1,6 +1,6 @@
 # Parte del director
 
-Actualizado: 2026-12-26T13:48:44Z
+Actualizado: 2026-12-26T14:18:56Z
 
 **Hay avisos de riesgo.**
 
@@ -15,7 +15,7 @@ Actualizado: 2026-12-26T13:48:44Z
 - Veredictos (CRITERIOS §8.3): 0 de 4 agentes juzgados pasan; además 2 apagados sin veredicto (Rebote, Rebalanceo semanal), que cuentan como no aprobados (§9). Pasar no basta para dinero real: haría falta una confirmación de 90 días.
 - Costes pagados entre todos: 10,20 €.
 - 0 con monedas, 6 en efectivo, 3 apagados.
-- Operaciones en las últimas 24 h: 10.
+- Operaciones en las últimas 24 h: 9.
 
 Avisos:
 - Cruce 10/30 acumula una caída máxima del 21,9 %.
