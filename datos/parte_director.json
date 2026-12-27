@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-27T23:19:13Z",
+ "generado": "2026-12-27T23:19:31Z",
  "titular": "Hay avisos de riesgo.",
  "lineas": [
   "Fondo de 90,00 € (10,00 € por agente): vale 73,53 € (-16,47 €).",
@@ -153,7 +153,7 @@
  "min_dias": 21,
  "min_cierres": 30,
  "diagnostico": {
-  "generado": "2026-12-27T23:19:13Z",
+  "generado": "2026-12-27T23:19:31Z",
   "agentes": [
    {
     "nombre": "Cruce 10/30",
@@ -164,8 +164,8 @@
     "efecto_fuera": 1.5766,
     "efecto_senal": -0.7126,
     "azar": {
-     "resultado_recalculado": -1.7482,
-     "percentil": 0.6665,
+     "resultado_recalculado": -1.7468,
+     "percentil": 0.6675,
      "mediana": -2.18,
      "p5": -4.0994,
      "p95": -0.4679,
@@ -176,13 +176,13 @@
    {
     "nombre": "Cruce 5/20",
     "resultado": -2.7668,
-    "exposicion": 0.3377,
+    "exposicion": 0.3378,
     "operaciones": 58,
     "cerradas": 57,
     "efecto_fuera": 1.7086,
     "efecto_senal": -1.8954,
     "azar": {
-     "resultado_recalculado": -2.785,
+     "resultado_recalculado": -2.7842,
      "percentil": 0.6505,
      "mediana": -3.1762,
      "p5": -4.8552,
@@ -200,10 +200,10 @@
     "efecto_fuera": 1.6151,
     "efecto_senal": -0.8963,
     "azar": {
-     "resultado_recalculado": -1.8939,
-     "percentil": 0.805,
+     "resultado_recalculado": -1.8925,
+     "percentil": 0.8055,
      "mediana": -2.765,
-     "p5": -4.5272,
+     "p5": -4.5264,
      "p95": -1.0348,
      "operaciones_usadas": 47,
      "sin_precio": 0
@@ -212,7 +212,7 @@
    {
     "nombre": "Rebote",
     "resultado": -3.0941,
-    "exposicion": 0.205,
+    "exposicion": 0.2049,
     "operaciones": 25,
     "cerradas": 25,
     "efecto_fuera": 2.0512,
@@ -230,14 +230,14 @@
    {
     "nombre": "Cruce 10/30 + filtro",
     "resultado": -0.3007,
-    "exposicion": 0.1453,
+    "exposicion": 0.1454,
     "operaciones": 11,
     "cerradas": 9,
     "efecto_fuera": 2.205,
-    "efecto_senal": 0.0743,
+    "efecto_senal": 0.0744,
     "azar": {
-     "resultado_recalculado": -0.3387,
-     "percentil": 0.7425,
+     "resultado_recalculado": -0.3371,
+     "percentil": 0.744,
      "mediana": -0.7596,
      "p5": -2.0142,
      "p95": 0.3067,
