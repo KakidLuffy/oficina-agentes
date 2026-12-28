@@ -511,3 +511,7 @@ fecha_utc,agente,moneda,tipo,precio_eur,importe_eur,motivo,coste_eur
 2026-12-27T23:00+00:00,Cruce 5/20,ETHEUR,VENTA,1474.18254,4.96,senal vendedora,0.0224
 2026-12-27T23:00+00:00,Momentum,XBTEUR,VENTA,46026.67515,4.92,senal vendedora,0.0222
 2026-12-28T01:00+00:00,Momentum,ETHEUR,VENTA,1463.02812,3.18,senal vendedora,0.0144
+2026-12-28T03:00+00:00,Cruce 10/30,XBTEUR,VENTA,45443.8667,3.28,senal vendedora,0.0148
+2026-12-28T03:00+00:00,Cruce 10/30,ETHEUR,VENTA,1463.36795,4.91,senal vendedora,0.0222
+2026-12-28T03:00+00:00,Cruce 10/30 + filtro,XBTEUR,VENTA,45443.8667,4.68,senal vendedora,0.0211
+2026-12-28T03:00+00:00,Cruce 10/30 + filtro,ETHEUR,VENTA,1463.36795,4.91,senal vendedora,0.0222
