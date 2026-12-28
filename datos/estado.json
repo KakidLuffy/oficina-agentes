@@ -2,35 +2,35 @@
   "version": 5,
   "capital_inicial": 10.0,
   "inicio": "2026-11-11T23:09:56+00:00",
-  "ultima_vela": 1798408800,
+  "ultima_vela": 1798412400,
   "precio_inicio": 66341.4,
   "fee": 0.004,
   "slip": 0.0005,
   "precios": {
-    "XBTEUR": 46037.9,
-    "ETHEUR": 1474.73,
-    "SOLEUR": 55.83,
-    "XRPEUR": 0.73777,
-    "ZECEUR": 742.996,
-    "NEAREUR": 2.0522,
-    "HYPEEUR": 64.8,
-    "PEPEEUR": 3.508e-06,
-    "LINKEUR": 7.20676,
-    "SUIEUR": 0.5272,
+    "XBTEUR": 45912.0,
+    "ETHEUR": 1473.02,
+    "SOLEUR": 55.72,
+    "XRPEUR": 0.73558,
+    "ZECEUR": 738.908,
+    "NEAREUR": 2.0443,
+    "HYPEEUR": 64.97,
+    "PEPEEUR": 3.507e-06,
+    "LINKEUR": 7.17819,
+    "SUIEUR": 0.5269,
     "XLMEUR": 0.107878,
-    "ADAEUR": 0.115864,
-    "AVAXEUR": 5.328,
-    "TAOEUR": 169.8106,
+    "ADAEUR": 0.115237,
+    "AVAXEUR": 5.33,
+    "TAOEUR": 169.6389,
     "XDCEUR": 0.02247,
-    "LTCEUR": 39.12,
-    "XDGEUR": 0.0449258,
-    "PUMPEUR": 0.003123,
+    "LTCEUR": 39.06,
+    "XDGEUR": 0.0449546,
+    "PUMPEUR": 0.003083,
     "ARBEUR": 0.1365,
     "ZROEUR": 0.589,
     "UNIEUR": 4.3427,
-    "TRXEUR": 0.267734,
+    "TRXEUR": 0.267452,
     "AAVEEUR": 88.7,
-    "ENAEUR": 0.11806,
+    "ENAEUR": 0.11657,
     "XMREUR": 396.27,
     "ONDOEUR": 0.14486,
     "HBAREUR": 0.04651,
@@ -51,8 +51,8 @@
     "OPEUR": 0.0652,
     "FIGHTEUR": 0.02588,
     "BILLEUR": 0.004297,
-    "ALGOEUR": 0.09574,
-    "STRKEUR": 0.05502,
+    "ALGOEUR": 0.09503,
+    "STRKEUR": 0.05378,
     "BNBEUR": 397.85,
     "FETEUR": 0.0747,
     "MOGEUR": 6.092e-08,
@@ -93,54 +93,45 @@
     },
     {
       "nombre": "Cruce 5/20",
-      "efectivo": 2.26316359440413,
-      "posiciones": {
-        "ETHEUR": 0.0033814614431914485
-      },
+      "efectivo": 7.228115447963222,
+      "posiciones": {},
       "apagado": false,
-      "operaciones": 115,
+      "operaciones": 116,
       "dia": 20814,
       "eq_dia": 7.243380007936495,
       "inicio": "2026-11-11T23:09:56+00:00",
       "precio_inicio": 66341.4,
-      "entradas": {
-        "ETHEUR": 1472.7359999999999
-      },
-      "compras": {
-        "ETHEUR": "2026-12-26T14:00+00:00"
-      },
-      "costes": 2.3674664837054724,
+      "entradas": {},
+      "compras": {},
+      "costes": 2.3898997419383123,
       "stops": {},
       "ultima_venta": {
         "XBTEUR": "2026-12-26T03:00+00:00",
-        "ETHEUR": "2026-12-25T17:00+00:00"
+        "ETHEUR": "2026-12-27T23:00+00:00"
       }
     },
     {
       "nombre": "Momentum",
-      "efectivo": 0.0,
+      "efectivo": 4.923262641469761,
       "posiciones": {
-        "XBTEUR": 0.0001073950000620918,
         "ETHEUR": 0.002181851169962489
       },
       "apagado": false,
-      "operaciones": 92,
+      "operaciones": 93,
       "dia": 20814,
       "eq_dia": 8.152515716476348,
       "inicio": "2026-11-11T23:09:56+00:00",
       "precio_inicio": 66341.4,
       "entradas": {
-        "XBTEUR": 46370.873849999996,
         "ETHEUR": 1479.129195
       },
       "compras": {
-        "XBTEUR": "2026-12-26T18:00+00:00",
         "ETHEUR": "2026-12-26T18:00+00:00"
       },
-      "costes": 1.8226058555543836,
+      "costes": 1.8448507484439305,
       "stops": {},
       "ultima_venta": {
-        "XBTEUR": "2026-12-25T20:00+00:00",
+        "XBTEUR": "2026-12-27T23:00+00:00",
         "ETHEUR": "2026-12-25T22:00+00:00"
       }
     },
@@ -266,20 +257,20 @@
       "mes": "2026-12",
       "eq_mes": 10.0,
       "ultima_diaria": {
-        "XBTEUR": 1798243200,
-        "ETHEUR": 1798243200
+        "XBTEUR": 1798329600,
+        "ETHEUR": 1798329600
       },
       "h1_ultimo": {
         "XBTEUR": {
-          "dia": "2026-12-26",
-          "cierre": 46083.0,
-          "media100": 62142.06,
+          "dia": "2026-12-27",
+          "cierre": 46049.7,
+          "media100": 61899.32,
           "encima": false
         },
         "ETHEUR": {
-          "dia": "2026-12-26",
-          "cierre": 1474.93,
-          "media100": 1866.84,
+          "dia": "2026-12-27",
+          "cierre": 1474.92,
+          "media100": 1858.88,
           "encima": false
         }
       }
