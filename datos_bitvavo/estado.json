@@ -8,8 +8,8 @@
   "min_cerradas": 0,
   "inicio": "2026-12-14T12:55:54+00:00",
   "precios": {
-    "XBTEUR": 45223.0,
-    "ETHEUR": 1439.25
+    "XBTEUR": 45206.0,
+    "ETHEUR": 1437.13
   },
   "minimos": {
     "XBTEUR": 5.0,
@@ -18,21 +18,21 @@
   "agentes": [
     {
       "nombre": "Compra semanal",
-      "efectivo": 70.0,
+      "efectivo": 60.0,
       "posiciones": {
-        "XBTEUR": 0.00023299646496334014,
-        "ETHEUR": 0.007288675327173493
+        "XBTEUR": 0.00034326960340186325,
+        "ETHEUR": 0.010757399448339897
       },
       "apagado": false,
-      "operaciones": 4,
-      "costes": 0.05997001499249954,
+      "operaciones": 6,
+      "costes": 0.08995502248874843,
       "inicio": "2026-12-14T12:55:54+00:00",
       "precio_inicio": 43537.0,
       "pendiente": {
         "XBTEUR": 0.0,
         "ETHEUR": 0.0
       },
-      "semanas_hechas": 2
+      "semanas_hechas": 3
     },
     {
       "nombre": "Todo de golpe al inicio",
