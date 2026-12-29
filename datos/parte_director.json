@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-29T21:37:44Z",
+ "generado": "2026-12-29T21:48:45Z",
  "titular": "Hay avisos de riesgo.",
  "lineas": [
   "Fondo de 90,00 € (10,00 € por agente): vale 72,70 € (-17,30 €).",
@@ -153,21 +153,21 @@
  "min_dias": 21,
  "min_cierres": 30,
  "diagnostico": {
-  "generado": "2026-12-29T21:37:44Z",
+  "generado": "2026-12-29T21:48:45Z",
   "agentes": [
    {
     "nombre": "Cruce 10/30",
     "resultado": -1.9892,
-    "exposicion": 0.3855,
+    "exposicion": 0.3854,
     "operaciones": 36,
     "cerradas": 36,
-    "efecto_fuera": 1.6654,
-    "efecto_senal": -0.9446,
+    "efecto_fuera": 1.6656,
+    "efecto_senal": -0.9447,
     "azar": {
      "resultado_recalculado": -1.9889,
      "percentil": 0.6385,
      "mediana": -2.3734,
-     "p5": -4.2149,
+     "p5": -4.2138,
      "p95": -0.5592,
      "operaciones_usadas": 36,
      "sin_precio": 0
@@ -179,8 +179,8 @@
     "exposicion": 0.3314,
     "operaciones": 59,
     "cerradas": 59,
-    "efecto_fuera": 1.8119,
-    "efecto_senal": -1.9524,
+    "efecto_fuera": 1.812,
+    "efecto_senal": -1.9526,
     "azar": {
      "resultado_recalculado": -2.8501,
      "percentil": 0.659,
@@ -197,8 +197,8 @@
     "exposicion": 0.3705,
     "operaciones": 49,
     "cerradas": 49,
-    "efecto_fuera": 1.7058,
-    "efecto_senal": -1.0037,
+    "efecto_fuera": 1.706,
+    "efecto_senal": -1.0039,
     "azar": {
      "resultado_recalculado": -2.0082,
      "percentil": 0.7925,
@@ -215,8 +215,8 @@
     "exposicion": 0.1967,
     "operaciones": 25,
     "cerradas": 25,
-    "efecto_fuera": 2.1769,
-    "efecto_senal": -2.561,
+    "efecto_fuera": 2.177,
+    "efecto_senal": -2.5611,
     "azar": {
      "resultado_recalculado": -3.0936,
      "percentil": 0.037,
@@ -230,11 +230,11 @@
    {
     "nombre": "Cruce 10/30 + filtro",
     "resultado": -0.6299,
-    "exposicion": 0.1539,
+    "exposicion": 0.1538,
     "operaciones": 13,
     "cerradas": 13,
-    "efecto_fuera": 2.293,
-    "efecto_senal": -0.2129,
+    "efecto_fuera": 2.2931,
+    "efecto_senal": -0.213,
     "azar": {
      "resultado_recalculado": -0.6299,
      "percentil": 0.646,
@@ -273,7 +273,7 @@
     "efecto_senal": -2.7991,
     "azar": {
      "resultado_recalculado": -3.0409,
-     "percentil": 0.145,
+     "percentil": 0.1445,
      "mediana": -2.4545,
      "p5": -3.4272,
      "p95": -1.6315,
