@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-30T02:18:44Z",
+ "generado": "2026-12-30T02:19:19Z",
  "criterios": "CRITERIOS.md §8",
  "desde": "2026-11-11T23:09:56+00:00",
  "dias": 48.1,
@@ -15,7 +15,7 @@
    "exposicion": 0.3839,
    "operaciones": 36,
    "cerradas": 36,
-   "efecto_fuera": 1.6511,
+   "efecto_fuera": 1.6512,
    "efecto_senal": -0.9603,
    "azar": {
     "resultado_recalculado": -1.9889,
@@ -112,7 +112,7 @@
     "percentil": 0.9365,
     "mediana": -1.3459,
     "p5": -2.3526,
-    "p95": -0.4614,
+    "p95": -0.4594,
     "operaciones_usadas": 25,
     "sin_precio": 0
    }

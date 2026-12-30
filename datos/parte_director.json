@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-30T02:18:44Z",
+ "generado": "2026-12-30T02:19:19Z",
  "titular": "Hay avisos de riesgo.",
  "lineas": [
   "Fondo de 90,00 € (10,00 € por agente): vale 72,70 € (-17,30 €).",
@@ -153,7 +153,7 @@
  "min_dias": 21,
  "min_cierres": 30,
  "diagnostico": {
-  "generado": "2026-12-30T02:18:44Z",
+  "generado": "2026-12-30T02:19:19Z",
   "agentes": [
    {
     "nombre": "Cruce 10/30",
@@ -161,7 +161,7 @@
     "exposicion": 0.3839,
     "operaciones": 36,
     "cerradas": 36,
-    "efecto_fuera": 1.6511,
+    "efecto_fuera": 1.6512,
     "efecto_senal": -0.9603,
     "azar": {
      "resultado_recalculado": -1.9889,
@@ -258,7 +258,7 @@
      "percentil": 0.9365,
      "mediana": -1.3459,
      "p5": -2.3526,
-     "p95": -0.4614,
+     "p95": -0.4594,
      "operaciones_usadas": 25,
      "sin_precio": 0
     }
