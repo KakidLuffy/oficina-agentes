@@ -1,11 +1,11 @@
 # Sala Bitvavo: compra periódica (dinero ficticio)
 
-Actualizado: 2026-12-30T20:18:43+00:00 · en marcha desde 2026-12-14T12:55:54+00:00 (16.3 días) · reglas: CRITERIOS.md §11
+Actualizado: 2026-12-30T20:48:43+00:00 · en marcha desde 2026-12-14T12:55:54+00:00 (16.3 días) · reglas: CRITERIOS.md §11
 Precios y mínimos reales de Bitvavo (BTC-EUR, ETH-EUR). Costes: comisión 0.25 % + deslizamiento 0.05 %. Mínimo por orden ahora: BTC 5.00 €, ETH 5.00 €. No es trading activo: es la alternativa sencilla con la que comparar la oficina el 9-feb-2027.
 
 | Cartera | Valor | Resultado | Invertido | En efectivo | Compras | Costes |
 |---|---:|---:|---:|---:|---:|---:|
-| Compra semanal (semana 3 de 9) | 91.55 € | +1.55 € (+1.73 %) | 30.00 € | 60.00 € | 6 | 0.09 € |
-| Todo de golpe al inicio | 96.18 € | +6.18 € (+6.87 %) | 90.00 € | 0.00 € | 2 | 0.27 € |
+| Compra semanal (semana 3 de 9) | 91.48 € | +1.48 € (+1.65 %) | 30.00 € | 60.00 € | 6 | 0.09 € |
+| Todo de golpe al inicio | 95.97 € | +5.97 € (+6.64 %) | 90.00 € | 0.00 € | 2 | 0.27 € |
 
 Las dos carteras empiezan con 90 €, el mismo capital que el fondo de la oficina. La compra semanal guarda en efectivo lo que aún no ha invertido.
