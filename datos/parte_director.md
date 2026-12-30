@@ -1,25 +1,25 @@
 # Parte del director
 
-Actualizado: 2026-12-30T03:48:48Z
+Actualizado: 2026-12-30T04:18:45Z
 
 **Hay avisos de riesgo.**
 
-- Fondo de 90,00 € (10,00 € por agente): vale 72,66 € (-17,34 €).
-- Capital total 72,66 € (-17,34 €, -19,26 %).
+- Fondo de 90,00 € (10,00 € por agente): vale 72,59 € (-17,41 €).
+- Capital total 72,59 € (-17,41 €, -19,34 %).
 - Mejor agente: Tendencia H1 (diaria) (+0,00 €) (sin ninguna operación). Peor: Rebalanceo semanal (-3,16 €).
 - Ganan dinero 0 de 9 agentes; pierden 8; 1 están igual.
-- 9 de 9 agentes pierden menos que «Comprar y mantener» (6,79 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
-- 5 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (7,32 €).
+- 9 de 9 agentes pierden menos que «Comprar y mantener» (6,77 €). Ojo: con el mercado cayendo, eso se consigue solo con estar en efectivo; lo que dice si la señal sirve es su efecto (diagnostico.md).
+- 5 de 9 agentes pierden menos que «Comprar y mantener (cesta)», las monedas del inicio a partes iguales (7,30 €).
 - Efecto de la señal, descontando el tiempo en efectivo (CRITERIOS §8): positivo en 0 de 7 agentes con operaciones. Mejor: Cruce 10/30 + filtro (-0,22 €). Peor: Rebote rapido (-2,80 €).
-- Frente a 2000 agentes que entran al azar con las mismas operaciones: 5 de 7 lo hacen mejor que la mitad; el mejor es Cruce 3/8 rapido (supera al 93 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
+- Frente a 2000 agentes que entran al azar con las mismas operaciones: 5 de 7 lo hacen mejor que la mitad; el mejor es Cruce 3/8 rapido (supera al 94 %). Orientativo hasta tener 30 cierres (ver diagnostico.md).
 - Veredictos (CRITERIOS §8.3): 0 de 4 agentes juzgados pasan; además 2 apagados sin veredicto (Rebote, Rebalanceo semanal), que cuentan como no aprobados (§9). Pasar no basta para dinero real: haría falta una confirmación de 90 días.
-- Costes pagados entre todos: 10,78 €.
+- Costes pagados entre todos: 10,83 €.
 - 1 con monedas, 5 en efectivo, 3 apagados.
-- Operaciones en las últimas 24 h: 8.
+- Operaciones en las últimas 24 h: 10.
 
 Avisos:
 - Cruce 10/30 acumula una caída máxima del 21,9 %.
-- Cruce 5/20 está cerca del límite de 7 € (7,12 €).
+- Cruce 5/20 está cerca del límite de 7 € (7,05 €).
 - Momentum acumula una caída máxima del 21,2 %.
 - Rebote está apagado por riesgo.
 - Rebote rapido está apagado por riesgo.
@@ -29,7 +29,7 @@ Revisión de datos: sin errores.
 
 Progreso hacia la evaluación (21 días y 30 cierres):
 - Cruce 10/30: 48.2 días, 36 cierres ✔ evaluable · veredicto: NO PASA (azar 68.5 %, señal -0,69 €, resultado -1,73 €), el 2026-12-23
-- Cruce 5/20: 48.2 días, 59 cierres ✔ evaluable · veredicto: NO PASA (azar 83.7 %, señal -0,52 €, resultado -1,57 €), el 2026-12-07
+- Cruce 5/20: 48.2 días, 60 cierres ✔ evaluable · veredicto: NO PASA (azar 83.7 %, señal -0,52 €, resultado -1,57 €), el 2026-12-07
 - Momentum: 48.2 días, 49 cierres ✔ evaluable · veredicto: NO PASA (azar 77.3 %, señal -0,57 €, resultado -1,69 €), el 2026-12-11
 - Rebote: 48.2 días, 25 cierres · apagado sin veredicto: cuenta como no aprobado (§9)
 - Cruce 10/30 + filtro: 48.2 días, 13 cierres
