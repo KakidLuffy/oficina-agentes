@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-31T15:49:14Z",
+ "generado": "2026-12-31T15:49:31Z",
  "titular": "Hay avisos de riesgo.",
  "lineas": [
   "Fondo de 90,00 € (10,00 € por agente): vale 73,61 € (-16,39 €).",
@@ -153,7 +153,7 @@
  "min_dias": 21,
  "min_cierres": 30,
  "diagnostico": {
-  "generado": "2026-12-31T15:49:14Z",
+  "generado": "2026-12-31T15:49:31Z",
   "agentes": [
    {
     "nombre": "Cruce 10/30",
@@ -164,8 +164,8 @@
     "efecto_fuera": 1.3886,
     "efecto_senal": -0.8411,
     "azar": {
-     "resultado_recalculado": -1.7839,
-     "percentil": 0.6835,
+     "resultado_recalculado": -1.7857,
+     "percentil": 0.683,
      "mediana": -2.3139,
      "p5": -4.1693,
      "p95": -0.5147,
@@ -182,8 +182,8 @@
     "efecto_fuera": 1.5235,
     "efecto_senal": -2.0768,
     "azar": {
-     "resultado_recalculado": -2.8702,
-     "percentil": 0.6425,
+     "resultado_recalculado": -2.873,
+     "percentil": 0.6405,
      "mediana": -3.2414,
      "p5": -5.0725,
      "p95": -1.5484,
@@ -200,9 +200,9 @@
     "efecto_fuera": 1.418,
     "efecto_senal": -0.8701,
     "azar": {
-     "resultado_recalculado": -1.7852,
+     "resultado_recalculado": -1.788,
      "percentil": 0.826,
-     "mediana": -2.7854,
+     "mediana": -2.7866,
      "p5": -4.6706,
      "p95": -1.003,
      "operaciones_usadas": 51,
@@ -236,7 +236,7 @@
     "efecto_fuera": 1.8919,
     "efecto_senal": 0.0541,
     "azar": {
-     "resultado_recalculado": -0.3932,
+     "resultado_recalculado": -0.3956,
      "percentil": 0.7835,
      "mediana": -0.9731,
      "p5": -2.338,
@@ -275,7 +275,7 @@
      "resultado_recalculado": -3.0409,
      "percentil": 0.132,
      "mediana": -2.3868,
-     "p5": -3.296,
+     "p5": -3.2974,
      "p95": -1.5268,
      "operaciones_usadas": 53,
      "sin_precio": 0
