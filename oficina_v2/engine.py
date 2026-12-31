@@ -7,6 +7,8 @@ from .market import D, dec
 from .execution import simulate, Rejected
 from .strategy import analyse
 
+EMERGENCIA = "interruptor de emergencia"
+
 
 @dataclass(frozen=True)
 class Config:
@@ -90,7 +92,7 @@ class Engine:
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
             if emergency:
-                self.put("halt","interruptor de emergencia")
+                self.put("halt",EMERGENCIA)
             required = set(candles) | set(self.holdings())
             if not required or not required <= set(quotes) or any(
                     not quotes[p].valid(now,c.max_age) or quotes[p].pair != p for p in required):
@@ -114,7 +116,8 @@ class Engine:
                 last = self.db.execute("SELECT equity FROM equity ORDER BY ts DESC LIMIT 1").fetchone()
                 self.put("daily",day)
                 self.put("daily_equity",last[0] if last else eq)
-            if eq <= peak * (1-dec(c.max_drawdown)):
+            if eq <= peak * (1-dec(c.max_drawdown)) and not self.get("halt"):
+                # No sobrescribe un bloqueo anterior (p. ej. el STOP de emergencia).
                 self.put("halt","caída máxima de cartera; revisión manual")
             day_block = eq <= dec(self.get("daily_equity"))*(1-dec(c.max_daily_loss))
             signals = {p:analyse(cs) for p,cs in candles.items()}
@@ -129,10 +132,13 @@ class Engine:
                 holdings = self.holdings()
                 qty,basis = holdings.get(p,(D(0),D(0)))
                 try:
+                    halt = self.get("halt")
                     if self.mode == "shadow":
                         status = "SHADOW"
-                    elif self.get("halt"):
-                        raise Rejected(self.get("halt"))
+                    elif halt and (side != "SELL" or halt.startswith(EMERGENCIA)):
+                        # El freno por caída o pérdida diaria bloquea compras, pero deja reducir riesgo.
+                        # Solo el STOP de emergencia lo bloquea todo (revisión humana).
+                        raise Rejected(halt)
                     elif side == "BUY" and not qty:
                         if day_block:
                             raise Rejected("límite diario")
