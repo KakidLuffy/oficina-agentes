@@ -1,0 +1,40 @@
+name: Oficina 2.0 · investigación multiactivo (una vez)
+
+# OFICINA_V2_INVESTIGACION.md: velas reales de Bitvavo, solo lectura. Resultado en el registro y como artefacto.
+on:
+  pull_request:
+    paths:
+      - "oficina_v2/multiactivo.py"
+      - ".github/workflows/v2_investigacion.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  investigar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Pruebas (sin red)
+        run: python -m unittest test_oficina_v2_multiactivo test_oficina_v2_bitvavo -q
+
+      - name: Investigación con datos reales de Bitvavo
+        run: python -m oficina_v2.multiactivo --salida investigacion_multiactivo --cache velas
+
+      - name: Guardar resultado y velas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: investigacion-multiactivo
+          path: |
+            investigacion_multiactivo.json
+            investigacion_multiactivo.md
+            velas/
+          if-no-files-found: ignore
