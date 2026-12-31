@@ -31,7 +31,7 @@ El modo paper (solo virtual) está bloqueado hasta el 9-feb-2027 UTC y requiere 
 ## Componentes
 
 - `market.py`: validez de datos, velas horarias consecutivas, mínimos y precisión de órdenes, cotizaciones con profundidad. BTC/EUR y ETH/EUR solamente.
-- `execution.py`: orden ficticia de mercado, consumo de niveles, spread e impacto, comisión, rechazo de órdenes por cantidades insuficientes o liquidez. No existe cliente privado. La comisión de 0,8 % es un **supuesto configurable conservador**, no una verificación de tarifa vigente. No se simulan órdenes maker ni ejecuciones parciales.
+- `execution.py`: orden ficticia de mercado, consumo de niveles, spread e impacto, comisión, rechazo de órdenes por cantidades insuficientes o liquidez. No existe cliente privado. La comisión de 0,8 % es un **supuesto configurable conservador**, no una verificación de tarifa vigente. Este módulo no simula órdenes maker ni ejecuciones parciales; para eso está `limitadas.py`.
 - `strategy.py`: ejemplo de hipótesis transparente (régimen, volatilidad, tendencia y momentum). No es un modelo entrenado, no se autoajusta y no se propone como rentable.
 - `engine.py`: SQLite transaccional, identificador único por vela y par, conciliación, costes, saldo, decisiones, referencias sincronizadas (efectivo, mantener y DCA), exposición conjunta, caída máxima y pérdida diaria. Parámetros iniciales de prueba: capital 90 €, ticket 10 €, exposición por activo 25 %, conjunta 50 %, pérdida diaria 4 %, caída máxima 12 %. Son decisiones de diseño provisionales, no límites recomendados para dinero real.
 - `research.py`: prueba fija cronológica con ejecución en apertura siguiente, segmento diagnóstico y segmento reservado, comparación con efectivo, mantener, exposición aproximada, DCA, placebo por bloques temporales y costes adversos. Registra huella de datos y semilla. No optimiza parámetros ni promueve estrategias automáticamente.
@@ -61,6 +61,18 @@ python -m oficina_v2.comprobar_vivo      # reloj del servidor, frescura de velas
 ```
 
 El flujo `v2_validacion.yml` hace esa misma comprobación en GitHub en cada PR que toque `oficina_v2/` (solo lectura; el resultado queda como artefacto).
+
+### Órdenes limitadas y ejecuciones parciales
+
+`limitadas.py` simula órdenes solo maker con contabilidad y base propias. **No está conectado al motor**: ninguna señal las usa y no hay comando que las active. Conectarlas sería cambiar la ejecución de la hipótesis y necesita acuerdo y registro previos.
+
+- Se ejecuta solo si la barra **atraviesa** el precio (tocarlo no basta), al precio límite y nunca mejor.
+- Tope de participación en el volumen de la barra, compartido entre las órdenes del par; lo que falta queda pendiente y reservado.
+- Cuenta desde la primera hora completa y caduca al cabo de N barras. Si falta una barra, no se ejecuta nada.
+- STOP persistente: cancela lo pendiente y no admite órdenes nuevas.
+- `no_vendibles` avisa de las posiciones que una ejecución parcial deja por debajo del mínimo del exchange.
+
+Límites: con velas de 1 h no se conoce el orden de los precios dentro de la hora ni la cola del libro; la hora incompleta en que se coloca o cancela no se simula; no se comprueba el escalón mínimo de precio; la comisión maker es un parámetro sin verificar.
 
 ### Investigación offline
 
@@ -93,7 +105,7 @@ Son datos ilustrativos; reemplazarlos por observaciones reales verificadas. No s
 
 - Validar API pública de Kraken en el PC y comprobar resultados reales de shadow (no se ha hecho una ronda real en este entorno).
 - Validar los benchmarks sincronizados en shadow, añadir adaptador público Bitvavo y pruebas con datos históricos reales; no mezclar fechas ni exchanges.
-- Añadir órdenes maker con probabilidad de ejecución modelada, snapshots de profundidad archivados y manejo de fills parciales.
+- Archivar snapshots de profundidad para contrastar el modelo de órdenes limitadas (`limitadas.py`) con ejecuciones observables.
 - Validar supervisor local prolongado; añadir alertas remotas, monitor persistente y recuperación con revisión humana.
 - Añadir feeds públicos auditables de noticias, macro y on-chain, interfaz de registro/aprobación de hipótesis, y validación estadística temporal multiactivo con corrección de múltiples pruebas.
 - Revisar dashboard con serie de patrimonio, desglose por activo y comparativas sincronizadas.
