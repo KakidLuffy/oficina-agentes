@@ -5,7 +5,7 @@ import time
 from pathlib import Path
 from datetime import datetime, timezone
 from .market import KrakenPublic, Candle, Quote, Rules, PAIRS, D
-from .engine import Engine, Config
+from .engine import Engine, Config, EMERGENCIA
 from .dashboard import render
 from .research import read_csv, research
 from .advisor import summarize, context
@@ -34,6 +34,7 @@ def main():
     parser.add_argument("--research",type=Path,help="CSV horario timestamp,open,close; no usa el motor en vivo")
     parser.add_argument("--ollama",action="store_true",help="Comentario local, sin órdenes")
     parser.add_argument("--context",type=Path)
+    parser.add_argument("--ollama-model",default=None,help="Modelo local de Ollama (por defecto, el primero instalado)")
     args=parser.parse_args()
     if args.research:
         print(json.dumps(research(read_csv(args.research)),indent=2,ensure_ascii=False));return
@@ -49,7 +50,7 @@ def main():
     path=args.db or Path(f"oficina_v2/{args.mode}.sqlite")
     engine=Engine(path,c,args.mode)
     if args.stop_file.exists():
-        engine.stop("interruptor de emergencia (persistente)")
+        engine.stop(EMERGENCIA + " (persistente)")
     now=time.time()
     if args.mode=="demo":
         candles,quotes,rules=demo_data(now)
@@ -76,7 +77,7 @@ def main():
         raise SystemExit(2)
     if args.ollama:
         try:
-            print(summarize(report,context(args.context)))
+            print(summarize(report,context(args.context),args.ollama_model))
         except Exception as e:
             print(f"Informe IA no disponible: {e}")
 

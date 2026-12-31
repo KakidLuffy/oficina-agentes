@@ -40,6 +40,15 @@ El modo paper (solo virtual) está bloqueado hasta el 9-feb-2027 UTC y requiere 
 
 ### Interruptor de emergencia
 
+Frenos: la caída máxima y la pérdida diaria **bloquean compras pero permiten las ventas** que mande la señal (reducir riesgo). Solo el STOP lo bloquea todo, sea cual sea su motivo. Son dos estados distintos y persistentes (`halt_kind`: `ENTRADAS` o `STOP`); en una base anterior sin ese campo, cualquier motivo desconocido cuenta como STOP.
+
+**Qué queda expuesto con el freno puesto.** El freno no liquida por su cuenta. La posición sigue abierta, y puede seguir perdiendo, si:
+- la señal no manda vender (sigue en HOLD o BUY);
+- la cotización está caducada, el libro no tiene liquidez o el impacto supera el máximo: no se fuerza la venta a un precio no fiable;
+- el valor de la posición cae por debajo del mínimo del exchange, o queda un residuo no vendible.
+
+Si la ronda se rechaza por datos no válidos, se puede reintentar en la misma hora. Si se rechaza la orden de un activo, no se reintenta hasta la vela siguiente.
+
 Crear un archivo vacío `oficina_v2/STOP` antes de la próxima ronda (o cualquier ruta mediante `--stop-file`). Una vez detectado, el bloqueo es persistente en la base. No se fuerza una venta con precio no fiable. No hay reinicio automático ni bot con permiso para reactivar. Conservar la base como registro y revisar manualmente cualquier incidencia. El interruptor actúa en la siguiente llamada, no es un proceso en segundo plano.
 
 ### Investigación offline
@@ -54,7 +63,7 @@ El resultado es exploratorio. No hay prueba definitiva de significación: los bl
 
 ### Ollama (opcional)
 
-Si ya está instalado y ejecutándose en el PC con `qwen3.5:9b`:
+Si Ollama ya está instalado y en marcha en el PC (usa el primer modelo instalado, o el que indiques con `--ollama-model NOMBRE`):
 ```bash
 python -m oficina_v2 --mode demo --ollama
 ```
