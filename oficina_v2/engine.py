@@ -8,6 +8,8 @@ from .execution import simulate, Rejected
 from .strategy import analyse
 
 EMERGENCIA = "interruptor de emergencia"
+CAIDA = "caída máxima de cartera; revisión manual"
+STOP, ENTRADAS = "STOP", "ENTRADAS"  # STOP lo bloquea todo; ENTRADAS veta compras y deja vender
 
 
 @dataclass(frozen=True)
@@ -79,8 +81,20 @@ class Engine:
         return dec(self.get("cash")) + self.exposure(quotes)
 
     def stop(self, reason):
+        """STOP persistente: bloquea compras y ventas, sea cual sea el motivo."""
         with self.db:
-            self.put("halt", reason)
+            self.block(STOP, reason)
+
+    def block(self, kind, reason):
+        self.put("halt", reason)
+        self.put("halt_kind", kind)
+
+    def halt_kind(self):
+        """Bases anteriores sin tipo: solo el freno por caída conocido deja vender; lo demás cuenta como STOP."""
+        halt = self.get("halt")
+        if not halt:
+            return ""
+        return self.get("halt_kind") or (ENTRADAS if halt == CAIDA else STOP)
 
     def log(self, key, now, pair, candle, side, status, reason, signal):
         self.db.execute("INSERT INTO decisions VALUES (?,?,?,?,?,?,?,?)",
@@ -92,7 +106,7 @@ class Engine:
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
             if emergency:
-                self.put("halt",EMERGENCIA)
+                self.block(STOP,EMERGENCIA)
             required = set(candles) | set(self.holdings())
             if not required or not required <= set(quotes) or any(
                     not quotes[p].valid(now,c.max_age) or quotes[p].pair != p for p in required):
@@ -118,7 +132,7 @@ class Engine:
                 self.put("daily_equity",last[0] if last else eq)
             if eq <= peak * (1-dec(c.max_drawdown)) and not self.get("halt"):
                 # No sobrescribe un bloqueo anterior (p. ej. el STOP de emergencia).
-                self.put("halt","caída máxima de cartera; revisión manual")
+                self.block(ENTRADAS,CAIDA)
             day_block = eq <= dec(self.get("daily_equity"))*(1-dec(c.max_daily_loss))
             signals = {p:analyse(cs) for p,cs in candles.items()}
             for p in sorted(signals, key=lambda p: (signals[p]["side"]!="SELL", p)):
@@ -135,9 +149,9 @@ class Engine:
                     halt = self.get("halt")
                     if self.mode == "shadow":
                         status = "SHADOW"
-                    elif halt and (side != "SELL" or halt.startswith(EMERGENCIA)):
+                    elif halt and (side != "SELL" or self.halt_kind() == STOP):
                         # El freno por caída o pérdida diaria bloquea compras, pero deja reducir riesgo.
-                        # Solo el STOP de emergencia lo bloquea todo (revisión humana).
+                        # Solo el STOP lo bloquea todo (revisión humana).
                         raise Rejected(halt)
                     elif side == "BUY" and not qty:
                         if day_block:
@@ -221,7 +235,7 @@ class Engine:
                 "spread_impact_cost":str(sum((abs(dec(o["gross"])-dec(o["qty"])*dec(o["mark"])) for o in orders),D(0))),
                 "realized":str(sum((dec(o["realized"]) for o in orders),D(0))),
                 "unrealized":str(eq-dec(self.c.capital)-sum((dec(o["realized"]) for o in orders),D(0))),
-                "orders":len(orders),"halt":self.get("halt"),"positions":{p:str(q) for p,(q,_) in self.holdings().items()},
+                "orders":len(orders),"halt":self.get("halt"),"halt_kind":self.halt_kind(),"positions":{p:str(q) for p,(q,_) in self.holdings().items()},
                 "last_snapshot":rows[-1]["ts"] if rows else None,
                 "history":[{"ts":r["ts"],"equity":float(dec(r["equity"]))} for r in rows[-500:]],
                 "benchmarks":[dict(r) for r in self.db.execute("SELECT h.name,h.equity,b.step,b.start FROM benchmark_history h JOIN benchmarks b ON b.name=h.name WHERE h.ts=(SELECT max(ts) FROM benchmark_history)")],
