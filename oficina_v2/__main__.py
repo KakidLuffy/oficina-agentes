@@ -9,6 +9,7 @@ from .engine import Engine, Config, EMERGENCIA
 from .dashboard import render
 from .research import read_csv, research
 from .advisor import summarize, context
+from .bitvavo import BitvavoPublic
 
 GATE=datetime(2027,2,9,tzinfo=timezone.utc).timestamp()
 
@@ -27,6 +28,7 @@ def demo_data(now, bearish=False):
 def main():
     parser=argparse.ArgumentParser(description="Laboratorio 2.0 aislado: exclusivamente dinero ficticio")
     parser.add_argument("--mode",choices=["demo","shadow","paper"],default="demo")
+    parser.add_argument("--exchange",choices=["kraken","bitvavo"],default="kraken",help="Fuente pública de precios y libro (solo lectura)")
     parser.add_argument("--db",type=Path)
     parser.add_argument("--dashboard",type=Path)
     parser.add_argument("--stop-file",type=Path,default=Path("oficina_v2/STOP"))
@@ -47,7 +49,8 @@ def main():
         approval=json.loads(args.approval.read_text())
         if approval.get("hypothesis")!="regime-consensus-v1" or approval.get("config_sha256")!=c.digest() or approval.get("approved") is not True:
             parser.error("Aprobación incompatible")
-    path=args.db or Path(f"oficina_v2/{args.mode}.sqlite")
+    # Una base por modo y exchange: no se mezclan precios de dos mercados en la misma contabilidad.
+    path=args.db or Path(f"oficina_v2/{args.mode}.sqlite" if args.exchange=="kraken" else f"oficina_v2/{args.mode}-{args.exchange}.sqlite")
     engine=Engine(path,c,args.mode)
     if args.stop_file.exists():
         engine.stop(EMERGENCIA + " (persistente)")
@@ -55,7 +58,7 @@ def main():
     if args.mode=="demo":
         candles,quotes,rules=demo_data(now)
     else:
-        api=KrakenPublic()
+        api=KrakenPublic() if args.exchange=="kraken" else BitvavoPublic()
         try:
             candles={p:api.candles(p,now) for p in PAIRS}
             rules={p:api.rules(p) for p in PAIRS}

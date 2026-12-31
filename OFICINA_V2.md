@@ -51,6 +51,17 @@ Si la ronda se rechaza por datos no válidos, se puede reintentar en la misma ho
 
 Crear un archivo vacío `oficina_v2/STOP` antes de la próxima ronda (o cualquier ruta mediante `--stop-file`). Una vez detectado, el bloqueo es persistente en la base. No se fuerza una venta con precio no fiable. No hay reinicio automático ni bot con permiso para reactivar. Conservar la base como registro y revisar manualmente cualquier incidencia. El interruptor actúa en la siguiente llamada, no es un proceso en segundo plano.
 
+### Bitvavo y comprobación en vivo
+
+`--exchange bitvavo` usa las API públicas de Bitvavo (velas, libro y mínimos; sin claves). Cada exchange tiene su propia base (`shadow.sqlite` para Kraken, `shadow-bitvavo.sqlite` para Bitvavo), para no mezclar precios en la misma contabilidad.
+
+```bash
+python -m oficina_v2 --mode shadow --exchange bitvavo --dashboard oficina_v2/panel.html
+python -m oficina_v2.comprobar_vivo      # reloj del servidor, frescura de velas, spread, mínimos y una ronda shadow en Kraken y Bitvavo
+```
+
+El flujo `v2_validacion.yml` hace esa misma comprobación en GitHub en cada PR que toque `oficina_v2/` (solo lectura; el resultado queda como artefacto).
+
 ### Investigación offline
 
 Proporcionar CSV horario consecutivo con columnas `timestamp,open,close` (timestamp Unix de apertura en segundos; precios en EUR). Ejemplo:
