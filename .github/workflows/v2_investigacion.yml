@@ -1,11 +1,8 @@
 name: Oficina 2.0 · investigación multiactivo (una vez)
 
 # OFICINA_V2_INVESTIGACION.md: velas reales de Bitvavo, solo lectura. Resultado en el registro y como artefacto.
+# Solo a mano: el prerregistro permite UNA ejecución, y con pull_request se repetía en cada subida a la PR.
 on:
-  pull_request:
-    paths:
-      - "oficina_v2/multiactivo.py"
-      - ".github/workflows/v2_investigacion.yml"
   workflow_dispatch:
 
 permissions:
