@@ -1,6 +1,6 @@
 # Parte del director
 
-Actualizado: 2026-12-31T04:48:45Z
+Actualizado: 2026-12-31T05:18:42Z
 
 **Hay avisos de riesgo.**
 
@@ -15,7 +15,7 @@ Actualizado: 2026-12-31T04:48:45Z
 - Veredictos (CRITERIOS §8.3): 0 de 4 agentes juzgados pasan; además 2 apagados sin veredicto (Rebote, Rebalanceo semanal), que cuentan como no aprobados (§9). Pasar no basta para dinero real: haría falta una confirmación de 90 días.
 - Costes pagados entre todos: 11,03 €.
 - 4 con monedas, 2 en efectivo, 3 apagados.
-- Operaciones en las últimas 24 h: 10.
+- Operaciones en las últimas 24 h: 8.
 
 Avisos:
 - Cruce 10/30 acumula una caída máxima del 21,9 %.
@@ -28,14 +28,14 @@ Avisos:
 Revisión de datos: sin errores.
 
 Progreso hacia la evaluación (21 días y 30 cierres):
-- Cruce 10/30: 49.2 días, 36 cierres ✔ evaluable · veredicto: NO PASA (azar 68.5 %, señal -0,69 €, resultado -1,73 €), el 2026-12-23
-- Cruce 5/20: 49.2 días, 61 cierres ✔ evaluable · veredicto: NO PASA (azar 83.7 %, señal -0,52 €, resultado -1,57 €), el 2026-12-07
-- Momentum: 49.2 días, 49 cierres ✔ evaluable · veredicto: NO PASA (azar 77.3 %, señal -0,57 €, resultado -1,69 €), el 2026-12-11
-- Rebote: 49.2 días, 25 cierres · apagado sin veredicto: cuenta como no aprobado (§9)
-- Cruce 10/30 + filtro: 49.2 días, 13 cierres
-- Cruce 3/8 rapido: 49.2 días, 26 cierres
-- Rebote rapido: 49.2 días, 53 cierres ✔ evaluable · veredicto: NO PASA (azar 79.0 %, señal -0,99 €, resultado -1,27 €), el 2026-12-03
-- Rebalanceo semanal: 49.2 días, 5 cierres · apagado sin veredicto: cuenta como no aprobado (§9)
-- Tendencia H1 (diaria): 49.2 días, 0 cierres
+- Cruce 10/30: 49.3 días, 36 cierres ✔ evaluable · veredicto: NO PASA (azar 68.5 %, señal -0,69 €, resultado -1,73 €), el 2026-12-23
+- Cruce 5/20: 49.3 días, 61 cierres ✔ evaluable · veredicto: NO PASA (azar 83.7 %, señal -0,52 €, resultado -1,57 €), el 2026-12-07
+- Momentum: 49.3 días, 49 cierres ✔ evaluable · veredicto: NO PASA (azar 77.3 %, señal -0,57 €, resultado -1,69 €), el 2026-12-11
+- Rebote: 49.3 días, 25 cierres · apagado sin veredicto: cuenta como no aprobado (§9)
+- Cruce 10/30 + filtro: 49.3 días, 13 cierres
+- Cruce 3/8 rapido: 49.3 días, 26 cierres
+- Rebote rapido: 49.3 días, 53 cierres ✔ evaluable · veredicto: NO PASA (azar 79.0 %, señal -0,99 €, resultado -1,27 €), el 2026-12-03
+- Rebalanceo semanal: 49.3 días, 5 cierres · apagado sin veredicto: cuenta como no aprobado (§9)
+- Tendencia H1 (diaria): 49.3 días, 0 cierres
 
 Laboratorio: RUIDO (ver propuestas.md). Parado desde el 14-dic: por la regla de parada (§9) sus ideas ya no pueden entrar en la simulación.
