@@ -1,0 +1,38 @@
+name: Oficina 2.0 · comprobación en vivo (solo lectura)
+
+# Una ronda shadow real contra las API públicas de Kraken y Bitvavo: sin claves, sin órdenes, sin guardar nada en el repo.
+on:
+  pull_request:
+    paths:
+      - "oficina_v2/**"
+      - "test_oficina_v2*.py"
+      - ".github/workflows/v2_validacion.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  vivo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Pruebas (sin red)
+        run: python -m unittest discover -p "test_*.py" -q
+
+      - name: Ronda shadow real en Kraken y Bitvavo
+        run: python -m oficina_v2.comprobar_vivo --salida comprobacion_vivo.json
+
+      - name: Guardar el resultado como artefacto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: comprobacion-vivo
+          path: comprobacion_vivo.json
+          if-no-files-found: ignore
