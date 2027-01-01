@@ -34,6 +34,18 @@ def construir():
     return html
 
 
+# Para Cloudflare Pages o Netlify: lo que una etiqueta <meta> no puede prohibir (p. ej. meter la web dentro de otra).
+CABECERAS = """/*
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Cache-Control: no-cache
+"""
+
+
 if __name__ == "__main__":
     (AQUI / "index.html").write_text(construir(), encoding="utf-8")
+    (AQUI / "_headers").write_text(CABECERAS, encoding="utf-8")
     print("index.html generado")
