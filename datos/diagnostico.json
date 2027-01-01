@@ -1,5 +1,5 @@
 {
- "generado": "2027-01-01T03:18:45Z",
+ "generado": "2027-01-01T03:19:05Z",
  "criterios": "CRITERIOS.md §8",
  "desde": "2026-11-11T23:09:56+00:00",
  "dias": 50.2,
@@ -108,7 +108,7 @@
    "efecto_fuera": 2.1718,
    "efecto_senal": -0.2985,
    "azar": {
-    "resultado_recalculado": -0.5727,
+    "resultado_recalculado": -0.5733,
     "percentil": 0.937,
     "mediana": -1.4762,
     "p5": -2.4719,
