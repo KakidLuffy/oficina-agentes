@@ -56,7 +56,7 @@ class BitvavoPublic:
             lot = int(m["amountPrecision"])
         else:
             lot = min(12, max(decimales(m["minOrderInBaseAsset"]), 8))
-        return Rules(min_qty, min_cost, lot)
+        return Rules(min_qty, min_cost, lot, dec(m["tickSize"]) if m.get("tickSize") else None)
 
     def candles(self, pair, now, n=121):
         filas = self.get(f"{self.mercado(pair)}/candles", interval="1h", limit=n + 3)

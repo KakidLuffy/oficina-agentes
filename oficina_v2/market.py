@@ -23,6 +23,7 @@ class Rules:
     min_qty: D
     min_cost: D
     decimals: int
+    tick: D | None = None  # escalón mínimo de precio; None = desconocido (las limitadas lo exigen)
 
     def floor(self, quantity):
         if not 0 <= self.decimals <= 12:
@@ -72,7 +73,8 @@ class KrakenPublic:
         p = next(iter(self.get("AssetPairs", pair=pair).values()))
         if p.get("status", "online") != "online":
             raise ValueError("Par no operativo")
-        return Rules(dec(p["ordermin"]), dec(p["costmin"]), int(p["lot_decimals"]))
+        return Rules(dec(p["ordermin"]), dec(p["costmin"]), int(p["lot_decimals"]),
+                     dec(p["tick_size"]) if p.get("tick_size") else None)
 
     def candles(self, pair, now):
         result = self.get("OHLC", pair=pair, interval=60)

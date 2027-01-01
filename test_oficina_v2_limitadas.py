@@ -12,7 +12,7 @@ from oficina_v2.market import Quote, Rules
 H = 3600
 T0 = 1800000000 // H * H                      # hora en punto
 P = "XBTEUR"
-R = Rules(D("0.001"), D(5), 3)
+R = Rules(D("0.001"), D(5), 3, D("0.01"))
 
 
 def cot(now, bid=99, ask=101, pair=P):
@@ -34,7 +34,7 @@ class Base(unittest.TestCase):
         self.tmp.cleanup()
 
     def abrir(self, **k):
-        return LibroLimitadas(self.ruta, **{"capital": "100", "fee": "0.01", "participacion": "0.1", **k})
+        return LibroLimitadas(self.ruta, **{"capital": "100", "fee": "0.01", "participacion": "0.1", "modelo": "total", **k})
 
     def poner(self, id="a", side="BUY", qty="0.5", price="98", now=T0, horas=3, **k):
         self.l.poner(id, P, side, D(qty), D(price), k.get("quote") or cot(now), R, now, horas)
@@ -175,14 +175,14 @@ class TestFinDeVida(Base):
 
     def test_cancelada_no_se_ejecuta_despues(self):
         self.poner()
-        self.l.cancelar("a", "prueba")
+        self.l.cancelar("a", "prueba", T0)
         self.l.procesar(P, [barra(0, low=1)], R, T0 + H)
         self.assertEqual((self.orden()["status"], self.orden()["filled"]), ("CANCELLED", "0"))
         self.assertEqual(self.l.disponible(), D(100))
 
     def test_stop_cancela_todo_y_es_persistente(self):
         self.poner()
-        self.l.parar("revisión manual")
+        self.l.parar("revisión manual", T0)
         self.l.cerrar(); self.l = self.abrir()
         self.assertEqual(self.orden()["status"], "CANCELLED")
         with self.assertRaisesRegex(Rejected, "revisión manual"):
@@ -198,12 +198,130 @@ class TestFinDeVida(Base):
         self.assertEqual(self.l.no_vendibles({P: R}, {P: cot(T0 + H)}), [P])
 
 
+class TestAuditoria(Base):
+    """Revisión del 1-ene-2027: lo que favorecía a la simulación o no se veía."""
+
+    def test_cancelar_tarde_no_borra_ejecuciones_ya_ocurridas(self):
+        self.poner(horas=5)
+        self.l.cancelar("a", "me lo pienso", T0 + H + 60)      # la barra 0 ya cerró y no se había procesado
+        self.assertEqual(self.l.informe()["sin_conciliar"], ["a"])
+        self.assertLess(self.l.disponible(), self.l.efectivo())  # la reserva sigue hasta conciliar
+        self.l.procesar(P, [barra(0, vol=2), barra(1)], R, T0 + 2 * H)
+        o = self.orden()
+        self.assertEqual((o["status"], o["reason"], D(o["filled"])), ("CANCELLED", "me lo pienso", D("0.2")))
+        self.assertEqual((self.l.informe()["sin_conciliar"], self.l.disponible()), ([], self.l.efectivo()))
+
+    def test_stop_tardio_concilia_lo_anterior_y_nada_posterior(self):
+        self.poner(horas=5)
+        self.l.parar("STOP", T0 + H)
+        with self.assertRaisesRegex(Rejected, "STOP"):
+            self.poner("b", now=T0 + H)
+        self.l.cerrar(); self.l = self.abrir()
+        self.l.procesar(P, [barra(0, vol=2), barra(1)], R, T0 + 3 * H)
+        self.assertEqual((self.orden()["status"], D(self.orden()["filled"])), ("CANCELLED", D("0.2")))
+
+    def test_repetir_la_cancelacion_no_alarga_ni_cambia_el_motivo(self):
+        self.poner(horas=5)
+        self.l.cancelar("a", "primera", T0 + H)
+        self.l.cancelar("a", "segunda", T0 + 3 * H)
+        self.l.procesar(P, [barra(0, low=99), barra(1), barra(2)], R, T0 + 3 * H)
+        self.assertEqual((self.orden()["reason"], self.orden()["filled"]), ("primera", "0"))
+
+    def test_cancelar_despues_de_caducar_sigue_siendo_caducada(self):
+        self.poner(horas=1)
+        self.l.cancelar("a", "tarde", T0 + 3 * H)
+        self.assertEqual(self.l.informe()["sin_conciliar"], ["a"])   # aún falta procesar su barra
+        self.l.procesar(P, [barra(0, low=99)], R, T0 + 3 * H)
+        self.assertEqual((self.orden()["status"], self.l.informe()["sin_conciliar"]), ("EXPIRED", []))
+
+    def test_precio_fuera_del_escalon_o_escalon_desconocido_se_rechaza(self):
+        with self.assertRaisesRegex(Rejected, "escalón"):
+            self.poner(price="98.001")
+        with self.assertRaisesRegex(Rejected, "escalón"):
+            self.l.poner("z", P, "BUY", D("0.5"), D(98), cot(T0), Rules(D("0.001"), D(5), 3), T0, 3)
+
+    def test_modelo_por_rango_solo_cuenta_el_volumen_mas_alla_del_limite(self):
+        self.l.cerrar()
+        self.ruta = Path(self.tmp.name) / "rango.sqlite"
+        self.l = self.abrir(modelo="rango")
+        self.poner(price="95.10")
+        self.l.procesar(P, [barra(0, vol=100)], R, T0 + H)     # 95–105: el 1 % del rango; 100 × 0,1 × 0,01
+        self.assertEqual(D(self.orden()["filled"]), D("0.1"))
+
+    def test_modelo_por_rango_comparte_el_volumen_entre_ordenes(self):
+        self.l.cerrar()
+        self.ruta = Path(self.tmp.name) / "rango.sqlite"
+        self.l = self.abrir(modelo="rango")
+        self.poner("a", qty="0.4", price="96"); self.poner("b", qty="0.4", price="96")
+        self.l.procesar(P, [barra(0, vol=50)], R, T0 + H)      # 50 × 0,1 × 0,1 = 0,5 entre las dos
+        self.assertEqual((D(self.orden("a")["filled"]), D(self.orden("b")["filled"])), (D("0.4"), D("0.1")))
+
+    def test_los_huecos_imputados_se_ven_en_el_informe(self):
+        self.poner(horas=5)
+        self.l.procesar(P, completar([barra(0, low=99), barra(2, low=99)]), R, T0 + 3 * H)
+        self.assertEqual(self.l.informe()["barras_imputadas"], [{"pair": P, "bar": T0 + H}])
+
+    def test_conciliar_detecta_un_saldo_manipulado(self):
+        self.poner()
+        self.l.procesar(P, [barra(0)], R, T0 + H)
+        self.assertEqual(self.l.conciliar(), [])
+        with self.l.db:
+            self.l._put("efectivo", "99")
+            self.l.db.execute("UPDATE ordenes SET filled='0.1'")
+            self.l.db.execute("UPDATE posiciones SET qty='7'")
+        self.assertEqual(len(self.l.conciliar()), 3)
+
+    def test_el_informe_declara_los_supuestos(self):
+        s = self.l.informe()["supuestos"]
+        self.assertEqual((s["comision"], s["comision_verificada"], s["modelo"]), ("0.01", False, "total"))
+
+    def test_una_base_con_el_esquema_anterior_no_se_reutiliza(self):
+        import sqlite3
+        vieja = Path(self.tmp.name) / "vieja.sqlite"
+        db = sqlite3.connect(vieja)
+        db.execute("CREATE TABLE estado (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
+        db.execute("INSERT INTO estado VALUES ('config','100|0.01|0.1|30')")
+        db.commit(); db.close()
+        with self.assertRaisesRegex(ValueError, "base nueva"):
+            LibroLimitadas(vieja, "100", "0.01", "0.1")
+
+
+class TestEscalonPublico(unittest.TestCase):
+    def test_kraken_y_bitvavo_leen_el_escalon_de_precio(self):
+        from oficina_v2.bitvavo import BitvavoPublic
+        from oficina_v2.market import KrakenPublic
+        k = {"ordermin": "0.00005", "costmin": "0.45", "lot_decimals": 8, "tick_size": "0.1"}
+        b = {"status": "trading", "minOrderInBaseAsset": "0.0001", "minOrderInQuoteAsset": "5", "quantityDecimals": 8, "tickSize": "1.00"}
+        api = KrakenPublic()
+        api.get = lambda *a, **kw: {"XXBTZEUR": k}
+        self.assertEqual(api.rules(P).tick, D("0.1"))
+        del k["tick_size"]
+        self.assertIsNone(api.rules(P).tick)
+        self.assertEqual(BitvavoPublic(lambda url: b).rules(P).tick, D(1))
+        del b["tickSize"]
+        self.assertIsNone(BitvavoPublic(lambda url: b).rules(P).tick)
+
+
+class TestDemo(unittest.TestCase):
+    def test_demo_sintetica_cuadra_y_es_reproducible(self):
+        from oficina_v2.demo_limitadas import demo
+        a, b = demo(), demo()
+        self.assertEqual(a, b)
+        for m in ("rango", "total"):
+            self.assertEqual(a[m]["conciliacion"], [])
+            self.assertEqual(a[m]["informe"]["sin_conciliar"], [])
+            self.assertTrue(a[m]["informe"]["barras_imputadas"])
+            self.assertEqual({o["status"] for o in a[m]["informe"]["ordenes"]}, {"FILLED", "EXPIRED", "CANCELLED"})
+        unidades = lambda m: sum(D(e["qty"]) for e in a[m]["informe"]["ejecuciones"])
+        self.assertLess(unidades("rango"), unidades("total"))
+
+
 class TestInvariantes(Base):
     def test_secuencias_aleatorias_cuadran(self):
         for semilla in range(40):
             rng = random.Random(semilla)
             with tempfile.TemporaryDirectory() as td:
-                l = LibroLimitadas(Path(td) / "x.sqlite", "100", "0.01", "0.1")
+                l = LibroLimitadas(Path(td) / "x.sqlite", "100", "0.01", "0.1", modelo=rng.choice(["rango", "total"]))
                 barras = []
                 for i in range(30):
                     now = T0 + i * H
@@ -219,6 +337,7 @@ class TestInvariantes(Base):
                     self.assertGreaterEqual(l.disponible(), 0)
                     self.assertGreaterEqual(l.efectivo(), 0)
                 inf = l.informe()
+                self.assertEqual(l.conciliar(), [])
                 fills = inf["ejecuciones"]
                 self.assertTrue(fills)
                 flujo = sum((D(f["qty"]) * D(f["price"]) * (1 if f["side"] == "SELL" else -1) - D(f["fee"]) for f in fills), D(0))
