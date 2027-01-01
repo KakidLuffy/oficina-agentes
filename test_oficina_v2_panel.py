@@ -28,7 +28,7 @@ class Panel(unittest.TestCase):
                 r["alerts"]=[{"level":"test","message":"<script>alert(1)</script>"}]
                 render(r,p)
                 s=p.read_text()
-                self.assertIn("123.45 €",s)
+                self.assertIn("123,45 €",s)
                 self.assertIn("válido hasta",s)
                 self.assertIn("Bitvavo",s)
                 self.assertIn("&lt;script&gt;",s)

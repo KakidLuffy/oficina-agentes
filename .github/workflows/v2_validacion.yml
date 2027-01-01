@@ -29,6 +29,12 @@ jobs:
       - name: Ronda shadow real en Kraken y Bitvavo
         run: python -m oficina_v2.comprobar_vivo --salida comprobacion_vivo.json
 
+      - name: Web con precios en directo (Chrome, tamaño de móvil, solo lectura)
+        run: |
+          mkdir -p capturas
+          npm install --no-save --no-package-lock --ignore-scripts --prefix "$RUNNER_TEMP/nav" playwright-core@1.56.1
+          NODE_PATH="$RUNNER_TEMP/nav/node_modules" node oficina_v2/web/comprobar_web.js comprobacion_vivo.json capturas
+
       - name: Contexto público (solo lectura; fallos visibles en artefacto)
         continue-on-error: true
         run: |
@@ -46,4 +52,5 @@ jobs:
           path: |
             comprobacion_vivo.json
             contexto_publico.json
+            capturas/
           if-no-files-found: ignore

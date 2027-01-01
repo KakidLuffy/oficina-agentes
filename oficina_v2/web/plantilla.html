@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="@@CSP@@">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1620" media="(prefers-color-scheme: dark)">
+<title>Oficina 2.0 · precios en directo</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<header class="cab">
+  <div class="marca"><span class="logo" aria-hidden="true">2.0</span><div><b>Oficina de agentes</b><small>Laboratorio con dinero ficticio</small></div></div>
+  <nav aria-label="Secciones"><a href="#mercado">Mercado</a><a href="#oficina">Oficina</a><a href="#riesgo">Riesgo</a><a href="#arranque">Arranque</a><a href="#ayuda">Ayuda</a></nav>
+</header>
+<main>
+  <section class="estado" aria-label="Estado de la oficina">
+    <h1>La oficina observa. Todavía no compra ni vende.</h1>
+    <p>Enseña precios reales de mercado mientras haya conexión; si se corta, lo dice. El dinero es ficticio y las operaciones están bloqueadas.</p>
+  </section>
+
+  <section id="mercado">
+    <div class="fila">
+      <h2>Mercado ahora</h2>
+      <div class="selector" role="group" aria-label="Elegir exchange">
+        <button type="button" data-exchange="kraken" aria-pressed="true">Kraken</button>
+        <button type="button" data-exchange="bitvavo" aria-pressed="false">Bitvavo</button>
+      </div>
+    </div>
+    <p class="conexion" role="status"><span class="punto" id="punto" aria-hidden="true"></span><span id="conexion">Conectando…</span></p>
+    <div class="monedas">
+      <article class="moneda" data-par="BTC">
+        <h3>Bitcoin <small>BTC/EUR</small></h3>
+        <p class="precio" data-c="precio">Sin datos</p>
+        <p class="cambio" data-c="cambio">Cambio en 24 h: sin datos</p>
+        <svg viewBox="0 0 300 80" role="img" aria-label="Sin gráfico" preserveAspectRatio="none" data-c="grafico"></svg>
+        <p class="rango" data-c="rango">Últimas 24 horas: sin datos</p>
+        <dl><div><dt>Si compras, pagas</dt><dd data-c="ask">Sin datos</dd></div><div><dt>Si vendes, recibes</dt><dd data-c="bid">Sin datos</dd></div></dl>
+        <p class="edad" data-c="edad">Esperando el primer precio</p>
+      </article>
+      <article class="moneda" data-par="ETH">
+        <h3>Ethereum <small>ETH/EUR</small></h3>
+        <p class="precio" data-c="precio">Sin datos</p>
+        <p class="cambio" data-c="cambio">Cambio en 24 h: sin datos</p>
+        <svg viewBox="0 0 300 80" role="img" aria-label="Sin gráfico" preserveAspectRatio="none" data-c="grafico"></svg>
+        <p class="rango" data-c="rango">Últimas 24 horas: sin datos</p>
+        <dl><div><dt>Si compras, pagas</dt><dd data-c="ask">Sin datos</dd></div><div><dt>Si vendes, recibes</dt><dd data-c="bid">Sin datos</dd></div></dl>
+        <p class="edad" data-c="edad">Esperando el primer precio</p>
+      </article>
+    </div>
+    <p class="nota">Lo que pagas o recibes es orientativo: vale para cantidades pequeñas y no incluye la comisión.</p>
+    <h3 class="sub">Los dos exchanges, lado a lado</h3>
+    <div class="tabla"><table>
+      <thead><tr><th scope="col">Par</th><th scope="col">Kraken</th><th scope="col">Bitvavo</th><th scope="col">Dif.</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">BTC</th><td id="BTC-kraken">Sin datos</td><td id="BTC-bitvavo">Sin datos</td><td id="BTC-dif">Sin datos</td></tr>
+        <tr><th scope="row">ETH</th><td id="ETH-kraken">Sin datos</td><td id="ETH-bitvavo">Sin datos</td><td id="ETH-dif">Sin datos</td></tr>
+      </tbody>
+    </table></div>
+    <p class="nota">Que haya diferencia no significa que se pueda ganar con ella: las comisiones suelen costar más.</p>
+  </section>
+
+  <section id="oficina">
+    <h2>Tu oficina</h2>
+    <div class="cifras">
+      <div><span>Capital inicial ficticio</span><b>@@CAPITAL@@ €</b><small>No cambia porque la oficina no opera</small></div>
+      <div><span>Compras y ventas</span><b>Bloqueadas</b><small>También las ficticias</small></div>
+      <div><span>Dinero real</span><b>Ninguno</b><small>Sin claves ni cuentas conectadas</small></div>
+    </div>
+    <ul class="equipo">
+      <li><div><b>Observador de mercado</b><p>Mira los precios de Kraken y Bitvavo. En esta web lo hace tu navegador; el observador que apunta las señales se ejecuta en el PC.</p></div><span class="chapa">Solo lectura</span></li>
+      <li><div><b>Control de riesgos</b><p>Corta las compras si se superan los límites de abajo. Está probado, pero no tiene operaciones que vigilar.</p></div><span class="chapa">En espera</span></li>
+      <li><div><b>Estrategia</b><p>La única que se examinó (regime-consensus-v1) no superó la prueba. No hay ninguna aprobada.</p></div><span class="chapa no">Descartada</span></li>
+      <li><div><b>Asesor de noticias</b><p>Puede explicar datos con una IA instalada en tu PC. No da órdenes.</p></div><span class="chapa">Sin instalar aquí</span></li>
+    </ul>
+    <p class="nota">Son partes de un programa con reglas fijas, no agentes que aprendan solos. Mirar el mercado no los entrena.</p>
+  </section>
+
+  <section id="riesgo">
+    <h2>Límites de riesgo</h2>
+    <p>Se aplicarían a cada operación ficticia si algún día se desbloquean.</p>
+    <dl class="limites">
+      <div><dt>Máximo por compra</dt><dd>@@TICKET@@ €</dd></div>
+      <div><dt>Máximo en una moneda</dt><dd>@@ACTIVO@@ %</dd></div>
+      <div><dt>Máximo invertido en total</dt><dd>@@TOTAL@@ %</dd></div>
+      <div><dt>Pérdida en un día que frena las compras</dt><dd>@@DIA@@ %</dd></div>
+      <div><dt>Caída total que frena las compras</dt><dd>@@CAIDA@@ %</dd></div>
+      <div><dt>Comisión supuesta por operación</dt><dd>@@COMISION@@ %</dd></div>
+    </dl>
+    <p class="nota">Un freno no garantiza una pérdida máxima: corta compras nuevas, pero no vende por su cuenta, y una bajada brusca puede superar el límite.</p>
+  </section>
+
+  <section id="arranque">
+    <h2>Qué falta para que opere con dinero ficticio</h2>
+    <ol class="pasos">
+      <li><b>Informe final de la oficina original</b><span>9 de febrero de 2027</span></li>
+      <li><b>Una hipótesis nueva, escrita antes de mirar resultados</b><span>Pendiente</span></li>
+      <li><b>Que la hipótesis supere la prueba acordada con datos nuevos</b><span>Pendiente</span></li>
+      <li><b>Aprobación expresa de Ismael</b><span>Pendiente</span></li>
+    </ol>
+    <p class="nota">Puede que ninguna hipótesis la supere. En ese caso la oficina se queda observando.</p>
+  </section>
+
+  <section id="ayuda">
+    <h2>Ayuda rápida</h2>
+    <details><summary>¿Por qué hay un precio de compra y otro de venta?</summary><p>Siempre pagas un poco más al comprar de lo que recibes al vender. Esa diferencia es un coste, aparte de la comisión. El precio grande es el punto medio entre los dos.</p></details>
+    <details><summary>¿Qué significa «sin datos»?</summary><p>Que el exchange no ha enviado un precio en los últimos 30 segundos, o que se ha cortado la conexión. La web prefiere no enseñar nada a enseñar un precio viejo como si fuera actual. Vuelve a conectar sola.</p></details>
+    <details><summary>¿Esta web ve mi dinero o mis cuentas?</summary><p>No. Solo lee precios públicos de Kraken y Bitvavo. No pide claves, no guarda nada y no puede enviar órdenes.</p></details>
+    <details><summary>¿Y la oficina original?</summary><p>Sigue funcionando aparte. Esta web no la lee ni la cambia.</p></details>
+  </section>
+</main>
+<footer>Oficina 2.0 · laboratorio con dinero ficticio. No es una recomendación de inversión.</footer>
+<script>@@JS@@</script>
+</body>
+</html>
