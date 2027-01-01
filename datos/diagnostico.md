@@ -1,19 +1,19 @@
 # Diagnóstico de la señal (dinero ficticio)
 
-Actualizado: 2027-01-01T19:18:42Z · 50.8 días desde el inicio de la v5 · reglas: CRITERIOS.md §8
+Actualizado: 2027-01-01T19:48:44Z · 50.9 días desde el inicio de la v5 · reglas: CRITERIOS.md §8
 
-Mercado («Comprar y mantener (cesta)», BTC y ETH a partes iguales): -2,38 €.
+Mercado («Comprar y mantener (cesta)», BTC y ETH a partes iguales): -2,37 €.
 
 | Agente | Resultado | Tiempo invertido | Efecto de estar fuera | Efecto de la señal | Mejor que el azar | Azar: típico (5 %–95 %) | Cerradas |
 |---|---:|---:|---:|---:|---:|---|---:|
-| Cruce 10/30 | -1,94 € | 39 % | +1,45 € | -1,01 € | 62 % | -2,31 € (-4,12 € a -0,48 €) | 38 |
-| Cruce 5/20 | -2,96 € | 33 % | +1,59 € | -2,17 € | 64 % | -3,33 € (-5,13 € a -1,68 €) | 62 |
+| Cruce 10/30 | -1,94 € | 39 % | +1,44 € | -1,01 € | 63 % | -2,31 € (-4,12 € a -0,48 €) | 38 |
+| Cruce 5/20 | -2,95 € | 33 % | +1,58 € | -2,16 € | 64 % | -3,33 € (-5,13 € a -1,68 €) | 62 |
 | Momentum | -1,86 € | 38 % | +1,48 € | -0,96 € | 82 % | -2,87 € (-4,76 € a -1,17 €) | 51 |
-| Rebote | -3,09 € | 19 % | +1,94 € | -2,65 € | 3 % | -1,42 € (-2,83 € a -0,17 €) | 25 |
-| Cruce 10/30 + filtro | -0,57 € | 18 % | +1,96 € | -0,15 € | 71 % | -1,05 € (-2,41 € a +0,20 €) | 15 |
+| Rebote | -3,09 € | 19 % | +1,93 € | -2,65 € | 3 % | -1,42 € (-2,83 € a -0,17 €) | 25 |
+| Cruce 10/30 + filtro | -0,56 € | 18 % | +1,95 € | -0,15 € | 71 % | -1,05 € (-2,41 € a +0,20 €) | 15 |
 | Cruce 3/8 rapido | -0,55 € | 10 % | +2,13 € | -0,30 € | 94 % | -1,45 € (-2,51 € a -0,52 €) | 28 |
-| Rebote rapido | -3,04 € | 8 % | +2,18 € | -2,84 € | 13 % | -2,40 € (-3,31 € a -1,54 €) | 53 |
-| Tendencia H1 (diaria) | +0,00 € | 0 % | +2,38 € | +0,00 € | — | — | 0 |
+| Rebote rapido | -3,04 € | 8 % | +2,17 € | -2,84 € | 13 % | -2,40 € (-3,30 € a -1,54 €) | 53 |
+| Tendencia H1 (diaria) | +0,00 € | 0 % | +2,37 € | +0,00 € | — | — | 0 |
 
 Cómo leerlo:
 - **Efecto de estar fuera**: lo que se ahorra (o se pierde) por no estar invertido todo el tiempo. En un mercado que cae es positivo aunque la señal no sirva.
