@@ -13,10 +13,12 @@ def main():
     parser.add_argument("--db")
     parser.add_argument("--exchange",choices=["kraken","bitvavo"],default="kraken")
     parser.add_argument("--public-context",action="store_true")
-    parser.add_argument("--alerts",default=str(HOME/"alerts.json"))
+    parser.add_argument("--alerts",help="Ruta JSON (por defecto alerts-<exchange>.json)")
     parser.add_argument("--stop-file",default=str(HOME/"STOP"))
-    parser.add_argument("--dashboard",default=str(HOME/"panel.html"))
+    parser.add_argument("--dashboard",help="Ruta HTML (por defecto panel-<exchange>.html)")
     args=parser.parse_args()
+    if args.alerts is None: args.alerts=str(HOME/f"alerts-{args.exchange}.json")
+    if args.dashboard is None: args.dashboard=str(HOME/f"panel-{args.exchange}.html")
     for k in ("dashboard","alerts","stop_file","db"):
         if getattr(args,k): setattr(args,k,str(Path(getattr(args,k)).resolve()))
     if args.interval<300:

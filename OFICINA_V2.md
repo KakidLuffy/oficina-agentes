@@ -19,7 +19,7 @@ En el ordenador, para observar el mercado actual **sin comprar ni vender**:
 python -m oficina_v2 --mode shadow --dashboard oficina_v2/panel.html
 ```
 
-Shadow consulta solo endpoints públicos GET de Kraken (velas cerradas, profundidad y mínimos). Se ejecuta una ronda por llamada; no necesita credenciales. Si falla una API o hay cotizaciones/velas inválidas, registra el rechazo y no opera. No reconstruye operaciones atrasadas. El supervisor local opcional puede observar por hora y avisar de fallos: `python -m oficina_v2.watch`. Se detiene con Ctrl+C o con STOP. No instala tareas ni servicios y no usa GitHub Actions para ejecutar agentes 2.0.
+Shadow consulta solo endpoints públicos GET de Kraken (velas cerradas, profundidad y mínimos). Se ejecuta una ronda por llamada; no necesita credenciales. Si falla una API o hay cotizaciones/velas inválidas, registra el rechazo y no opera. No reconstruye operaciones atrasadas. El supervisor local opcional puede observar por hora y avisar de fallos: `python -m oficina_v2.watch`. Se detiene con Ctrl+C o con STOP. No instala tareas ni servicios y no usa GitHub Actions para ejecutar agentes 2.0. Por defecto, cada supervisor escribe en su propio `oficina_v2/panel-kraken.html` o `panel-bitvavo.html` y `alerts-kraken.json` o `alerts-bitvavo.json`. Las rutas explícitas `--dashboard` y `--alerts` siguen teniendo prioridad; no compartirlas entre procesos. El STOP por defecto sigue siendo común a ambos, salvo `--stop-file` explícito. No cambia la ubicación de los paneles generados mediante el comando directo.
 
 Para ver el hash de configuración:
 ```bash
