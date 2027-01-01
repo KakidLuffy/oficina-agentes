@@ -1,0 +1,6 @@
+__pycache__/
+*.sqlite*
+*.html
+STOP
+approval.json
+context.json
