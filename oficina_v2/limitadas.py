@@ -84,6 +84,7 @@ class LibroLimitadas:
           status TEXT, reason TEXT);
         CREATE TABLE IF NOT EXISTS ejecuciones (orden TEXT, bar INTEGER, pair TEXT, side TEXT, qty TEXT, price TEXT,
           fee TEXT, realized TEXT, PRIMARY KEY (orden, bar));
+        CREATE TABLE IF NOT EXISTS cortes (orden TEXT PRIMARY KEY);
         CREATE TABLE IF NOT EXISTS imputadas (pair TEXT, bar INTEGER, PRIMARY KEY (pair, bar));
         """)
         config = f"{dec(capital)}|{self.fee}|{self.part}|{max_age}|{modelo}"
@@ -231,7 +232,9 @@ class LibroLimitadas:
         corte = int(now // HORA) * HORA
         if corte <= o["siguiente"]:
             self.db.execute("UPDATE ordenes SET status='CANCELLED', reason=? WHERE id=?", (o["reason"] or motivo, o["id"]))
-        elif corte < o["expires"]:
+            return
+        self.db.execute("INSERT OR IGNORE INTO cortes VALUES (?)", (o["id"],))   # quedan barras por conciliar
+        if corte < o["expires"]:
             self.db.execute("UPDATE ordenes SET expires=?, reason=? WHERE id=?", (corte, motivo, o["id"]))
         # Si ya había caducado, la cancelación llega tarde: se concilia como caducada.
 
@@ -285,7 +288,8 @@ class LibroLimitadas:
         return {"efectivo": str(self.efectivo()), "disponible": str(self.disponible()), "stop": self._get("stop"),
                 "supuestos": {"comision": str(self.fee), "comision_verificada": False, "participacion": str(self.part),
                               "modelo": self.modelo},
-                "sin_conciliar": [o["id"] for o in self._vivas() if o["reason"] or self._get("stop")],
+                "sin_conciliar": [o["id"] for o in self._vivas() if self._get("stop")
+                                  or self.db.execute("SELECT 1 FROM cortes WHERE orden=?", (o["id"],)).fetchone()],
                 "barras_imputadas": [dict(f) for f in self.db.execute("SELECT * FROM imputadas ORDER BY bar, pair")],
                 "posiciones": {p: str(q) for p, (q, _) in self.posiciones().items()},
                 "comisiones": str(sum((dec(f["fee"]) for f in fills), D(0))),

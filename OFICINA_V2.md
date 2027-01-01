@@ -76,7 +76,7 @@ El flujo `v2_validacion.yml` hace esa misma comprobación en GitHub en cada PR q
 - `python -m oficina_v2.demo_limitadas`: demo con precios inventados que compara los dos modelos de volumen. No mide rentabilidad.
 - `no_vendibles` avisa de las posiciones que una ejecución parcial deja por debajo del mínimo del exchange.
 
-Límites: con velas de 1 h no se conoce el orden de los precios dentro de la hora ni la cola del libro; la hora incompleta en que se coloca o cancela no se simula; el reparto uniforme del volumen es un supuesto; la comisión maker es un parámetro sin verificar (las API públicas no la dan).
+Límites: con velas de 1 h no se conoce el orden de los precios dentro de la hora ni la cola del libro; la hora incompleta en que se coloca o cancela no se simula; el reparto uniforme del volumen es un supuesto, así que `rango` es más prudente que `total` pero **no** es una cota inferior de lo que se ejecutaría de verdad; las barras imputadas no son datos reales y no sirven para inferencia; la comisión maker es un parámetro sin verificar (las API públicas no la dan).
 
 ### Investigación offline
 

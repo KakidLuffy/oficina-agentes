@@ -230,8 +230,9 @@ class TestAuditoria(Base):
     def test_cancelar_despues_de_caducar_sigue_siendo_caducada(self):
         self.poner(horas=1)
         self.l.cancelar("a", "tarde", T0 + 3 * H)
+        self.assertEqual(self.l.informe()["sin_conciliar"], ["a"])   # aún falta procesar su barra
         self.l.procesar(P, [barra(0, low=99)], R, T0 + 3 * H)
-        self.assertEqual(self.orden()["status"], "EXPIRED")
+        self.assertEqual((self.orden()["status"], self.l.informe()["sin_conciliar"]), ("EXPIRED", []))
 
     def test_precio_fuera_del_escalon_o_escalon_desconocido_se_rechaza(self):
         with self.assertRaisesRegex(Rejected, "escalón"):
