@@ -11,7 +11,7 @@ python -m unittest discover -p "test_*.py" -q
 python -m oficina_v2 --mode demo --dashboard oficina_v2/panel.html
 ```
 
-La demo usa precios **inventados**, crea su propia base SQLite local, muestra el libro contable y genera el panel HTML. Abre `oficina_v2/panel.html` en el navegador. Es una página local, no la web publicada. Cada modo tiene una base diferente; la demo no se convierte en paper.
+El modo predeterminado es **shadow** (solo lectura de datos públicos). Es necesario pedir `--mode demo` expresamente para usar precios inventados. La demo usa precios **inventados**, crea su propia base SQLite local, muestra el libro contable y genera el panel HTML. Abre `oficina_v2/panel.html` en el navegador. Es una página local, no la web publicada. Cada modo tiene una base diferente; la demo no se convierte en paper.
 
 En el ordenador, para observar el mercado actual **sin comprar ni vender**:
 
@@ -133,3 +133,7 @@ Fuentes públicas documentadas:
 - https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html
 - https://bitcoincore.org/en/rss/
 - https://mempool.space/docs/api/rest
+
+### Panel para principiantes (T5)
+
+El panel de solo lectura distingue shadow y demo, indica el exchange, las cotizaciones BTC/ETH (precio medio entre mejor compra y venta) recibidas y su fecha y caducidad; si no recibe datos válidos muestra «Sin datos». No hace peticiones desde el navegador, no carga scripts externos ni se actualiza en directo: ejecutar otra ronda shadow o el supervisor y volver a cargar el archivo. Las fichas corresponden a módulos existentes, no a agentes activos. Observar no entrena el sistema. Las rutas por exchange y el bloqueo de paper no cambian.

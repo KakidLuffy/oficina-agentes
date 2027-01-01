@@ -30,7 +30,7 @@ def demo_data(now, bearish=False):
 
 def main():
     parser=argparse.ArgumentParser(description="Laboratorio 2.0 aislado: exclusivamente dinero ficticio")
-    parser.add_argument("--mode",choices=["demo","shadow","paper"],default="demo")
+    parser.add_argument("--mode",choices=["demo","shadow","paper"],default="shadow")
     parser.add_argument("--exchange",choices=["kraken","bitvavo"],default="kraken",help="Fuente pública de precios y libro (solo lectura)")
     parser.add_argument("--db",type=Path)
     parser.add_argument("--dashboard",type=Path)
@@ -53,8 +53,13 @@ def main():
     engine=Engine(path,c,args.mode,exchange="demo" if args.mode=="demo" else args.exchange)
     if args.stop_file.exists():
         engine.stop(EMERGENCIA + " (persistente)")
-    def publish(valid):
+    def publish(valid, quotes=None):
         report=engine.report()
+        observed=time.time()
+        report["market_quotes"]={}
+        for pair,q in (quotes or {}).items():
+            if pair==q.pair and q.valid(observed,c.max_age):
+                report["market_quotes"][pair]={"price":str(q.mark),"observed":q.observed,"max_age":c.max_age}
         report["context"]=collect() if args.public_context else None
         report["alerts"]=alerts(report,time.time(),valid=valid)
         if args.alerts:
@@ -79,7 +84,7 @@ def main():
             raise SystemExit(2)
         now=time.time()
     valid=engine.step(candles,quotes,rules,now,emergency=args.stop_file.exists())
-    report=publish(valid)
+    report=publish(valid,quotes)
     if not valid:
         raise SystemExit(2)
     if args.ollama:
