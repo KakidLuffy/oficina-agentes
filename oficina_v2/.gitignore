@@ -5,3 +5,5 @@ STOP
 approval.json
 context.json
 alerts.json
+alerts-kraken.json
+alerts-bitvavo.json
