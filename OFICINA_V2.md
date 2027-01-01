@@ -116,7 +116,7 @@ Estas limitaciones se declaran explícitamente; ninguna prueba sintética demues
 ## Cierre de auditoría de ChatGPT (1-ene-2027)
 
 - El resultado multiactivo ya registrado en `OFICINA_V2_RESULTADO_MULTIACTIVO.md` permanece intacto. Su placebo por bloques era sesgado por mayor rotación; no se repite el holdout. La revisión futura **diagnóstica** conserva la exposición y el número de órdenes lineales, muestrea desplazamientos circulares sin reemplazo, y cuenta empates en contra de la hipótesis. No garantiza independencia ni estacionariedad. El comando multiactivo antiguo queda bloqueado para evitar reevaluar los datos reservados.
-- `--public-context` consulta fuentes públicas GET fijas (BCE: noticias y EUR/USD; Bitcoin.org: releases de Bitcoin Core; mempool.space: estimaciones de comisiones de red). No requiere claves; límites de tamaño/tiempo, sin redirecciones, fuente y fecha, datos antiguos marcados y errores por fuente. Son contexto **informativo**, no indicadores de compra. No se consultan automáticamente salvo opción explícita.
+- `--public-context` consulta fuentes públicas GET fijas (BCE: noticias y EUR/USD; repositorio oficial bitcoin/bitcoin: releases públicas de Bitcoin Core; mempool.space: estimaciones de comisiones de red). No requiere claves; límites de tamaño/tiempo, sin redirecciones, fuente y fecha, datos antiguos marcados y errores por fuente. Son contexto **informativo**, no indicadores de compra. No se consultan automáticamente salvo opción explícita.
 - Panel: curvas con tiempo real del eje x para referencias virtuales sincronizadas, posiciones y mínimos estimados, aviso de datos caducados y ventas rechazadas. Las referencias shadow también son ficticias. Valor de posición al precio medio; mínimo estimado al bid, no garantía de ejecución.
 - `--alerts RUTA` escribe un JSON local de alertas; `watch.py --exchange bitvavo --public-context` supervisa shadow con rutas absolutas y mercado separado. No envía notificaciones externas.
 - Identidad del exchange guardada en SQLite; para una base antigua sin identidad verificada, iniciar una base nueva (no se modifica la vieja).
@@ -127,5 +127,5 @@ Estas limitaciones se declaran explícitamente; ninguna prueba sintética demues
 Fuentes públicas documentadas:
 - https://www.ecb.europa.eu/home/html/rss.en.html
 - https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html
-- https://bitcoin.org/en/bitcoin-core/index
+- https://github.com/bitcoin/bitcoin/releases
 - https://mempool.space/docs/api/rest

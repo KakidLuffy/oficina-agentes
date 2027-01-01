@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from xml.etree import ElementTree as ET
 
 ECB_NEWS="https://www.ecb.europa.eu/rss/press.html"
-BTC_NEWS="https://bitcoin.org/en/rss/releases.rss"
+BTC_NEWS="https://api.github.com/repos/bitcoin/bitcoin/releases?per_page=5"
 ECB_FX="https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml"
 MEMPOOL="https://mempool.space/api/v1/fees/recommended"
 ALLOWED={ECB_NEWS,BTC_NEWS,ECB_FX,MEMPOOL}
@@ -22,7 +22,7 @@ class NoRedirect(HTTPRedirectHandler):
 def download(url):
     if url not in ALLOWED:
         raise ValueError("Fuente no autorizada")
-    req=Request(url,headers={"User-Agent":"OficinaAgentes/2.0 (contexto informativo)","Accept":"application/xml, application/rss+xml, application/json, text/xml"})
+    req=Request(url,headers={"User-Agent":"OficinaAgentes/2.0 (contexto informativo)","Accept":"application/vnd.github+json" if url==BTC_NEWS else "application/xml, application/rss+xml, application/json, text/xml"})
     with build_opener(NoRedirect()).open(req,timeout=10) as r:
         raw=r.read(MAX_BYTES+1)
     if len(raw)>MAX_BYTES:
@@ -56,6 +56,27 @@ def news(raw,source,now):
         raise ValueError("Sin noticias fechadas")
     return sorted(out,key=lambda r:r["timestamp"],reverse=True)[:5]
 
+def releases(raw,source,now):
+    items=json.loads(raw)
+    if not isinstance(items,list):
+        raise ValueError("Formato de releases inválido")
+    out=[]
+    for item in items[:10]:
+        if item.get("draft") or item.get("prerelease"):
+            continue
+        name=item.get("name")
+        try:
+            stamp=datetime.fromisoformat(item["published_at"].replace("Z","+00:00"))
+            if not stamp.tzinfo or stamp>now or not isinstance(name,str) or not name.strip():
+                continue
+        except (ValueError,TypeError,KeyError,AttributeError):
+            continue
+        out.append(row("news",source,now,stamp,name,now-stamp>timedelta(days=14)))
+    if not out:
+        raise ValueError("Sin releases fechadas")
+    return sorted(out,key=lambda r:r["timestamp"],reverse=True)[:5]
+
+
 def fx(raw,source,now):
     # ECB XML publica el día de referencia, no la hora exacta.
     for node in xml(raw).iter():
@@ -85,7 +106,7 @@ def fees(raw,source,now):
 def collect(fetch=download,now=None):
     """Una fuente caída no impide otras. No reutiliza respuestas caducadas."""
     now=now or datetime.now(timezone.utc)
-    sources=[(ECB_NEWS,news),(BTC_NEWS,news),(ECB_FX,fx),(MEMPOOL,fees)]
+    sources=[(ECB_NEWS,news),(BTC_NEWS,releases),(ECB_FX,fx),(MEMPOOL,fees)]
     def one(spec):
         url,parse=spec
         try:
