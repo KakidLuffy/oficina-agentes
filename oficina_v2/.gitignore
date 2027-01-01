@@ -1,6 +1,8 @@
 __pycache__/
 *.sqlite*
 *.html
+!web/index.html
+!web/plantilla.html
 STOP
 approval.json
 context.json

@@ -137,3 +137,14 @@ Fuentes públicas documentadas:
 ### Panel para principiantes (T5)
 
 El panel de solo lectura distingue shadow y demo, indica el exchange, las cotizaciones BTC/ETH (precio medio entre mejor compra y venta) recibidas y su fecha y caducidad; si no recibe datos válidos muestra «Sin datos». No hace peticiones desde el navegador ni lleva scripts: se recarga sola cada 60 s y enseña la última ronda. Para que haya rondas nuevas, dejar en marcha `python -m oficina_v2.watch --interval 300` (una cada 5 min). Para precios en directo está la web (`oficina_v2/web/index.html`). Las fichas corresponden a módulos existentes, no a agentes activos. Observar no entrena el sistema. Las rutas por exchange y el bloqueo de paper no cambian.
+
+### Web con precios en directo (T7)
+
+`oficina_v2/web/index.html` es un único archivo autónomo, separado de la web de la oficina original. Muestra BTC y ETH de Kraken y Bitvavo desde sus WebSocket públicos, se actualiza sola y se adapta al móvil.
+
+- Solo lectura: no pide claves, no guarda nada y no envía órdenes. La política CSP solo permite su propio código y conectar con `ws.kraken.com` y `ws.bitvavo.com`.
+- Un precio sin confirmar en 30 s (la misma vigencia que usa el motor) se retira y se ve «Sin datos». Reconecta sola.
+- No muestra el estado del observador local (rondas, señales): eso está en el panel del PC.
+- Los límites de riesgo salen de `Config`. Tras cambiar `plantilla.html`, `estilo.css`, `vivo.js` o `Config`: `python -m oficina_v2.web.construir` (una prueba falla si se olvida).
+- `v2_validacion.yml` la abre en Chrome a 360 px y exige precios reales de los dos exchanges, comparados con la API REST. Las capturas quedan en el artefacto.
+- Publicarla es decisión de Ismael: GitHub Pages de este repositorio ya lo usa la oficina original.
