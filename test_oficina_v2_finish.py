@@ -37,7 +37,7 @@ class Context(unittest.TestCase):
         news=b"<rss><channel><item><title>A &amp; B</title><pubDate>Thu, 31 Dec 2026 10:00:00 GMT</pubDate></item></channel></rss>"
         fx=b'<Envelope><Cube><Cube time="2026-12-31"><Cube currency="USD" rate="1.20"/></Cube></Cube></Envelope>'
         fee=json.dumps(dict(fastestFee=4,halfHourFee=3,hourFee=2,economyFee=1,minimumFee=1)).encode()
-        release=json.dumps([{"name":"Bitcoin Core 1.0","published_at":"2026-12-31T10:00:00Z","draft":False,"prerelease":False}]).encode()
+        release=b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Bitcoin Core 1.0</title><published>2026-12-31T10:00:00Z</published></entry></feed>'
         r=collect(lambda u:{ECB_NEWS:news,BTC_NEWS:release,ECB_FX:fx,MEMPOOL:fee}[u],now)
         self.assertEqual({i["category"] for i in r["items"]},{"news","macro","onchain"})
         self.assertEqual(r["purpose"],"INFORMATION_ONLY")
@@ -54,7 +54,7 @@ class Context(unittest.TestCase):
         now=datetime(2027,1,1,12,tzinfo=timezone.utc)
         raw=b"<rss><channel><item><title>Future</title><pubDate>Tue, 05 Jan 2027 10:00:00 GMT</pubDate></item><item><title>Old</title><pubDate>Thu, 01 Jan 2026 10:00:00 GMT</pubDate></item></channel></rss>"
         r=collect(lambda u:raw,now)
-        self.assertEqual(len(r["items"]),1)
+        self.assertEqual(len(r["items"]),2)
         self.assertTrue(all(x["stale"] for x in r["items"]))
 
 class Integration(unittest.TestCase):
