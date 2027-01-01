@@ -95,11 +95,12 @@ class Engine:
         self.put("halt", reason)
         self.put("halt_kind", kind)
 
-    def check_drawdown(self, quotes):
-        """Freno por caída máxima. Se repite tras cada orden: sus costes también pueden cruzar el límite."""
-        # No sobrescribe un bloqueo anterior (p. ej. el STOP de emergencia).
-        if not self.get("halt") and self.equity(quotes) <= dec(self.get("peak")) * (1-dec(self.c.max_drawdown)):
+    def check_drawdown(self, eq):
+        """Pone el freno si se alcanza la caída máxima. No sobrescribe un bloqueo anterior (p. ej. el STOP)."""
+        hit = eq <= dec(self.get("peak")) * (1-dec(self.c.max_drawdown))
+        if hit and not self.get("halt"):
             self.block(ENTRADAS,CAIDA)
+        return hit
 
     def halt_kind(self):
         """Bases anteriores sin tipo: solo el freno por caída conocido deja vender; lo demás cuenta como STOP."""
@@ -147,7 +148,7 @@ class Engine:
                 last = self.db.execute("SELECT equity FROM equity ORDER BY ts DESC LIMIT 1").fetchone()
                 self.put("daily",day)
                 self.put("daily_equity",last[0] if last else eq)
-            self.check_drawdown(quotes)
+            self.check_drawdown(eq)
             day_block = eq <= dec(self.get("daily_equity"))*(1-dec(c.max_daily_loss))
             signals = {p:analyse(cs) for p,cs in candles.items()}
             for p in sorted(signals, key=lambda p: (signals[p]["side"]!="SELL", p)):
@@ -169,6 +170,9 @@ class Engine:
                         # Solo el STOP lo bloquea todo (revisión humana).
                         raise Rejected(halt)
                     elif side == "BUY" and not qty:
+                        # Los costes de una orden anterior de esta misma ronda pueden haber cruzado el límite.
+                        if self.check_drawdown(self.equity(quotes)):
+                            raise Rejected(CAIDA)
                         if day_block or self.equity(quotes)<=dec(self.get("daily_equity"))*(1-dec(c.max_daily_loss)):
                             raise Rejected("límite diario")
                         cash, eq = dec(self.get("cash")),self.equity(quotes)
@@ -184,7 +188,6 @@ class Engine:
                         self.put("cash",cash-fill.cost)
                         self.db.execute("INSERT INTO positions VALUES (?,?,?)",(p,str(fill.quantity),str(fill.cost)))
                         self.order(key,now,p,side,fill,D(0))
-                        self.check_drawdown(quotes)
                         status = "FILLED"
                     elif side == "SELL" and qty:
                         fill = simulate(quotes[p],rules[p],side,qty,dec(c.fee),dec(c.max_impact),now,c.max_age)
@@ -193,7 +196,6 @@ class Engine:
                         self.put("cash",dec(self.get("cash"))+fill.proceeds)
                         self.db.execute("DELETE FROM positions WHERE pair=?",(p,))
                         self.order(key,now,p,side,fill,fill.proceeds-basis)
-                        self.check_drawdown(quotes)
                         status = "FILLED"
                 except (Rejected, KeyError) as exc:
                     status,reason = "REJECTED",str(exc)
@@ -202,6 +204,7 @@ class Engine:
             if set(candles) == set(quotes) == set(rules) and len(quotes)==2:
                 self.benchmarks(quotes,rules,now)
             self.put("peak",max(eq,dec(self.get("peak"))))
+            self.check_drawdown(eq)
             self.db.execute("INSERT OR REPLACE INTO equity VALUES (?,?,?,?)",
                             (now,self.get("cash"),str(eq),str(self.exposure(quotes))))
             if dec(self.get("cash")) < 0:

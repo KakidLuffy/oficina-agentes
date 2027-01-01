@@ -40,7 +40,7 @@ El modo paper está **bloqueado en CLI y motor**, incluso después del 9-feb, po
 
 ### Interruptor de emergencia
 
-Frenos: la caída máxima y la pérdida diaria **bloquean compras pero permiten las ventas** que mande la señal (reducir riesgo). Solo el STOP lo bloquea todo, sea cual sea su motivo. Son dos estados distintos y persistentes (`halt_kind`: `ENTRADAS` o `STOP`); en una base anterior sin ese campo, cualquier motivo desconocido cuenta como STOP.
+Frenos: la caída máxima y la pérdida diaria **bloquean compras pero permiten las ventas** que mande la señal (reducir riesgo). Solo el STOP lo bloquea todo, sea cual sea su motivo. La caída máxima se comprueba antes de cada compra, no solo al empezar la ronda. Ningún freno garantiza una pérdida máxima: un salto de precio puede superarlo. Son dos estados distintos y persistentes (`halt_kind`: `ENTRADAS` o `STOP`); en una base anterior sin ese campo, cualquier motivo desconocido cuenta como STOP.
 
 **Qué queda expuesto con el freno puesto.** El freno no liquida por su cuenta. La posición sigue abierta, y puede seguir perdiendo, si:
 - la señal no manda vender (sigue en HOLD o BUY);

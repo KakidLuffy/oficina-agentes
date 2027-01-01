@@ -209,6 +209,38 @@ class RiesgoAdverso(unittest.TestCase):
             finally:
                 e.db.close()
 
+    def ronda_demo(self, **estado):
+        """Una ronda con señal de compra en los dos pares y el estado previo indicado."""
+        with tempfile.TemporaryDirectory() as td:
+            e = Engine(Path(td) / "r.sqlite", Config(), "demo", exchange="demo")
+            try:
+                with e.db:
+                    for k, v in estado.items():
+                        e.put(k, v)
+                self.assertTrue(e.step(*demo_data(AHORA), AHORA))
+                return e.report()
+            finally:
+                e.db.close()
+
+    def test_el_coste_de_una_compra_cruza_la_caida_maxima_y_la_segunda_no_entra(self):
+        """Umbral 89,98 €: con 90 € entra la primera compra, sus costes dejan 89,91 € y antes también entraba la segunda."""
+        r = self.ronda_demo(peak="102.25")
+        self.assertEqual(r["orders"], 1)
+        self.assertEqual(r["halt_kind"], "ENTRADAS")
+
+    def test_el_coste_de_una_compra_cruza_el_limite_diario_y_la_segunda_no_entra(self):
+        r = self.ronda_demo(daily=str(AHORA // 86400), daily_equity="93.73")
+        self.assertEqual(r["orders"], 1)
+
+    def test_la_ultima_compra_cruza_la_caida_maxima_y_el_freno_queda_puesto(self):
+        r = self.ronda_demo(peak="102.15")          # umbral 89,892: se cruza con la segunda
+        self.assertEqual((r["orders"], r["halt_kind"]), (2, "ENTRADAS"))
+
+    def test_stop_impide_comprar_aunque_haya_senal(self):
+        self.assertEqual(self.ronda_demo()["orders"], 2)
+        r = self.ronda_demo(halt="manual", halt_kind="STOP")
+        self.assertEqual((r["orders"], r["halt"]), (0, "manual"))
+
 
 if __name__ == "__main__":
     unittest.main()
