@@ -95,7 +95,9 @@ def research(bars, seed=20261231, trials=200):
     stressed=score(test_bars,test_weights,fee=D(".016"),slip=D(".003"))
     # Diagnóstico, nunca promoción automática.
     return {"hypothesis":"regime-consensus-v1","training":train,"holdout":test,"cash":cash,"hold_25pct":hold,
-            "hold_matched_weight":matched,"weekly_dca":dca(test_bars),"stress_costs":stressed,"placebo_percentile":percentile,"trials":len(scores),"requested_trials":trials,"placebo_method":"circular_equal_orders_v2",
+            "hold_matched_weight":matched,"weekly_dca":dca(test_bars),"stress_costs":stressed,"placebo_percentile":percentile,"trials":len(scores),
+            # Menor p alcanzable. Si el tramo empieza fuera y acaba con posición, solo valen los cortes tras una salida: pocos controles.
+            "placebo_min_p":1/(len(scores)+1),"requested_trials":trials,"placebo_method":"circular_equal_orders_v2",
             "seed":seed,"holdout_from":test_bars[0].opened,"holdout_to":test_bars[-1].opened,
             "data_sha256":fingerprint,
             "status":"RESEARCH_ONLY","limitations":"Una moneda por archivo; aproximación con precios de apertura, no libro histórico ni mínimos históricos. El control circular no garantiza independencia ni estacionariedad. No reevalúa ni rescata la hipótesis descartada; no es validación fuera de muestra si se repite ajustando reglas."}

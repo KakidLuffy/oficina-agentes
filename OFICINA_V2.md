@@ -82,7 +82,7 @@ Proporcionar CSV horario consecutivo con columnas `timestamp,open,close` (timest
 python -m oficina_v2 --research camino/a/btc_horario.csv
 ```
 
-El resultado es exploratorio. No hay prueba definitiva de significación: los bloques permutados controlan parte de la dependencia, pero no todos los sesgos. El laboratorio no tiene libros de órdenes históricos ni mínimos del pasado, usa supuestos de costes, prueba una moneda por archivo, no usa órdenes reales y no puede autorizar capital. No reutilizar el holdout para enseñar al algoritmo. Para un nuevo experimento: registrar hipótesis antes de mirar resultados, usar datos reservados nuevos y un identificador distinto.
+El resultado es exploratorio. No hay prueba definitiva de significación: el placebo circular controla la exposición y el número de órdenes, pero no todos los sesgos. Mirar `placebo_min_p`: es el p más bajo alcanzable con los controles disponibles. Si el tramo reservado empieza sin posición y acaba con una abierta, quedan muy pocos (uno menos que el número de entradas) y, tras corregir por Holm, puede ser imposible superar el azar. El laboratorio no tiene libros de órdenes históricos ni mínimos del pasado, usa supuestos de costes, prueba una moneda por archivo, no usa órdenes reales y no puede autorizar capital. No reutilizar el holdout para enseñar al algoritmo. Para un nuevo experimento: registrar hipótesis antes de mirar resultados, usar datos reservados nuevos y un identificador distinto.
 
 ### Ollama (opcional)
 
@@ -99,7 +99,7 @@ El modelo se llama únicamente en localhost y genera texto, no acciones. Si no e
 ]
 ```
 
-Son datos ilustrativos; reemplazarlos por observaciones reales verificadas. No se han conectado todavía feeds automáticos ni verificado fuentes. El texto y el contexto jamás cambian las decisiones del motor.
+Son datos ilustrativos; reemplazarlos por observaciones reales verificadas. Para fuentes públicas automáticas, ver `--public-context`. El texto y el contexto jamás cambian las decisiones del motor.
 
 ## Próximos pasos sujetos a aprobación
 

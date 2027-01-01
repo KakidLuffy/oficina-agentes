@@ -30,6 +30,8 @@ def download(url):
     return raw
 
 def xml(raw):
+    if b"\x00" in raw:
+        raise ValueError("Solo XML compatible con ASCII")  # en UTF-16 no se vería el DTD
     if b"<!DOCTYPE" in raw.upper() or b"<!ENTITY" in raw.upper():
         raise ValueError("DTD/entidades no permitidas")
     return ET.fromstring(raw)

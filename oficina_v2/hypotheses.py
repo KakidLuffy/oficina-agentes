@@ -8,6 +8,10 @@ import sqlite3
 import hashlib
 from datetime import datetime, timezone
 
+def normal(ident):
+    """Compara identificadores sin mayúsculas, espacios ni separadores."""
+    return "".join(c for c in ident.casefold() if c.isalnum())
+
 def register(path,spec,now=None):
     now=now or datetime.now(timezone.utc)
     if now.tzinfo is None:
@@ -16,7 +20,7 @@ def register(path,spec,now=None):
     required=("id","question","rules","metrics","benchmark","data_source","holdout_start","holdout_end","approved_by")
     if any(not isinstance(spec.get(k),str) or not spec[k].strip() for k in required):
         raise ValueError("Prerregistro incompleto")
-    if spec["id"]=="regime-consensus-v1":
+    if normal(spec["id"])==normal("regime-consensus-v1"):
         raise ValueError("Hipótesis descartada; no se registra otra vez")
     if spec.get("short_term_technical") is not False:
         raise ValueError("§9: el registro no admite compraventa técnica de corto plazo")
@@ -32,6 +36,8 @@ def register(path,spec,now=None):
             (id TEXT PRIMARY KEY, digest TEXT UNIQUE, registered TEXT, quarter TEXT,
              start REAL, end REAL, spec TEXT)""")
         db.execute("BEGIN IMMEDIATE")
+        if normal(spec["id"]) in {normal(r[0]) for r in db.execute("SELECT id FROM hypotheses")}:
+            raise ValueError("Identificador ya registrado")
         if db.execute("SELECT COUNT(*) FROM hypotheses WHERE quarter=?",(quarter,)).fetchone()[0]>=3:
             raise ValueError("Presupuesto provisional de 3 registros por trimestre agotado")
         if db.execute("SELECT 1 FROM hypotheses WHERE start<? AND end>?",(end.timestamp(),start.timestamp())).fetchone():
