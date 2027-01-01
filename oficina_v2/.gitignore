@@ -4,3 +4,4 @@ __pycache__/
 STOP
 approval.json
 context.json
+alerts.json

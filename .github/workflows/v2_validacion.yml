@@ -29,10 +29,21 @@ jobs:
       - name: Ronda shadow real en Kraken y Bitvavo
         run: python -m oficina_v2.comprobar_vivo --salida comprobacion_vivo.json
 
+      - name: Contexto público (solo lectura; fallos visibles en artefacto)
+        continue-on-error: true
+        run: |
+          set +e
+          python -m oficina_v2.public_context > contexto_publico.json
+          result=$?
+          python -c 'import json; d=json.load(open("contexto_publico.json")); print(json.dumps(d["sources"],indent=2))'
+          exit "$result"
+
       - name: Guardar el resultado como artefacto
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: comprobacion-vivo
-          path: comprobacion_vivo.json
+          path: |
+            comprobacion_vivo.json
+            contexto_publico.json
           if-no-files-found: ignore

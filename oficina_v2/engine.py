@@ -37,11 +37,14 @@ class Config:
 
 
 class Engine:
-    def __init__(self, path, config, mode):
+    def __init__(self, path, config, mode, exchange=None):
         self.c = config.validate()
-        if mode not in ("demo", "shadow", "paper"):
+        if mode=="paper":
+            raise ValueError("Paper bloqueado: la hipótesis técnica está descartada")
+        if mode not in ("demo", "shadow"):
             raise ValueError("Modo inválido")
         self.mode = mode
+        self.exchange = exchange
         self.db = sqlite3.connect(path, timeout=15)
         self.db.row_factory = sqlite3.Row
         self.db.executescript("""
@@ -53,16 +56,19 @@ class Engine:
           qty TEXT, gross TEXT, fee TEXT, mark TEXT, realized TEXT);
         CREATE TABLE IF NOT EXISTS equity (ts REAL PRIMARY KEY, cash TEXT, equity TEXT, exposure TEXT);
         CREATE TABLE IF NOT EXISTS benchmarks (name TEXT PRIMARY KEY, cash TEXT, units TEXT, start REAL, step INTEGER);
+        CREATE TABLE IF NOT EXISTS marks (pair TEXT PRIMARY KEY, ts REAL, mark TEXT, bid TEXT, min_qty TEXT, min_cost TEXT);
         CREATE TABLE IF NOT EXISTS benchmark_history (ts REAL, name TEXT, equity TEXT, PRIMARY KEY(ts,name));
         """)
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
             if self.get("mode") is None:
                 for k,v in {"mode":mode, "config":config.digest(), "cash":config.capital,
-                            "peak":config.capital, "halt":"", "daily":"", "daily_equity":config.capital}.items():
+                            "exchange":exchange or "", "peak":config.capital, "halt":"", "daily":"", "daily_equity":config.capital}.items():
                     self.put(k,v)
             elif self.get("mode") != mode or self.get("config") != config.digest():
                 raise ValueError("No se puede mezclar modo o configuración; usa una base nueva")
+            elif exchange is not None and self.get("exchange") != exchange:
+                raise ValueError("Mercado distinto o base antigua sin identidad; usa una base nueva")
 
     def get(self, k):
         row = self.db.execute("SELECT value FROM state WHERE key=?", (k,)).fetchone()
@@ -122,6 +128,11 @@ class Engine:
                 self.db.execute("INSERT OR IGNORE INTO decisions VALUES (?,?,?,?,?,?,?,?)",
                                 ("candle:"+str(now),now,"*",0,"HOLD","REJECTED","velas inválidas","{}"))
                 return False
+            for p in required:
+                r=rules.get(p)
+                self.db.execute("INSERT OR REPLACE INTO marks VALUES (?,?,?,?,?,?)",
+                                (p,now,str(quotes[p].mark),str(quotes[p].bids[0][0]),
+                                 str(r.min_qty) if r else None,str(r.min_cost) if r else None))
             eq = self.equity(quotes)
             peak = max(eq,dec(self.get("peak")))
             self.put("peak",peak)
@@ -154,7 +165,7 @@ class Engine:
                         # Solo el STOP lo bloquea todo (revisión humana).
                         raise Rejected(halt)
                     elif side == "BUY" and not qty:
-                        if day_block:
+                        if day_block or self.equity(quotes)<=dec(self.get("daily_equity"))*(1-dec(c.max_daily_loss)):
                             raise Rejected("límite diario")
                         cash, eq = dec(self.get("cash")),self.equity(quotes)
                         room = min(cash,eq*dec(c.max_asset),eq*dec(c.max_total)-self.exposure(quotes))
@@ -229,7 +240,19 @@ class Engine:
         peak, dd = dec(self.c.capital),D(0)
         for row in rows:
             v=dec(row["equity"]); peak=max(peak,v); dd=max(dd,1-v/peak)
-        return {"mode":self.mode,"capital":self.c.capital,"equity":str(eq),"cash":self.get("cash"),
+        details={}
+        for p,(qty,basis) in self.holdings().items():
+            m=self.db.execute("SELECT * FROM marks WHERE pair=?",(p,)).fetchone()
+            d={"quantity":str(qty),"basis":str(basis),"value":None,"below_minimum":None}
+            if m:
+                d["value"]=str(qty*dec(m["mark"]))
+                d["ts"]=m["ts"]
+                if m["min_cost"] is not None and m["min_qty"] is not None:
+                    d["below_minimum"]=qty<dec(m["min_qty"]) or qty*dec(m["bid"])<dec(m["min_cost"])
+            details[p]=d
+        bench_rows=list(self.db.execute("SELECT * FROM benchmark_history ORDER BY ts DESC LIMIT 1500"))
+        return {"mode":self.mode,"exchange":self.get("exchange") or "sin identificar",
+                "position_details":details,"benchmark_history":[dict(r) for r in reversed(bench_rows)],"capital":self.c.capital,"equity":str(eq),"cash":self.get("cash"),
                 "return_pct":float((eq/dec(self.c.capital)-1)*100),"max_drawdown_pct":float(dd*100),
                 "fees":str(sum((dec(o["fee"]) for o in orders),D(0))),
                 "spread_impact_cost":str(sum((abs(dec(o["gross"])-dec(o["qty"])*dec(o["mark"])) for o in orders),D(0))),
