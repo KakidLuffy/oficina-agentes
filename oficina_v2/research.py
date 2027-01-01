@@ -52,6 +52,28 @@ def dca(bars, fee=D(".008"), slip=D(".001")):
         eq=cash+qty*b.close;peak=max(peak,eq);dd=max(dd,1-eq/peak)
     return {"return_pct":float(eq-100),"drawdown_pct":float(dd*100),"fees":float(fees),"orders":orders}
 
+def rotation_orders(weights):
+    """Número de entradas/salidas del backtest, que empieza sin posición."""
+    return sum(bool(a) != bool(b) for a,b in zip([D(0)]+list(weights),weights))
+
+
+def circular_controls(weights, trials, seed):
+    """Misma serie circular, mismo número de órdenes lineales y exposición.
+    Los desplazamientos no son pruebas independientes; es un diagnóstico.
+    Calcula rotación en O(n) antes de materializar controles, sin duplicar desplazamientos.
+    """
+    if not weights or trials < 1:
+        raise ValueError("Muestra insuficiente")
+    w=list(weights); n=len(w)
+    transitions=sum(bool(w[i]) != bool(w[i-1]) for i in range(n))
+    target=rotation_orders(w)
+    candidates=[i for i in range(1,n)
+                if transitions-(bool(w[i]) != bool(w[i-1]))+bool(w[i])==target]
+    rng=random.Random(seed)
+    for i in rng.sample(candidates,min(trials,len(candidates))):
+        yield w[i:]+w[:i]
+
+
 def research(bars, seed=20261231, trials=200):
     if len(bars)<241 or trials<1:
         raise ValueError("Muestra insuficiente")
@@ -66,17 +88,14 @@ def research(bars, seed=20261231, trials=200):
     cash=score(test_bars,[D(0)]*len(test_bars))
     mean_weight=sum(test_weights)/len(test_weights)
     matched=score(test_bars,[mean_weight]*len(test_bars))
-    # Permutar bloques de señales de 24h: preserva parte de la dependencia, no prueba estadística definitiva.
-    chunks=[test_weights[i:i+24] for i in range(0,len(test_weights),24)]
-    rng=random.Random(seed); scores=[]
-    for _ in range(trials):
-        shuffled=chunks[:]; rng.shuffle(shuffled)
-        scores.append(score(test_bars,[w for chunk in shuffled for w in chunk])["return_pct"])
-    percentile=(sum(x<test["return_pct"] for x in scores)+.5*sum(x==test["return_pct"] for x in scores))/trials
+    # Control de fase circular: conserva exposición y número de órdenes.
+    scores=[score(test_bars,w)["return_pct"] for w in circular_controls(test_weights,trials,seed)]
+    # Empates no favorecen la hipótesis; si no hay controles, no hay evidencia.
+    percentile=sum(x<test["return_pct"]-1e-12 for x in scores)/len(scores) if scores else 0.0
     stressed=score(test_bars,test_weights,fee=D(".016"),slip=D(".003"))
     # Diagnóstico, nunca promoción automática.
     return {"hypothesis":"regime-consensus-v1","training":train,"holdout":test,"cash":cash,"hold_25pct":hold,
-            "hold_matched_weight":matched,"weekly_dca":dca(test_bars),"stress_costs":stressed,"placebo_percentile":percentile,"trials":trials,
+            "hold_matched_weight":matched,"weekly_dca":dca(test_bars),"stress_costs":stressed,"placebo_percentile":percentile,"trials":len(scores),"requested_trials":trials,"placebo_method":"circular_equal_orders_v2",
             "seed":seed,"holdout_from":test_bars[0].opened,"holdout_to":test_bars[-1].opened,
             "data_sha256":fingerprint,
-            "status":"RESEARCH_ONLY","limitations":"Una moneda por archivo; aproximación con precios de apertura, no libro histórico ni mínimos históricos. No es validación fuera de muestra si se repite ajustando reglas."}
+            "status":"RESEARCH_ONLY","limitations":"Una moneda por archivo; aproximación con precios de apertura, no libro histórico ni mínimos históricos. El control circular no garantiza independencia ni estacionariedad. No reevalúa ni rescata la hipótesis descartada; no es validación fuera de muestra si se repite ajustando reglas."}

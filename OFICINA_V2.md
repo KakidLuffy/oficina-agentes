@@ -26,7 +26,7 @@ Para ver el hash de configuración:
 python -c "from oficina_v2.engine import Config; print(Config().digest())"
 ```
 
-El modo paper (solo virtual) está bloqueado hasta el 9-feb-2027 UTC y requiere una aprobación explícita por escrito en un JSON local con `hypothesis: "regime-consensus-v1"`, `config_sha256` exacto y `approved: true`. La barrera de fecha es un mínimo, **no una autorización para ignorar la regla de parada**: antes de crear ese JSON debe terminar el análisis v5, aprobarse una nueva hipótesis y quedar registrados sus criterios. No aprobar simplemente porque la demo funcione. El archivo de aprobación no se sube a GitHub.
+El modo paper está **bloqueado en CLI y motor**, incluso después del 9-feb, porque la hipótesis `regime-consensus-v1` fue descartada. No se puede aprobar mediante un JSON ni por fecha; la infraestructura queda en demo/shadow. Cualquier futuro diseño debe cumplir §9 y tener una revisión y aprobación independientes.
 
 ## Componentes
 
@@ -34,7 +34,7 @@ El modo paper (solo virtual) está bloqueado hasta el 9-feb-2027 UTC y requiere 
 - `execution.py`: orden ficticia de mercado, consumo de niveles, spread e impacto, comisión, rechazo de órdenes por cantidades insuficientes o liquidez. No existe cliente privado. La comisión de 0,8 % es un **supuesto configurable conservador**, no una verificación de tarifa vigente. Este módulo no simula órdenes maker ni ejecuciones parciales; para eso está `limitadas.py`.
 - `strategy.py`: ejemplo de hipótesis transparente (régimen, volatilidad, tendencia y momentum). No es un modelo entrenado, no se autoajusta y no se propone como rentable.
 - `engine.py`: SQLite transaccional, identificador único por vela y par, conciliación, costes, saldo, decisiones, referencias sincronizadas (efectivo, mantener y DCA), exposición conjunta, caída máxima y pérdida diaria. Parámetros iniciales de prueba: capital 90 €, ticket 10 €, exposición por activo 25 %, conjunta 50 %, pérdida diaria 4 %, caída máxima 12 %. Son decisiones de diseño provisionales, no límites recomendados para dinero real.
-- `research.py`: prueba fija cronológica con ejecución en apertura siguiente, segmento diagnóstico y segmento reservado, comparación con efectivo, mantener, exposición aproximada, DCA, placebo por bloques temporales y costes adversos. Registra huella de datos y semilla. No optimiza parámetros ni promueve estrategias automáticamente.
+- `research.py`: prueba fija cronológica con ejecución en apertura siguiente, segmento diagnóstico y segmento reservado, comparación con efectivo, mantener, exposición aproximada, DCA, placebo circular con igual número de órdenes y costes adversos. Registra huella de datos y semilla. No optimiza parámetros ni promueve estrategias automáticamente.
 - `advisor.py`: comentarios opcionales con Ollama local y contexto importado (noticias, macro y on-chain). No tiene acceso a órdenes.
 - `dashboard.py`: resumen de resultados, exposición por posiciones, comisiones, PnL realizado/no realizado y auditoría de decisiones.
 
@@ -112,3 +112,20 @@ Son datos ilustrativos; reemplazarlos por observaciones reales verificadas. No s
 - Revisar hipótesis y límites antes de activar cualquier paper. No reescribir criterios de v5, no tocar sus bases, no publicar automáticamente.
 
 Estas limitaciones se declaran explícitamente; ninguna prueba sintética demuestra rentabilidad futura.
+
+## Cierre de auditoría de ChatGPT (1-ene-2027)
+
+- El resultado multiactivo ya registrado en `OFICINA_V2_RESULTADO_MULTIACTIVO.md` permanece intacto. Su placebo por bloques era sesgado por mayor rotación; no se repite el holdout. La revisión futura **diagnóstica** conserva la exposición y el número de órdenes lineales, muestrea desplazamientos circulares sin reemplazo, y cuenta empates en contra de la hipótesis. No garantiza independencia ni estacionariedad. El comando multiactivo antiguo queda bloqueado para evitar reevaluar los datos reservados.
+- `--public-context` consulta fuentes públicas GET fijas (BCE: noticias y EUR/USD; Bitcoin.org: releases de Bitcoin Core; mempool.space: estimaciones de comisiones de red). No requiere claves; límites de tamaño/tiempo, sin redirecciones, fuente y fecha, datos antiguos marcados y errores por fuente. Son contexto **informativo**, no indicadores de compra. No se consultan automáticamente salvo opción explícita.
+- Panel: curvas con tiempo real del eje x para referencias virtuales sincronizadas, posiciones y mínimos estimados, aviso de datos caducados y ventas rechazadas. Las referencias shadow también son ficticias. Valor de posición al precio medio; mínimo estimado al bid, no garantía de ejecución.
+- `--alerts RUTA` escribe un JSON local de alertas; `watch.py --exchange bitvavo --public-context` supervisa shadow con rutas absolutas y mercado separado. No envía notificaciones externas.
+- Identidad del exchange guardada en SQLite; para una base antigua sin identidad verificada, iniciar una base nueva (no se modifica la vieja).
+- `hypotheses.register(path, spec)` es un registro local provisional **sin ejecución**, no un permiso: exige ventana futura no solapada, reglas, métricas, referencia, fuente y aprobación declarada. Máximo provisional de 3 registros por trimestre, nada de estrategias técnicas de corto plazo; necesita revisión de Ismael/Claude y evidencia Git antes de cualquier nuevo estudio. No implementa optimización ni promoción automática.
+- El módulo de limitadas sigue aislado: atravesar el límite es conservador respecto a tocarlo, pero no demuestra cola, volumen a ese precio ni tarifa maker. No se activa sin una revisión específica.
+- Validación: 157 pruebas locales con fixtures. Las fuentes públicas nuevas se prueban en CI de solo lectura y guardan sus errores por fuente. Ollama en el PC del usuario no se ha probado aquí.
+
+Fuentes públicas documentadas:
+- https://www.ecb.europa.eu/home/html/rss.en.html
+- https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html
+- https://bitcoin.org/en/bitcoin-core/index
+- https://mempool.space/docs/api/rest

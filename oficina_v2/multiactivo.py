@@ -91,29 +91,7 @@ def main():
     ap.add_argument("--salida", type=Path, default=Path("investigacion_multiactivo"))
     ap.add_argument("--cache", type=Path, help="Carpeta para guardar/leer las velas descargadas")
     args = ap.parse_args()
-    api = BitvavoPublic()
-    resultados, meta = {}, {"generado": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-                            "desde": "2023-01-01", "hasta": "2026-12-31", "velas": {}, "huecos": {}, "excluidos": {}}
-    for a in ACTIVOS:
-        crudas = api.historico(f"{a}-EUR", DESDE, HASTA)
-        serie, huecos = rellenar(crudas, DESDE, HASTA)
-        meta["velas"][a], meta["huecos"][a] = len(serie), huecos
-        print(f"{a}: {len(crudas)} velas descargadas, {huecos} huecos rellenados, {len(serie)} en la serie", flush=True)
-        if args.cache:
-            args.cache.mkdir(parents=True, exist_ok=True)
-            with open(args.cache / f"{a}-EUR_1h.csv", "w") as f:
-                f.write("timestamp,open,close\n" + "".join(f"{c.opened},{c.open},{c.close}\n" for c in serie))
-        if not serie or huecos > MAX_HUECOS * len(serie):
-            meta["excluidos"][a] = f"{huecos} huecos de {len(serie)} (> 1 %)"
-            continue
-        resultados[a] = research(serie, seed=SEMILLA, trials=TRIALS)
-        print(f"{a}: estrategia {resultados[a]['holdout']['return_pct']:+.2f} % · percentil {resultados[a]['placebo_percentile']:.4f}", flush=True)
-    filas = evaluar(resultados)
-    salida = {"meta": meta, "criterio": filas, "research": resultados}
-    args.salida.with_suffix(".json").write_text(json.dumps(salida, indent=2, ensure_ascii=False), encoding="utf-8")
-    texto = informe(meta, resultados, filas)
-    args.salida.with_suffix(".md").write_text(texto, encoding="utf-8")
-    print(texto)
+    ap.error("Estudio ya concluido y descartado. No se repite el tramo reservado ni se modifica el informe registrado.")
 
 
 if __name__ == "__main__":

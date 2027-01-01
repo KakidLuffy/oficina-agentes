@@ -4,24 +4,34 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+HOME=Path(__file__).resolve().parent
 
 def main():
     parser=argparse.ArgumentParser(description="Observador local 2.0, sin compras ni ventas")
     parser.add_argument("--interval",type=int,default=3600)
     parser.add_argument("--once",action="store_true")
-    parser.add_argument("--db",default="oficina_v2/shadow.sqlite")
-    parser.add_argument("--dashboard",default="oficina_v2/panel.html")
+    parser.add_argument("--db")
+    parser.add_argument("--exchange",choices=["kraken","bitvavo"],default="kraken")
+    parser.add_argument("--public-context",action="store_true")
+    parser.add_argument("--alerts",default=str(HOME/"alerts.json"))
+    parser.add_argument("--stop-file",default=str(HOME/"STOP"))
+    parser.add_argument("--dashboard",default=str(HOME/"panel.html"))
     args=parser.parse_args()
+    for k in ("dashboard","alerts","stop_file","db"):
+        if getattr(args,k): setattr(args,k,str(Path(getattr(args,k)).resolve()))
     if args.interval<300:
         parser.error("Intervalo mínimo 300 segundos")
     while True:
         started=time.monotonic()
         try:
-            subprocess.run([sys.executable,"-m","oficina_v2","--mode","shadow","--db",args.db,
-                            "--dashboard",args.dashboard],timeout=150,check=True)
+            cmd=[sys.executable,"-m","oficina_v2","--mode","shadow","--exchange",args.exchange,
+                 "--dashboard",args.dashboard,"--alerts",args.alerts,"--stop-file",args.stop_file]
+            if args.db: cmd.extend(["--db",args.db])
+            if args.public_context: cmd.append("--public-context")
+            subprocess.run(cmd,cwd=HOME.parent,timeout=150,check=True)
         except (subprocess.TimeoutExpired,subprocess.CalledProcessError) as e:
             print(f"ALERTA: la última ronda de observación no terminó correctamente: {e}",file=sys.stderr,flush=True)
-        if args.once or Path("oficina_v2/STOP").exists():
+        if args.once or Path(args.stop_file).exists():
             break
         time.sleep(max(1,args.interval-(time.monotonic()-started)))
 
