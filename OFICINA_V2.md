@@ -67,12 +67,16 @@ El flujo `v2_validacion.yml` hace esa misma comprobación en GitHub en cada PR q
 `limitadas.py` simula órdenes solo maker con contabilidad y base propias. **No está conectado al motor**: ninguna señal las usa y no hay comando que las active. Conectarlas sería cambiar la ejecución de la hipótesis y necesita acuerdo y registro previos.
 
 - Se ejecuta solo si la barra **atraviesa** el precio (tocarlo no basta), al precio límite y nunca mejor.
-- Tope de participación en el volumen de la barra, compartido entre las órdenes del par; lo que falta queda pendiente y reservado.
+- Tope de participación en el volumen de la barra, compartido entre las órdenes del par; lo que falta queda pendiente y reservado. Por defecto (`modelo="rango"`) solo cuenta la parte del rango de la barra más allá del límite; `modelo="total"` cuenta todo el volumen y es optimista.
+- El precio debe respetar el escalón del exchange (`tick_size` en Kraken, `tickSize` en Bitvavo). Si no se conoce, se rechaza.
 - Cuenta desde la primera hora completa y caduca al cabo de N barras. Si falta una barra, no se ejecuta nada.
-- STOP persistente: cancela lo pendiente y no admite órdenes nuevas.
+- STOP persistente: corta lo pendiente y no admite órdenes nuevas. Cancelar o parar tarde **no borra** ejecuciones de horas ya cerradas: la orden sale en `sin_conciliar` hasta que `procesar` las revise.
+- Las horas interiores sin vela se rellenan con volumen 0 y se listan en `barras_imputadas`: es una imputación, no una prueba de que nadie operara.
+- `conciliar()` rehace saldo, posiciones y órdenes desde las ejecuciones y devuelve las discrepancias.
+- `python -m oficina_v2.demo_limitadas`: demo con precios inventados que compara los dos modelos de volumen. No mide rentabilidad.
 - `no_vendibles` avisa de las posiciones que una ejecución parcial deja por debajo del mínimo del exchange.
 
-Límites: con velas de 1 h no se conoce el orden de los precios dentro de la hora ni la cola del libro; la hora incompleta en que se coloca o cancela no se simula; no se comprueba el escalón mínimo de precio; la comisión maker es un parámetro sin verificar.
+Límites: con velas de 1 h no se conoce el orden de los precios dentro de la hora ni la cola del libro; la hora incompleta en que se coloca o cancela no se simula; el reparto uniforme del volumen es un supuesto; la comisión maker es un parámetro sin verificar (las API públicas no la dan).
 
 ### Investigación offline
 

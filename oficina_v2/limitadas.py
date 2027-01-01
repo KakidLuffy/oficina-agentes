@@ -4,11 +4,17 @@ Supuestos, elegidos para no favorecer a la estrategia:
 - Solo se ejecuta si el precio ATRAVIESA el límite; tocarlo no basta (no se conoce la posición en la cola).
 - Se ejecuta al precio límite, nunca mejor.
 - Como mucho una fracción (`participacion`) del volumen de la barra, compartida entre todas las órdenes del par.
+- Modelo `rango` (por defecto): solo cuenta la parte del rango de la barra que queda más allá del límite, como si el
+  volumen se repartiera por igual entre mínimo y máximo. Modelo `total`: cuenta todo el volumen (optimista; para comparar).
+- El precio debe ser múltiplo del escalón del exchange; si no se conoce, la orden se rechaza.
+- Cancelar o parar no borra lo que ya había ocurrido: las barras cerradas antes se concilian al llamar a `procesar`.
 - Cuenta desde la primera hora completa posterior a colocarla y durante `horas` barras cerradas.
-- Si falta una barra no se procesa nada: no se inventan ejecuciones.
+- Si falta una barra no se procesa nada: no se inventan ejecuciones. Los lectores rellenan las horas interiores sin vela
+  con volumen 0; es una IMPUTACIÓN (no distingue «nadie operó» de «faltan datos») y el informe lista las que afectaron.
 
 Límites conocidos: con velas de 1 h no se sabe el orden de los precios dentro de la hora. Lo que pase en la hora incompleta
-en que se coloca o se cancela una orden no se simula. No se comprueba el tamaño mínimo de variación del precio.
+en que se coloca o se cancela una orden no se simula. El reparto uniforme del volumen es un supuesto, no un dato, y no se
+conoce la cola del libro. La comisión maker es un parámetro sin verificar: las API públicas no la dan.
 """
 import sqlite3
 from dataclasses import dataclass
@@ -28,6 +34,7 @@ class Barra:
     low: D
     close: D
     volume: D
+    imputada: bool = False                    # hora sin vela rellenada por `completar`
 
     def valida(self):
         return (self.opened % HORA == 0 and self.volume >= 0
@@ -35,12 +42,12 @@ class Barra:
 
 
 def completar(barras):
-    """Horas interiores sin vela = nadie operó: volumen 0. No añade nada después de la última barra recibida."""
+    """Horas interiores sin vela: volumen 0 y marcadas como imputadas. No añade nada después de la última barra recibida."""
     out = []
     for b in sorted(barras, key=lambda b: b.opened):
         while out and b.opened - out[-1].opened > HORA:
             c = out[-1].close
-            out.append(Barra(out[-1].opened + HORA, c, c, c, c, D(0)))
+            out.append(Barra(out[-1].opened + HORA, c, c, c, c, D(0), True))
         out.append(b)
     return out
 
@@ -62,9 +69,10 @@ def barras_bitvavo(api, pair, now, n=200):
 class LibroLimitadas:
     """Contabilidad propia en su propia base: no comparte saldo con `engine.Engine`."""
 
-    def __init__(self, ruta, capital, fee, participacion="0.05", max_age=30):
-        self.fee, self.part, self.max_age = dec(fee), dec(participacion), max_age
-        if not (dec(capital) > 0 and 0 <= self.fee < 1 and 0 < self.part <= 1 and 0 < max_age <= 120):
+    def __init__(self, ruta, capital, fee, participacion="0.05", max_age=30, modelo="rango"):
+        self.capital, self.fee, self.part, self.max_age, self.modelo = dec(capital), dec(fee), dec(participacion), max_age, modelo
+        if not (dec(capital) > 0 and 0 <= self.fee < 1 and 0 < self.part <= 1 and 0 < max_age <= 120
+                and modelo in ("rango", "total")):
             raise ValueError("Configuración fuera de límites")
         self.db = sqlite3.connect(ruta, timeout=15)
         self.db.row_factory = sqlite3.Row
@@ -76,8 +84,9 @@ class LibroLimitadas:
           status TEXT, reason TEXT);
         CREATE TABLE IF NOT EXISTS ejecuciones (orden TEXT, bar INTEGER, pair TEXT, side TEXT, qty TEXT, price TEXT,
           fee TEXT, realized TEXT, PRIMARY KEY (orden, bar));
+        CREATE TABLE IF NOT EXISTS imputadas (pair TEXT, bar INTEGER, PRIMARY KEY (pair, bar));
         """)
-        config = f"{dec(capital)}|{self.fee}|{self.part}|{max_age}"
+        config = f"{dec(capital)}|{self.fee}|{self.part}|{max_age}|{modelo}"
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
             if self._get("config") is None:
@@ -136,6 +145,8 @@ class LibroLimitadas:
                 raise Rejected("cotización inválida o caducada")
             if rules.floor(qty) != qty:
                 raise Rejected("precisión de cantidad no admitida")
+            if rules.tick is None or rules.tick <= 0 or price % rules.tick:
+                raise Rejected("precio fuera del escalón del exchange, o escalón desconocido")
             if qty < rules.min_qty or qty * price < rules.min_cost:
                 raise Rejected("orden inferior al mínimo")
             if (side == "BUY" and price >= quote.asks[0][0]) or (side == "SELL" and price <= quote.bids[0][0]):
@@ -172,20 +183,25 @@ class LibroLimitadas:
                 b = por_t[t]
                 usado = sum((dec(f["qty"]) for f in self.db.execute(
                     "SELECT qty FROM ejecuciones WHERE pair=? AND bar=?", (pair, t))), D(0))
-                libre = b.volume * self.part - usado
+                if b.imputada:
+                    self.db.execute("INSERT OR IGNORE INTO imputadas VALUES (?,?)", (pair, t))
                 for o in activas:
-                    libre -= self._ejecutar(o, b, libre, rules)
+                    usado += self._ejecutar(o, b, usado, rules)
                     self.db.execute("UPDATE ordenes SET siguiente=? WHERE id=?", (t + HORA, o["id"]))
-            self.db.execute(f"UPDATE ordenes SET status='EXPIRED', reason='caducada' WHERE pair=? AND status IN {VIVAS} AND expires<=?",
+            self.db.execute("UPDATE ordenes SET status=CASE reason WHEN '' THEN 'EXPIRED' ELSE 'CANCELLED' END, "
+                            f"reason=CASE reason WHEN '' THEN 'caducada' ELSE reason END WHERE pair=? AND status IN {VIVAS} AND expires<=?",
                             (pair, cerradas))
             if self.efectivo() < 0:
                 raise RuntimeError("saldo negativo: rollback")
 
-    def _ejecutar(self, o, b, libre, rules):
+    def _ejecutar(self, o, b, usado, rules):
         precio, total, hecho = dec(o["price"]), dec(o["qty"]), dec(o["filled"])
         if not (b.low < precio if o["side"] == "BUY" else b.high > precio):
             return D(0)
-        q = rules.floor(max(D(0), min(total - hecho, libre)))
+        parte = D(1)
+        if self.modelo == "rango" and b.high > b.low:                # fracción del rango más allá del límite
+            parte = min(D(1), (precio - b.low if o["side"] == "BUY" else b.high - precio) / (b.high - b.low))
+        q = rules.floor(max(D(0), min(total - hecho, b.volume * self.part * parte - usado)))
         if q <= 0:
             return D(0)
         importe, comision = q * precio, q * precio * self.fee
@@ -209,16 +225,55 @@ class LibroLimitadas:
                         (str(hecho + q), "FILLED" if hecho + q == total else "PARTIAL", o["id"]))
         return q
 
-    def cancelar(self, id, motivo):
-        """Llama antes a `procesar`: una ejecución ya ocurrida no se borra cancelando."""
-        with self.db:
-            self.db.execute(f"UPDATE ordenes SET status='CANCELLED', reason=? WHERE id=? AND status IN {VIVAS}", (motivo, id))
+    def _cortar(self, o, motivo, now):
+        """La orden deja de estar activa en la última hora cerrada. Si quedan barras anteriores sin procesar, sigue viva
+        (y con su reserva) hasta que `procesar` las concilie."""
+        corte = int(now // HORA) * HORA
+        if corte <= o["siguiente"]:
+            self.db.execute("UPDATE ordenes SET status='CANCELLED', reason=? WHERE id=?", (o["reason"] or motivo, o["id"]))
+        elif corte < o["expires"]:
+            self.db.execute("UPDATE ordenes SET expires=?, reason=? WHERE id=?", (corte, motivo, o["id"]))
+        # Si ya había caducado, la cancelación llega tarde: se concilia como caducada.
 
-    def parar(self, motivo):
-        """STOP persistente: cancela todo lo pendiente y no admite órdenes nuevas. No vende posiciones."""
+    def cancelar(self, id, motivo, now):
         with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            for o in self._vivas():
+                if o["id"] == id:
+                    self._cortar(o, motivo or "cancelada", now)
+
+    def parar(self, motivo, now):
+        """STOP persistente: no admite órdenes nuevas y corta todo lo pendiente. No vende posiciones."""
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
             self._put("stop", motivo or "STOP")
-            self.db.execute(f"UPDATE ordenes SET status='CANCELLED', reason=? WHERE status IN {VIVAS}", (motivo or "STOP",))
+            for o in self._vivas():
+                self._cortar(o, motivo or "STOP", now)
+
+    def conciliar(self):
+        """Rehace efectivo, posiciones y cantidades desde las ejecuciones. Devuelve las discrepancias (vacío = cuadra)."""
+        tol, efectivo, pos, hechas, mal = D("1e-12"), self.capital, {}, {}, []
+        for f in self.db.execute("SELECT * FROM ejecuciones ORDER BY rowid"):
+            q, importe, comision = dec(f["qty"]), dec(f["qty"]) * dec(f["price"]), dec(f["fee"])
+            tengo, coste = pos.get(f["pair"], (D(0), D(0)))
+            if f["side"] == "BUY":
+                efectivo -= importe + comision
+                pos[f["pair"]] = (tengo + q, coste + importe + comision)
+            else:
+                efectivo += importe - comision
+                pos[f["pair"]] = (tengo - q, coste - (coste * q / tengo if tengo else 0))
+            hechas[f["orden"]] = hechas.get(f["orden"], D(0)) + q
+        if abs(efectivo - self.efectivo()) > tol:
+            mal.append(f"efectivo: libro {self.efectivo()}, ejecuciones {efectivo}")
+        reales = self.posiciones()
+        for p in sorted(set(pos) | set(reales)):
+            a, b = reales.get(p, (D(0), D(0))), pos.get(p, (D(0), D(0)))
+            if any(abs(x - y) > tol for x, y in zip(a, b)):
+                mal.append(f"posición {p}: libro {a}, ejecuciones {b}")
+        for o in self.db.execute("SELECT * FROM ordenes ORDER BY n"):
+            if dec(o["filled"]) != hechas.get(o["id"], D(0)) or dec(o["filled"]) > dec(o["qty"]):
+                mal.append(f"orden {o['id']}: libro {o['filled']}, ejecuciones {hechas.get(o['id'], D(0))}")
+        return mal
 
     def no_vendibles(self, rules, quotes):
         """Posiciones por debajo del mínimo del exchange (p. ej. tras una ejecución parcial)."""
@@ -228,6 +283,10 @@ class LibroLimitadas:
     def informe(self):
         fills = [dict(f) for f in self.db.execute("SELECT * FROM ejecuciones ORDER BY bar, rowid")]
         return {"efectivo": str(self.efectivo()), "disponible": str(self.disponible()), "stop": self._get("stop"),
+                "supuestos": {"comision": str(self.fee), "comision_verificada": False, "participacion": str(self.part),
+                              "modelo": self.modelo},
+                "sin_conciliar": [o["id"] for o in self._vivas() if o["reason"] or self._get("stop")],
+                "barras_imputadas": [dict(f) for f in self.db.execute("SELECT * FROM imputadas ORDER BY bar, pair")],
                 "posiciones": {p: str(q) for p, (q, _) in self.posiciones().items()},
                 "comisiones": str(sum((dec(f["fee"]) for f in fills), D(0))),
                 "realizado": str(sum((dec(f["realized"]) for f in fills), D(0))),

@@ -43,11 +43,12 @@ def comprobar(nombre, api, hora_servidor, leer_barras):
                 "mejor_bid": str(q.bids[0][0]), "mejor_ask": str(q.asks[0][0]),
                 "spread_pct": round(float((q.asks[0][0] / q.bids[0][0] - 1) * 100), 4),
                 "min_cantidad": str(rules[p].min_qty), "min_importe_eur": str(rules[p].min_cost),
-                "decimales": rules[p].decimals,
+                "decimales": rules[p].decimals, "escalon_precio": str(rules[p].tick) if rules[p].tick else None,
             }
         for p in PAIRS:                                       # máximo, mínimo y volumen: base de las órdenes limitadas
             bs = leer_barras(api, p, ahora)
             res["pares"][p]["barras"] = len(bs)
+            res["pares"][p]["barras_imputadas"] = sum(b.imputada for b in bs)
             res["pares"][p]["barras_sin_volumen"] = sum(b.volume == 0 for b in bs)
             res["pares"][p]["barras_validas"] = bool(bs) and all(b.valida() for b in bs) and ahora - bs[-1].opened < 7200
         db = Path(tempfile.mkdtemp()) / f"vivo-{nombre}.sqlite"
