@@ -143,8 +143,12 @@ El panel de solo lectura distingue shadow y demo, indica el exchange, las cotiza
 `oficina_v2/web/index.html` es un único archivo autónomo, separado de la web de la oficina original. Muestra BTC y ETH de Kraken y Bitvavo desde sus WebSocket públicos, se actualiza sola y se adapta al móvil.
 
 - Solo lectura: no pide claves, no guarda nada y no envía órdenes. La política CSP solo permite su propio código y conectar con `ws.kraken.com` y `ws.bitvavo.com`.
-- Solo cuenta como actual un precio de ese par recibido por la conexión abierta hace menos de 30 s (la misma vigencia que usa el motor). Un latido de la conexión no lo renueva: si Kraken no manda cambios, se le pide el precio otra vez. Al cortarse se ve «Sin datos» y reconecta sola.
+- Solo cuenta como actual una cotización de ese par recibida por la conexión abierta hace 30 s o menos (la vigencia del motor). Al cortarse, al reconectar, con el mercado de Kraken parado o si cambia el reloj, se retira. El último precio queda como historia, con su hora.
+- Los latidos de Kraken no renuevan nada. Si un par lleva 12 s sin cambios, la web vuelve a pedir su cotización.
+- La caducidad se mide desde que llega el mensaje: un retraso dentro del propio exchange no se detecta.
+- Cinco salas dibujadas: las de Kraken y Bitvavo se encienden solo si reciben precios; las demás muestran su estado fijo (bloqueo, descartada, sin instalar).
+- Para alojarla: subir `index.html` y `_headers` (cabeceras de seguridad que entienden Cloudflare Pages y Netlify).
 - No muestra el estado del observador local (rondas, señales): eso está en el panel del PC.
 - Los límites de riesgo salen de `Config`. Tras cambiar `plantilla.html`, `estilo.css`, `vivo.js` o `Config`: `python -m oficina_v2.web.construir` (una prueba falla si se olvida).
-- `v2_validacion.yml` la abre en Chrome a 360 px y exige precios reales de los dos exchanges, comparados con la API REST. Las capturas quedan en el artefacto.
+- `v2_validacion.yml` la abre en Chrome a 360 px y exige precios reales de los dos exchanges, comparados con la API REST; después corta la red y exige que los precios desaparezcan y vuelvan. Las capturas quedan en el artefacto.
 - Publicarla es decisión de Ismael: GitHub Pages de este repositorio ya lo usa la oficina original.

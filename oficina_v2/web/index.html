@@ -3,24 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-X6MCo49J5DOx1RAHuXSNgTX81d6UFOX4GpusAUmVclg='; style-src 'sha256-b76SAOBBwQei+vKwR1OvlkZxmgjctQIMP++e9t00E0Y='; connect-src wss://ws.kraken.com wss://ws.bitvavo.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fON34+wmBTc3kw3WuNjgyanxT/KOZVcntcvcwOoDkAc='; style-src 'sha256-53WtZdSx8kZYFXZpospknXHpFHKkJ49FHSLOu/F9Jh8='; connect-src wss://ws.kraken.com wss://ws.bitvavo.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f4f6f8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1620" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131128" media="(prefers-color-scheme: dark)">
 <title>Oficina 2.0 · precios en directo</title>
-<style>:root{color-scheme:light dark;--fondo:#f4f6f8;--hoja:#fff;--tinta:#152233;--suave:#52627a;--linea:#d6dde6;--marca:#1f4fd8;--sube:#08704a;--baja:#b4232a;--aviso:#8a5200;--chapa:#e6ecfb}
-@media(prefers-color-scheme:dark){:root{--fondo:#0f1620;--hoja:#18222f;--tinta:#eef3f8;--suave:#a5b4c6;--linea:#2c3a4b;--marca:#8fb0ff;--sube:#5fd6a4;--baja:#ff9a94;--aviso:#f4c070;--chapa:#24334d}}
+<style>:root{color-scheme:light dark;--fondo:#fff;--hoja:#f7f6fd;--tinta:#1b1840;--suave:#5a5778;--linea:#dad7ea;--marca:#4b3bd1;--sobre:#fff;--sube:#08704a;--baja:#b4232a;--aviso:#8a5200;--chapa:#e7e3ff;--muro:#1b1840;
+--kraken:#d9d2ff;--kraken2:#b3a6f2;--bitvavo:#cde4ff;--bitvavo2:#96c0f6;--riesgo:#ffe3a6;--riesgo2:#f0bd5c;--estrategia:#f8d6dd;--estrategia2:#e0a3b1;--asesor:#d3ecde;--asesor2:#9dcbb2}
+@media(prefers-color-scheme:dark){:root{--fondo:#131128;--hoja:#1d1a3a;--tinta:#f1effc;--suave:#b4b0d2;--linea:#36325c;--marca:#afa3ff;--sobre:#131128;--sube:#5fd6a4;--baja:#ff9a94;--aviso:#f4c070;--chapa:#332d63;--muro:#4a457c;
+--kraken:#40388c;--kraken2:#2b2562;--bitvavo:#245089;--bitvavo2:#173659;--riesgo:#7a5818;--riesgo2:#523a0c;--estrategia:#70384a;--estrategia2:#4b2431;--asesor:#2a6049;--asesor2:#1a4131}}
 *{box-sizing:border-box}
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
 .cab,main,footer{max-width:1040px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left))}
 .cab{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-block:16px}
 .marca{display:flex;gap:12px;align-items:center}.marca small{display:block;color:var(--suave);font-size:14px}
-.logo{background:var(--marca);color:var(--hoja);font-weight:750;padding:8px 9px;border-radius:8px}
+.logo{background:var(--marca);color:var(--sobre);font-weight:750;padding:8px 9px;border-radius:8px}
 nav{display:flex;flex-wrap:wrap;gap:0 4px;margin-inline:-8px}nav a{color:var(--tinta);text-decoration:none;padding:10px 7px;font-size:15px}nav a:hover{text-decoration:underline}
 :focus-visible{outline:3px solid var(--marca);outline-offset:2px;border-radius:4px}
-.estado{border-left:4px solid var(--aviso);padding:4px 0 4px 16px;margin:12px 0 32px}
+.estado{border-left:4px solid var(--aviso);padding:4px 0 4px 16px;margin:12px 0 28px}
 h1{font-size:clamp(24px,5vw,36px);line-height:1.15;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
 h2{font-size:22px;margin:0}h3{font-size:17px;margin:0}h3 small{color:var(--suave);font-weight:400}
 p{margin:8px 0}.estado p,.nota,.edad,.rango{color:var(--suave)}.nota{font-size:15px;max-width:68ch}
@@ -28,7 +30,7 @@ main>section{margin-bottom:44px}
 .fila{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .selector{display:flex;border:1px solid var(--linea);border-radius:10px;background:var(--hoja);padding:3px}
 .selector button{font:inherit;min-height:42px;padding:0 18px;border:0;border-radius:7px;background:none;color:var(--tinta);cursor:pointer}
-.selector button[aria-pressed=true]{background:var(--marca);color:var(--hoja);font-weight:650}
+.selector button[aria-pressed=true]{background:var(--marca);color:var(--sobre);font-weight:650}
 .conexion{display:flex;gap:8px;align-items:center;font-size:15px}
 .punto{width:10px;height:10px;border-radius:50%;border:2px solid var(--aviso);flex:none}.punto.ok{background:var(--sube);border-color:var(--sube)}
 .monedas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin:12px 0 24px}
@@ -47,27 +49,71 @@ table{border-collapse:collapse;width:100%}th,td{text-align:right;padding:12px 14
 thead th{color:var(--suave);font-size:14px}tbody tr{border-top:1px solid var(--linea)}tbody th{font-weight:650}
 .cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1px;background:var(--linea);border:1px solid var(--linea);border-radius:14px;overflow:hidden;margin:14px 0}
 .cifras div{background:var(--hoja);padding:16px 18px}.cifras span,.cifras small{display:block;color:var(--suave);font-size:14px}.cifras b{font-size:24px}
-.equipo,.pasos{list-style:none;margin:0;padding:0}
-.equipo li{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--linea)}
-.equipo p{margin:2px 0 0;color:var(--suave);font-size:15px;max-width:60ch}
+.pasos{list-style:none;margin:0;padding:0}
+.edificio{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;background:var(--muro);border:4px solid var(--muro);border-top-width:14px;border-radius:10px 10px 0 0;margin:14px 0 12px}
+.sala{grid-column:span 2;display:flex;flex-direction:column;background:var(--fondo)}.s-kraken,.s-bitvavo{grid-column:span 3}
+.sala svg{display:block;width:100%;height:auto}.rotulo{padding:12px 14px 16px}.rotulo h3{display:inline-block;margin-right:10px}.rotulo p{margin:6px 0 0;color:var(--suave);font-size:15px}.rotulo .chapa{display:inline-block;max-width:none}
+.s-kraken{--pared:var(--kraken);--suelo:var(--kraken2)}.s-bitvavo{--pared:var(--bitvavo);--suelo:var(--bitvavo2)}.s-riesgo{--pared:var(--riesgo);--suelo:var(--riesgo2)}.s-estrategia{--pared:var(--estrategia);--suelo:var(--estrategia2)}.s-asesor{--pared:var(--asesor);--suelo:var(--asesor2)}
+.pared{fill:var(--pared)}.suelo{fill:var(--suelo)}.mesa{fill:#7a4b2e}.piel{fill:#e9b08c}.pelo{fill:#33211c}.trazo{fill:none;stroke:#1b1840;stroke-width:1.8;stroke-linecap:round}.tinta{fill:#1b1840}
+.ropa-kraken .ropa{fill:#4b3bd1}.ropa-bitvavo .ropa{fill:#0f5fc2}.ropa-bitvavo .piel{fill:#a86a45}.ropa-bitvavo .pelo{fill:#1d1420}.ropa-riesgo .ropa{fill:#b4232a}.ropa-riesgo .piel{fill:#c98d66}.ropa-riesgo .pelo{fill:#1b1840}
+.pantalla{fill:#15122e;stroke:#1b1840;stroke-width:4}.moneda-sala{fill:#b9b3ea;font-size:13px}.cifra-sala{fill:#fff;font-size:20px;font-weight:700}
+.cable{stroke:#1b1840;stroke-width:3}.lampara{fill:#1b1840}.luz{fill:#fff6c9;opacity:.5}.equipo-mesa{fill:#1b1840}.planta{fill:#1f7a55}.maceta{fill:#c4572e}
+.papel,.pizarra{fill:#fff}.puerta{fill:#1b1840;opacity:.3}.poste{fill:#1b1840}.barrera{fill:#fff;stroke:#1b1840;stroke-width:2}.franja{fill:#c9252d}
+.grafica{fill:none;stroke:#5a5778;stroke-width:4;stroke-linejoin:round}.tacha{fill:none;stroke:#c9252d;stroke-width:6;stroke-linecap:round}.caja{fill:#c9935a}.caja-tapa{fill:#a87541}.silla{fill:#1b1840}
+.ventana{fill:#bfe3ff}.marco-v{fill:#fff}.funda{fill:#e8e6f0;stroke:#a7a3c0;stroke-width:2}.cable-suelto{fill:none;stroke:#1b1840;stroke-width:3}.enchufe{fill:#1b1840}
+.apagada svg{filter:grayscale(1) brightness(.62)}.apagada .luz{opacity:0}.apagada .cifra-sala{fill:#d5d3de}
 .chapa{flex:none;max-width:40%;background:var(--chapa);border-radius:6px;padding:3px 9px;font-size:14px;font-weight:600}.chapa.no{background:none;border:1px solid var(--baja);color:var(--baja)}
 .limites{margin:12px 0}.limites div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--linea)}.limites dt{font-size:16px;color:var(--tinta)}.limites dd{white-space:nowrap}
 .pasos{counter-reset:p;margin-top:12px}.pasos li{counter-increment:p;display:grid;grid-template-columns:32px 1fr;padding:12px 0;border-bottom:1px solid var(--linea)}
 .pasos li::before{content:counter(p);color:var(--marca);font-weight:700;grid-row:1/3}.pasos b{font-weight:600}.pasos span{color:var(--suave);font-size:15px;grid-column:2}
 details{border-bottom:1px solid var(--linea)}summary{cursor:pointer;padding:13px 0;font-weight:600}details p{margin:0 0 14px;max-width:68ch;color:var(--suave)}
 footer{color:var(--suave);font-size:14px;padding-block:8px 32px}
+@media(max-width:760px){.sala,.s-kraken,.s-bitvavo{grid-column:1/-1}}
+@media(prefers-reduced-motion:no-preference){.sala svg,.luz{transition:filter .4s,opacity .4s}}
 @media(max-width:460px){nav a{font-size:14px;padding-inline:6px}th,td{padding:11px 7px;font-size:14px}}
 </style>
 </head>
 <body>
 <header class="cab">
   <div class="marca"><span class="logo" aria-hidden="true">2.0</span><div><b>Oficina de agentes</b><small>Laboratorio con dinero ficticio</small></div></div>
-  <nav aria-label="Secciones"><a href="#mercado">Mercado</a><a href="#oficina">Oficina</a><a href="#riesgo">Riesgo</a><a href="#arranque">Arranque</a><a href="#ayuda">Ayuda</a></nav>
+  <nav aria-label="Secciones"><a href="#oficina">Oficina</a><a href="#mercado">Mercado</a><a href="#riesgo">Riesgo</a><a href="#arranque">Arranque</a><a href="#ayuda">Ayuda</a></nav>
 </header>
 <main>
   <section class="estado" aria-label="Estado de la oficina">
     <h1>La oficina observa. Todavía no compra ni vende.</h1>
-    <p>Enseña precios reales de mercado mientras haya conexión; si se corta, lo dice. El dinero es ficticio y las operaciones están bloqueadas.</p>
+    <p>Mira precios públicos de Kraken y Bitvavo. Si no llegan, dice «Sin datos». El dinero es ficticio y las operaciones están bloqueadas.</p>
+  </section>
+
+  <section id="oficina">
+    <h2>Tu oficina por dentro</h2>
+    <div class="edificio">
+      <article class="sala s-kraken apagada" data-sala="kraken">
+        <svg viewBox="0 0 320 180" aria-hidden="true" focusable="false"><path class="pared" d="M0 0h320v146H0z"/><path class="suelo" d="M0 146h320v34H0z"/><path class="cable" d="M74 0v16"/><path class="lampara" d="M58 28q16-24 32 0z"/><path class="luz" d="M58 28h32l26 98H32z"/><rect class="pantalla" x="140" y="16" width="168" height="92" rx="5"/><text class="moneda-sala" x="152" y="36">BTC</text><text class="cifra-sala" x="152" y="57" data-s="BTC">Sin datos</text><text class="moneda-sala" x="152" y="79">ETH</text><text class="cifra-sala" x="152" y="100" data-s="ETH">Sin datos</text><g class="persona ropa-kraken"><path class="ropa" d="M44 132c0-26 12-38 30-38s30 12 30 38z"/><path class="piel" d="M67 84h14v14c-4 5-10 5-14 0z"/><circle class="piel" cx="74" cy="70" r="18"/><path class="pelo" d="M55 70c-3-20 10-25 20-24 13 0 20 9 18 24-3-9-9-12-16-13-8 3-17 3-22 13z"/><path class="trazo" d="M68 78q6 5 12 0"/><circle class="tinta" cx="68" cy="70" r="1.8"/><circle class="tinta" cx="81" cy="70" r="1.8"/></g><path class="mesa" d="M20 126h116v9H20zM28 135h7v36h-7zM121 135h7v36h-7z"/><path class="equipo-mesa" d="M88 104h34v20H88zM102 124h6v3h-6z"/><path class="planta" d="M285 150c-16-4-18-18-18-22 10 1 16 8 18 16 2-10 8-17 18-18 0 8-4 21-18 24z"/><path class="maceta" d="M274 150h22l-3 20h-16z"/></svg>
+        <div class="rotulo"><h3>Sala Kraken</h3><span class="chapa">Conectando…</span><p>El observador mira Bitcoin y Ethereum en Kraken. Si se corta la conexión, la sala se apaga.</p></div>
+      </article>
+      <article class="sala s-bitvavo apagada" data-sala="bitvavo">
+        <svg viewBox="0 0 320 180" aria-hidden="true" focusable="false"><path class="pared" d="M0 0h320v146H0z"/><path class="suelo" d="M0 146h320v34H0z"/><path class="cable" d="M74 0v16"/><path class="lampara" d="M58 28q16-24 32 0z"/><path class="luz" d="M58 28h32l26 98H32z"/><rect class="pantalla" x="140" y="16" width="168" height="92" rx="5"/><text class="moneda-sala" x="152" y="36">BTC</text><text class="cifra-sala" x="152" y="57" data-s="BTC">Sin datos</text><text class="moneda-sala" x="152" y="79">ETH</text><text class="cifra-sala" x="152" y="100" data-s="ETH">Sin datos</text><g class="persona ropa-bitvavo"><path class="ropa" d="M44 132c0-26 12-38 30-38s30 12 30 38z"/><path class="piel" d="M67 84h14v14c-4 5-10 5-14 0z"/><circle class="piel" cx="74" cy="70" r="18"/><path class="pelo" d="M54 86c-5-26 4-40 20-40s25 14 20 40c-5-3-5-14-5-20-12 0-22-3-25-8-3 8-4 24-10 28z"/><path class="trazo" d="M68 78q6 5 12 0"/><circle class="tinta" cx="68" cy="70" r="1.8"/><circle class="tinta" cx="81" cy="70" r="1.8"/></g><path class="mesa" d="M20 126h116v9H20zM28 135h7v36h-7zM121 135h7v36h-7z"/><path class="equipo-mesa" d="M88 104h34v20H88zM102 124h6v3h-6z"/><path class="planta" d="M285 150c-16-4-18-18-18-22 10 1 16 8 18 16 2-10 8-17 18-18 0 8-4 21-18 24z"/><path class="maceta" d="M274 150h22l-3 20h-16z"/></svg>
+        <div class="rotulo"><h3>Sala Bitvavo</h3><span class="chapa">Conectando…</span><p>Hace lo mismo con Bitvavo, para poder comparar los dos precios.</p></div>
+      </article>
+      <article class="sala s-riesgo">
+        <svg viewBox="0 0 320 180" aria-hidden="true" focusable="false"><path class="pared" d="M0 0h320v146H0z"/><path class="suelo" d="M0 146h320v34H0z"/><g class="persona ropa-riesgo"><path class="ropa" d="M44 132c0-26 12-38 30-38s30 12 30 38z"/><path class="piel" d="M67 84h14v14c-4 5-10 5-14 0z"/><circle class="piel" cx="74" cy="70" r="18"/><path class="pelo" d="M56 62c0-14 8-18 18-18s18 4 18 18z"/><path class="pelo" d="M52 61h48v4H52z"/><path class="trazo" d="M68 78q6 5 12 0"/><circle class="tinta" cx="68" cy="70" r="1.8"/><circle class="tinta" cx="81" cy="70" r="1.8"/></g><path class="mesa" d="M20 126h116v9H20zM28 135h7v36h-7zM121 135h7v36h-7z"/><path class="papel" d="M86 118h26v8H86z"/><path class="puerta" d="M190 30h86v116h-86z"/><path class="poste" d="M168 92h12v54h-12z"/><path class="barrera" d="M164 96h132v13H164z"/><path class="franja" d="M186 96h16l-8 13h-16zM218 96h16l-8 13h-16zM250 96h16l-8 13h-16zM282 96h14v4l-6 9h-16z"/></svg>
+        <div class="rotulo"><h3>Control de riesgos</h3><span class="chapa">Barrera bajada</span><p>No deja pasar ninguna compra ni venta. Sus límites pasan pruebas automáticas, pero aún no tiene operaciones que vigilar.</p></div>
+      </article>
+      <article class="sala s-estrategia">
+        <svg viewBox="0 0 320 180" aria-hidden="true" focusable="false"><path class="pared" d="M0 0h320v146H0z"/><path class="suelo" d="M0 146h320v34H0z"/><rect class="pizarra" x="150" y="18" width="150" height="64" rx="3"/><path class="grafica" d="M164 32l22 6 18-5 22 16 20 2 36 18"/><path class="tacha" d="M168 28l114 44M282 28L168 72"/><path class="mesa" d="M20 126h116v9H20zM28 135h7v36h-7zM121 135h7v36h-7z"/><path class="caja" d="M48 92h58v34H48z"/><path class="caja-tapa" d="M48 92l-9-11h24l10 11zM106 92l9-11H91L81 92z"/><path class="silla" d="M196 118h34v6h-34zM210 124h6v34h-6zM200 158h26v5h-26zM224 92h7v26h-7z"/></svg>
+        <div class="rotulo"><h3>Estrategia</h3><span class="chapa no">Descartada</span><p>La única que se examinó (regime-consensus-v1) no superó la prueba. No hay ninguna aprobada.</p></div>
+      </article>
+      <article class="sala s-asesor">
+        <svg viewBox="0 0 320 180" aria-hidden="true" focusable="false"><path class="pared" d="M0 0h320v146H0z"/><path class="suelo" d="M0 146h320v34H0z"/><rect class="ventana" x="186" y="22" width="92" height="70" rx="3"/><path class="marco-v" d="M230 22h4v70h-4zM186 55h92v4h-92z"/><path class="mesa" d="M20 126h116v9H20zM28 135h7v36h-7zM121 135h7v36h-7z"/><path class="funda" d="M46 126l6-44q2-6 8-6h36q6 0 8 6l6 44z"/><path class="cable-suelto" d="M110 122c30 0 20 42 50 40s18-14 34-14"/><path class="enchufe" d="M192 141h14v14h-14zM206 144h7v3h-7zM206 149h7v3h-7z"/></svg>
+        <div class="rotulo"><h3>Asesor de noticias</h3><span class="chapa">Sin instalar aquí</span><p>Podría explicar datos con una IA instalada en tu PC. No daría órdenes.</p></div>
+      </article>
+    </div>
+    <p class="nota">Las salas representan partes de un programa con reglas fijas, no agentes que aprendan solos. Mirar el mercado no los entrena. En esta web mira tu navegador; el observador que apunta las señales se ejecuta en el PC.</p>
+    <div class="cifras">
+      <div><span>Capital inicial ficticio</span><b>90 €</b><small>No cambia porque la oficina no opera</small></div>
+      <div><span>Compras y ventas</span><b>Bloqueadas</b><small>También las ficticias</small></div>
+      <div><span>Dinero real</span><b>Ninguno</b><small>Sin claves ni cuentas conectadas</small></div>
+    </div>
   </section>
 
   <section id="mercado">
@@ -86,7 +132,7 @@ footer{color:var(--suave);font-size:14px;padding-block:8px 32px}
         <p class="cambio" data-c="cambio">Cambio en 24 h: sin datos</p>
         <svg viewBox="0 0 300 80" role="img" aria-label="Sin gráfico" preserveAspectRatio="none" data-c="grafico"></svg>
         <p class="rango" data-c="rango">Últimas 24 horas: sin datos</p>
-        <dl><div><dt>Si compras, pagas</dt><dd data-c="ask">Sin datos</dd></div><div><dt>Si vendes, recibes</dt><dd data-c="bid">Sin datos</dd></div></dl>
+        <dl><div><dt>Compra, aproximado</dt><dd data-c="ask">Sin datos</dd></div><div><dt>Venta, aproximado</dt><dd data-c="bid">Sin datos</dd></div></dl>
         <p class="edad" data-c="edad">Esperando el primer precio</p>
       </article>
       <article class="moneda" data-par="ETH">
@@ -95,11 +141,11 @@ footer{color:var(--suave);font-size:14px;padding-block:8px 32px}
         <p class="cambio" data-c="cambio">Cambio en 24 h: sin datos</p>
         <svg viewBox="0 0 300 80" role="img" aria-label="Sin gráfico" preserveAspectRatio="none" data-c="grafico"></svg>
         <p class="rango" data-c="rango">Últimas 24 horas: sin datos</p>
-        <dl><div><dt>Si compras, pagas</dt><dd data-c="ask">Sin datos</dd></div><div><dt>Si vendes, recibes</dt><dd data-c="bid">Sin datos</dd></div></dl>
+        <dl><div><dt>Compra, aproximado</dt><dd data-c="ask">Sin datos</dd></div><div><dt>Venta, aproximado</dt><dd data-c="bid">Sin datos</dd></div></dl>
         <p class="edad" data-c="edad">Esperando el primer precio</p>
       </article>
     </div>
-    <p class="nota">Lo que pagas o recibes es orientativo: vale para cantidades pequeñas y no incluye la comisión.</p>
+    <p class="nota">Son precios orientativos para cantidades pequeñas y sin comisión. Ningún exchange garantiza que una orden se haga a ese precio.</p>
     <h3 class="sub">Los dos exchanges, lado a lado</h3>
     <div class="tabla"><table>
       <thead><tr><th scope="col">Par</th><th scope="col">Kraken</th><th scope="col">Bitvavo</th><th scope="col">Dif.</th></tr></thead>
@@ -109,22 +155,6 @@ footer{color:var(--suave);font-size:14px;padding-block:8px 32px}
       </tbody>
     </table></div>
     <p class="nota">Que haya diferencia no significa que se pueda ganar con ella: las comisiones suelen costar más.</p>
-  </section>
-
-  <section id="oficina">
-    <h2>Tu oficina</h2>
-    <div class="cifras">
-      <div><span>Capital inicial ficticio</span><b>90 €</b><small>No cambia porque la oficina no opera</small></div>
-      <div><span>Compras y ventas</span><b>Bloqueadas</b><small>También las ficticias</small></div>
-      <div><span>Dinero real</span><b>Ninguno</b><small>Sin claves ni cuentas conectadas</small></div>
-    </div>
-    <ul class="equipo">
-      <li><div><b>Observador de mercado</b><p>Mira los precios de Kraken y Bitvavo. En esta web lo hace tu navegador; el observador que apunta las señales se ejecuta en el PC.</p></div><span class="chapa">Solo lectura</span></li>
-      <li><div><b>Control de riesgos</b><p>Corta las compras si se superan los límites de abajo. Está probado, pero no tiene operaciones que vigilar.</p></div><span class="chapa">En espera</span></li>
-      <li><div><b>Estrategia</b><p>La única que se examinó (regime-consensus-v1) no superó la prueba. No hay ninguna aprobada.</p></div><span class="chapa no">Descartada</span></li>
-      <li><div><b>Asesor de noticias</b><p>Puede explicar datos con una IA instalada en tu PC. No da órdenes.</p></div><span class="chapa">Sin instalar aquí</span></li>
-    </ul>
-    <p class="nota">Son partes de un programa con reglas fijas, no agentes que aprendan solos. Mirar el mercado no los entrena.</p>
   </section>
 
   <section id="riesgo">
@@ -138,7 +168,7 @@ footer{color:var(--suave);font-size:14px;padding-block:8px 32px}
       <div><dt>Caída total que frena las compras</dt><dd>12 %</dd></div>
       <div><dt>Comisión supuesta por operación</dt><dd>0,8 %</dd></div>
     </dl>
-    <p class="nota">Un freno no garantiza una pérdida máxima: corta compras nuevas, pero no vende por su cuenta, y una bajada brusca puede superar el límite.</p>
+    <p class="nota">Son frenos, no garantías. No venden por su cuenta: lo ya comprado puede seguir bajando, y un salto brusco del precio puede superar cualquiera de estos límites.</p>
   </section>
 
   <section id="arranque">
@@ -155,7 +185,7 @@ footer{color:var(--suave);font-size:14px;padding-block:8px 32px}
   <section id="ayuda">
     <h2>Ayuda rápida</h2>
     <details><summary>¿Por qué hay un precio de compra y otro de venta?</summary><p>Siempre pagas un poco más al comprar de lo que recibes al vender. Esa diferencia es un coste, aparte de la comisión. El precio grande es el punto medio entre los dos.</p></details>
-    <details><summary>¿Qué significa «sin datos»?</summary><p>Que el exchange no ha enviado un precio en los últimos 30 segundos, o que se ha cortado la conexión. La web prefiere no enseñar nada a enseñar un precio viejo como si fuera actual. Vuelve a conectar sola.</p></details>
+    <details><summary>¿Qué significa «sin datos»?</summary><p>Que la conexión se ha cortado o que el exchange no ha enviado el precio de esa moneda en los últimos 30 segundos. La web prefiere no enseñar nada a enseñar un precio viejo como si fuera actual. Vuelve a conectar sola.</p></details>
     <details><summary>¿Esta web ve mi dinero o mis cuentas?</summary><p>No. Solo lee precios públicos de Kraken y Bitvavo. No pide claves, no guarda nada y no puede enviar órdenes.</p></details>
     <details><summary>¿Y la oficina original?</summary><p>Sigue funcionando aparte. Esta web no la lee ni la cambia.</p></details>
   </section>
@@ -163,39 +193,47 @@ footer{color:var(--suave);font-size:14px;padding-block:8px 32px}
 <footer>Oficina 2.0 · laboratorio con dinero ficticio. No es una recomendación de inversión.</footer>
 <script>"use strict";
 /* Precios públicos en directo. Solo lectura: sin claves, sin almacenamiento y sin ningún mensaje de órdenes. */
-const VIGENCIA = 30000;        // ms sin confirmación a partir de los cuales el precio deja de enseñarse (igual que el motor)
-const CALLADO = 10000;         // Kraken solo avisa si el precio cambia: pasado este tiempo se vuelve a pedir
+const VIGENCIA = 30000;        // ms desde que el exchange mandó el precio de ESE par hasta que deja de enseñarse (igual que el motor)
+const REPEDIR = 12000;         // Kraken solo avisa si el precio cambia: pasado este tiempo se le pide la cotización otra vez
 const PARES = ["BTC", "ETH"];
 
 const num = x => { if (x === null || x === undefined || x === "") return NaN; return Number(x); };
 
 /** Cotización válida o null: nunca se completa un dato que falta. */
-function cotizacion(c, ahora) {
-  const q = {bid: num(c.bid), ask: num(c.ask), cambio: num(c.cambio), recibido: ahora};
+function cotizacion(c) {
+  const q = {bid: num(c.bid), ask: num(c.ask), cambio: num(c.cambio)};
   if (!(q.bid > 0 && q.ask >= q.bid && Number.isFinite(q.ask))) return null;
   if (!Number.isFinite(q.cambio)) q.cambio = null;
   q.medio = (q.bid + q.ask) / 2;
   return q;
 }
-const vigente = (q, ahora) => !!q && ahora >= q.recibido && ahora - q.recibido <= VIGENCIA;
+/* Dos relojes: el del sistema cuenta el tiempo dormido y el monótono no se puede atrasar. Manda el más pesimista. */
+const transcurrido = (desde, ahora) => {
+  const d = ahora.fecha - desde.fecha, m = ahora.mono - desde.mono;
+  return d >= 0 && m >= 0 ? Math.max(d, m) : Infinity;
+};
+
+const tickerKraken = (method, pares) => ({method, params: {channel: "ticker", symbol: pares.map(p => p + "/EUR"), event_trigger: "bbo",
+  ...(method === "subscribe" ? {snapshot: true} : {})}});
 
 const FUENTES = {
   kraken: {
     nombre: "Kraken", url: "wss://ws.kraken.com/v2",
     inicio: () => [
-      {method: "subscribe", params: {channel: "ticker", symbol: PARES.map(p => p + "/EUR"), event_trigger: "bbo", snapshot: true}},
+      tickerKraken("subscribe", PARES),
       {method: "subscribe", params: {channel: "ohlc", symbol: PARES.map(p => p + "/EUR"), interval: 60, snapshot: true}}],
-    // Un latido de la conexión no confirma ningún precio: a los pares callados se les pide una foto nueva.
-    sondeo: callados => callados.flatMap(p => [
-      {method: "unsubscribe", params: {channel: "ticker", symbol: [p + "/EUR"], event_trigger: "bbo"}},
-      {method: "subscribe", params: {channel: "ticker", symbol: [p + "/EUR"], event_trigger: "bbo", snapshot: true}}]),
-    leer(m, ahora) {
+    sondeo: () => [],
+    repedir: p => [tickerKraken("unsubscribe", [p]), tickerKraken("subscribe", [p])],   // la nueva suscripción trae la cotización actual
+    leer(m) {   // los latidos ("heartbeat") no traen precio: no confirman nada
       const r = {precios: {}, velas: {}};
+      if (m.success === false) r.error = String(m.error || "suscripción rechazada");
       if (!Array.isArray(m.data)) return r;
+      if (m.channel === "status" && m.data[0]) r.parado = m.data[0].system !== "online";   // en mantenimiento no hay mercado
       for (const d of m.data) {
+        if (!d) continue;
         const par = String(d.symbol || "").split("/")[0];
         if (!PARES.includes(par) || d.symbol !== par + "/EUR") continue;
-        if (m.channel === "ticker") r.precios[par] = cotizacion({bid: d.bid, ask: d.ask, cambio: d.change_pct}, ahora);
+        if (m.channel === "ticker") r.precios[par] = cotizacion({bid: d.bid, ask: d.ask, cambio: d.change_pct});
         if (m.channel === "ohlc") (r.velas[par] = r.velas[par] || []).push([Date.parse(d.interval_begin), num(d.close)]);
       }
       return r;
@@ -203,22 +241,24 @@ const FUENTES = {
   },
   bitvavo: {
     nombre: "Bitvavo", url: "wss://ws.bitvavo.com/v2/",
-    inicio: () => [],
-    velas: () => PARES.map((p, i) => ({action: "getCandles", requestId: i + 1, market: p + "-EUR", interval: "1h", limit: 25})),
+    inicio: () => PARES.map((p, i) => ({action: "getCandles", requestId: i + 1, market: p + "-EUR", interval: "1h", limit: 25})),
     sondeo: () => PARES.map(p => ({action: "getTicker24h", market: p + "-EUR"})),   // pregunta cada 5 s: el dato siempre es reciente
-    leer(m, ahora) {
+    repedir: () => [],
+    leer(m) {
       const r = {precios: {}, velas: {}};
+      if (m.error || m.errorCode) r.error = String(m.error || m.errorCode);
       if (m.action === "getTicker24h" && m.response) {
         for (const d of [].concat(m.response)) {
+          if (!d) continue;
           const par = String(d.market || "").split("-")[0];
           if (!PARES.includes(par) || d.market !== par + "-EUR") continue;
           const abre = num(d.open), ult = num(d.last);
-          r.precios[par] = cotizacion({bid: d.bid, ask: d.ask, cambio: abre > 0 && ult > 0 ? (ult / abre - 1) * 100 : NaN}, ahora);
+          r.precios[par] = cotizacion({bid: d.bid, ask: d.ask, cambio: abre > 0 && ult > 0 ? (ult / abre - 1) * 100 : NaN});
         }
       }
       // La respuesta de velas no dice el mercado: se reconoce por requestId; sin él, no se dibuja nada.
       const par = PARES[m.requestId - 1];
-      if (m.action === "getCandles" && par && Array.isArray(m.response)) r.velas[par] = m.response.map(v => [num(v[0]), num(v[4])]);
+      if (m.action === "getCandles" && par && Array.isArray(m.response)) r.velas[par] = m.response.filter(Array.isArray).map(v => [num(v[0]), num(v[4])]);
       return r;
     }
   }
@@ -234,33 +274,41 @@ function unirVelas(antes, nuevas, ahora) {
 const fmt = (x, d) => x.toLocaleString("es-ES", {minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: "always"});
 const eur = x => fmt(x, 2) + "\u00a0€";
 
-/** Una conexión por exchange, con reconexión progresiva (1 s … 30 s). */
+/** Una conexión por exchange, con reconexión progresiva (1 s … 30 s).
+ *  `q` solo tiene precios recibidos por la conexión abierta; al perderla pasan a `ultimo`, que es historia y nunca se enseña como actual. */
 class Canal {
   constructor(clave, opciones) {
-    Object.assign(this, {clave, f: FUENTES[clave], q: {}, velas: {}, espera: 1000, abierto: false, generacion: 0}, opciones);
-    this.ahora = this.ahora || Date.now;
+    Object.assign(this, {clave, f: FUENTES[clave], q: {}, ultimo: {}, pedido: {}, velas: {}, espera: 1000, abierto: false, parado: false, fallo: false, error: "", generacion: 0, alCambiar() {}}, opciones);
+    this.reloj = this.reloj || (() => ({fecha: Date.now(), mono: performance.now()}));
     this.Socket = this.Socket || WebSocket;
   }
-  conectar() {
-    clearTimeout(this.reintento); clearInterval(this.sonda);
-    const g = ++this.generacion, previo = this.ws;
-    this.abierto = false; this.nacido = this.ahora();
+  edad(desde) { return transcurrido(desde, this.reloj()); }
+  /** Cierra la conexión actual e invalida sus precios. Lo que llegue tarde por ella se ignora. */
+  soltar() {
+    this.generacion++; clearTimeout(this.reintento); clearInterval(this.sonda);
+    this.abierto = false; this.parado = false; this.q = {}; this.pedido = {};
+    const previo = this.ws; this.ws = null;
     if (previo) try { previo.close(); } catch (e) { /* ya cerrado */ }
+    this.alCambiar();
+  }
+  conectar() {
+    this.soltar();
+    const g = this.generacion; this.nacido = this.reloj();
     let ws;
     try { ws = this.ws = new this.Socket(this.f.url); } catch (e) { this.programar(); return; }
-    this.enviar = lista => { if (g === this.generacion && ws.readyState === 1) for (const x of lista) ws.send(JSON.stringify(x)); };
     ws.onopen = () => {
       if (g !== this.generacion) return;
-      this.abierto = true;
-      this.enviar(this.f.inicio());
-      if (this.f.velas) { this.enviar(this.f.sondeo(PARES)); this.enviar(this.f.velas()); }
-      let n = 0;
-      this.sonda = setInterval(() => { this.sondear(); if (this.f.velas && ++n % 60 === 0) this.enviar(this.f.velas()); }, 5000);
+      this.abierto = true; this.fallo = false; this.error = ""; this.nacido = this.reloj();
+      this.enviar(this.f.sondeo()); this.enviar(this.f.inicio());
+      let n = 0;   // las velas se vuelven a pedir cada 5 min; Kraken las manda solo
+      if (this.f.sondeo().length) this.sonda = setInterval(() => this.enviar(++n % 60 ? this.f.sondeo() : [...this.f.sondeo(), ...this.f.inicio()]), 5000);
     };
     ws.onmessage = e => { if (g === this.generacion) this.recibir(e.data); };
-    ws.onclose = () => { if (g === this.generacion) { this.abierto = false; clearInterval(this.sonda); this.programar(); } };
+    ws.onclose = () => { if (g === this.generacion) { this.soltar(); this.programar(); } };
   }
+  enviar(lista) { if (this.abierto && this.ws.readyState === 1) for (const x of lista) this.ws.send(JSON.stringify(x)); }
   programar() {
+    this.fallo = true; this.alCambiar();
     clearTimeout(this.reintento);
     this.reintento = setTimeout(() => this.conectar(), this.espera);
     this.espera = Math.min(this.espera * 2, 30000);
@@ -268,38 +316,63 @@ class Canal {
   recibir(texto) {
     let m; try { m = JSON.parse(texto); } catch (e) { return; }
     if (!m || typeof m !== "object") return;
-    const t = this.ahora(), r = this.f.leer(m, t);
+    const r = this.f.leer(m), t = this.reloj(), ver = () => PARES.map(p => !!this.q[p] + " " + !!this.velas[p]).join() + this.parado, antes = ver();
+    if (r.error) this.error = r.error;
+    if (r.parado !== undefined) { this.parado = r.parado; if (r.parado) this.q = {}; }
     for (const p of PARES) {
-      if (p in r.precios) { this.q[p] = r.precios[p]; if (r.precios[p]) { r.precios[p].generacion = this.generacion; this.espera = 1000; } }
-      if (r.velas[p]) this.velas[p] = unirVelas(this.velas[p], r.velas[p], t);
+      if (p in r.precios && !this.parado) {
+        const q = r.precios[p];
+        this.q[p] = q && {...q, recibido: t};
+        if (q) { this.ultimo[p] = this.q[p]; this.espera = 1000; }
+      }
+      if (r.velas[p]) this.velas[p] = unirVelas(this.velas[p], r.velas[p], t.fecha);
     }
+    if (antes !== ver()) this.alCambiar();   // aparece o se pierde un precio: se pinta ya
   }
-  sondear() {
-    const t = this.ahora();
-    this.enviar(this.f.sondeo(this.f.velas ? PARES : PARES.filter(p => !this.q[p] || !(t >= this.q[p].recibido && t - this.q[p].recibido < CALLADO))));
-  }
-  /** Solo vale un precio recibido por la conexión actual, abierta y hace menos de 30 s. Lo demás queda en q como histórico. */
+  /** Único acceso al precio actual: conexión abierta, mercado en marcha y cotización de este par de hace 30 s o menos. */
   precio(p) {
     const q = this.q[p];
-    return this.abierto && q && q.generacion === this.generacion && vigente(q, this.ahora()) ? q : null;
+    return this.abierto && !this.parado && this.ws.readyState === 1 && q && this.edad(q.recibido) <= VIGENCIA ? q : null;
   }
-  /** Conectado pero mudo (típico del móvil al volver de segundo plano): se abre otra conexión. */
+  /** Se llama cada segundo: pide los precios que envejecen y abre otra conexión si la actual está muda. */
   vigilar() {
-    const t = this.ahora();
-    if (this.abierto && t - this.nacido > VIGENCIA && PARES.some(p => !this.precio(p))) this.conectar();
-    else if (!this.abierto && this.ws && this.ws.readyState === 0 && t - this.nacido > 15000) this.conectar();
+    const t = this.reloj();
+    if (!this.abierto) { if (this.ws && this.edad(this.nacido) > 15000) this.conectar(); return; }
+    const faltan = PARES.filter(p => !this.precio(p)), vida = this.edad(this.nacido);
+    if (faltan.length && vida > (faltan.length === PARES.length ? 1 : 4) * VIGENCIA) { this.conectar(); return; }
+    for (const p of PARES) {
+      const desde = this.q[p] ? this.q[p].recibido : this.nacido;
+      if (this.edad(desde) >= REPEDIR && (!this.pedido[p] || this.edad(this.pedido[p]) >= REPEDIR)) {
+        this.pedido[p] = t; this.enviar(this.f.repedir(p));
+      }
+    }
   }
 }
 
-function pintar(doc, canales, elegido) {
-  const c = canales[elegido], t = c.ahora(), poner = (el, s) => { if (el.textContent !== s) el.textContent = s; };
+/** Estado de la conexión en una frase corta; la sala y la línea de estado dicen siempre lo mismo. */
+function estadoDe(c) {
   const vivos = PARES.filter(p => c.precio(p)).length;
-  doc.getElementById("punto").className = vivos === PARES.length ? "punto ok" : "punto";
-  poner(doc.getElementById("conexion"), vivos === PARES.length ? `En directo desde ${c.f.nombre}`
-    : vivos ? `${c.f.nombre}: falta el precio de una moneda`
-    : c.abierto ? `Conectado a ${c.f.nombre}, esperando precios…` : `Sin conexión con ${c.f.nombre}. Reintentando…`);
+  if (vivos === PARES.length) return {ok: true, sala: "Recibe precios", texto: `En directo desde ${c.f.nombre}`};
+  if (vivos) return {ok: false, sala: "Falta una moneda", texto: `${c.f.nombre}: falta el precio de una moneda`};
+  if (c.parado) return {ok: false, sala: "Mercado parado", texto: `${c.f.nombre} ha parado su mercado. No hay precios actuales.`};
+  return c.abierto ? {ok: false, sala: "Esperando precios", texto: `Conectado a ${c.f.nombre}, esperando precios…`}
+    : !c.fallo ? {ok: false, sala: "Conectando…", texto: `Conectando con ${c.f.nombre}…`}
+    : {ok: false, sala: "Sin conexión", texto: `Sin conexión con ${c.f.nombre}. Reintentando…`};
+}
+
+function pintar(doc, canales, elegido) {
+  const c = canales[elegido], poner = (el, s) => { if (el.textContent !== s) el.textContent = s; };
+  for (const [clave, canal] of Object.entries(canales)) {
+    const sala = doc.querySelector(`[data-sala="${clave}"]`), e = estadoDe(canal);
+    sala.classList.toggle("apagada", !PARES.some(p => canal.precio(p)));
+    poner(sala.querySelector(".chapa"), e.sala);
+    for (const p of PARES) { const q = canal.precio(p); poner(sala.querySelector(`[data-s="${p}"]`), q ? eur(q.medio) : "Sin datos"); }
+  }
+  const estado = estadoDe(c);
+  doc.getElementById("punto").className = estado.ok ? "punto ok" : "punto";
+  poner(doc.getElementById("conexion"), estado.texto);
   for (const p of PARES) {
-    const art = doc.querySelector(`[data-par="${p}"]`), $ = n => art.querySelector(`[data-c="${n}"]`), q = c.precio(p), viejo = c.q[p];
+    const art = doc.querySelector(`[data-par="${p}"]`), $ = n => art.querySelector(`[data-c="${n}"]`), q = c.precio(p), viejo = c.ultimo[p];
     poner($("precio"), q ? eur(q.medio) : "Sin datos");
     $("precio").className = q ? "precio" : "precio nada";
     const d = q && q.cambio !== null ? q.cambio : null;
@@ -307,9 +380,9 @@ function pintar(doc, canales, elegido) {
     $("cambio").className = "cambio" + (d > 0 ? " sube" : d < 0 ? " baja" : "");
     poner($("ask"), q ? eur(q.ask) : "Sin datos");
     poner($("bid"), q ? eur(q.bid) : "Sin datos");
-    const s = viejo ? Math.max(0, Math.round((t - viejo.recibido) / 1000)) : 0;
+    const s = q ? Math.round(c.edad(q.recibido) / 1000) : 0;
     poner($("edad"), q ? (s < 2 ? "Recibido ahora mismo" : `Recibido hace ${s} s`)
-      : viejo ? `Último precio: ${eur(viejo.medio)}, a las ${new Date(viejo.recibido).toLocaleTimeString("es-ES")}. Ya no es actual.`
+      : viejo ? `Último precio recibido: ${eur(viejo.medio)}, a las ${new Date(viejo.recibido.fecha).toLocaleTimeString("es-ES")}. Ya no es actual.`
       : "Esperando el primer precio");
     const v = (c.velas[p] || []).map(x => x[1]); if (q && v.length) v.push(q.medio);
     const g = $("grafico");
@@ -340,13 +413,22 @@ if (typeof document !== "undefined") {
     for (const x of botones) x.setAttribute("aria-pressed", String(x === b));
     dibujar();
   });
-  const revisar = () => { for (const c of Object.values(canales)) c.vigilar(); dibujar(); };
-  for (const c of Object.values(canales)) c.conectar();
+  for (const c of Object.values(canales)) c.alCambiar = dibujar;
+  const todos = f => { for (const c of Object.values(canales)) f(c); dibujar(); };
+  let ronda = canales.kraken.reloj();
+  /* Tras una pausa larga (móvil bloqueado, portátil dormido) puede haber mensajes viejos en cola: se empieza con conexiones nuevas. */
+  const revisar = () => {
+    const pausa = canales.kraken.edad(ronda) > VIGENCIA; ronda = canales.kraken.reloj();
+    todos(c => pausa ? c.conectar() : c.vigilar());
+  };
+  todos(c => c.conectar());
   setInterval(() => { if (!document.hidden) revisar(); }, 1000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) revisar(); });
-  addEventListener("online", () => { for (const c of Object.values(canales)) c.conectar(); });
+  addEventListener("pageshow", e => { if (e.persisted) todos(c => c.conectar()); });
+  addEventListener("offline", () => todos(c => { c.soltar(); c.programar(); }));
+  addEventListener("online", () => todos(c => { c.espera = 1000; c.conectar(); }));
 }
-if (typeof module !== "undefined") module.exports = {FUENTES, Canal, cotizacion, vigente, unirVelas, eur, VIGENCIA};
+if (typeof module !== "undefined") module.exports = {FUENTES, Canal, cotizacion, transcurrido, unirVelas, eur, VIGENCIA};
 </script>
 </body>
 </html>

@@ -5,7 +5,7 @@ import subprocess
 import unittest
 from pathlib import Path
 
-from oficina_v2.web.construir import AQUI, construir, huella
+from oficina_v2.web.construir import AQUI, CABECERAS, construir, huella
 
 RAIZ = Path(__file__).resolve().parent
 
@@ -17,6 +17,7 @@ class Web(unittest.TestCase):
     def test_index_al_dia(self):
         self.assertEqual(self.html, construir(), "ejecuta: python -m oficina_v2.web.construir")
         self.assertNotIn("@@", self.html)
+        self.assertEqual((AQUI / "_headers").read_text(encoding="utf-8"), CABECERAS)
 
     def test_autonoma_y_cerrada(self):
         csp = re.search(r'Content-Security-Policy" content="([^"]+)"', self.html)[1]
@@ -36,6 +37,12 @@ class Web(unittest.TestCase):
         for malo in ("innerHTML", "insertAdjacent", "document.write", "eval(", "localStorage", "cookie", "apiKey",
                      "signature", "privateCreate", "add_order", "ws-auth"):
             self.assertNotIn(malo, js)
+
+    def test_no_promete_precios_ni_ganancias(self):
+        for malo in ("llegan en directo", "Si compras, pagas", "Si vendes, recibes", "garantizad", "rentable"):
+            self.assertNotIn(malo, self.html)
+        for frase in ("orientativos", "Ningún exchange garantiza", "no garantías", "puede superar"):
+            self.assertIn(frase, self.html)
 
     def test_dice_lo_importante_sin_javascript(self):
         for frase in ("Todavía no compra ni vende", "Ninguno", "no superó la prueba", "No los entrena".lower(), "Sin datos",
