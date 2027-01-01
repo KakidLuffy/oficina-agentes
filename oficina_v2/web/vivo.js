@@ -1,20 +1,20 @@
 "use strict";
 /* Precios públicos en directo. Solo lectura: sin claves, sin almacenamiento y sin ningún mensaje de órdenes. */
 const VIGENCIA = 30000;        // ms sin confirmación a partir de los cuales el precio deja de enseñarse (igual que el motor)
-const SIN_TICK = 300000;       // Kraken: aunque la conexión lata, sin precio nuevo en 5 min se reconecta
+const CALLADO = 10000;         // Kraken solo avisa si el precio cambia: pasado este tiempo se vuelve a pedir
 const PARES = ["BTC", "ETH"];
 
 const num = x => { if (x === null || x === undefined || x === "") return NaN; return Number(x); };
 
 /** Cotización válida o null: nunca se completa un dato que falta. */
 function cotizacion(c, ahora) {
-  const q = {bid: num(c.bid), ask: num(c.ask), cambio: num(c.cambio), recibido: ahora, confirmado: ahora};
+  const q = {bid: num(c.bid), ask: num(c.ask), cambio: num(c.cambio), recibido: ahora};
   if (!(q.bid > 0 && q.ask >= q.bid && Number.isFinite(q.ask))) return null;
   if (!Number.isFinite(q.cambio)) q.cambio = null;
   q.medio = (q.bid + q.ask) / 2;
   return q;
 }
-const vigente = (q, ahora) => !!q && ahora - q.confirmado <= VIGENCIA && ahora - q.recibido <= SIN_TICK;
+const vigente = (q, ahora) => !!q && ahora >= q.recibido && ahora - q.recibido <= VIGENCIA;
 
 const FUENTES = {
   kraken: {
@@ -22,10 +22,12 @@ const FUENTES = {
     inicio: () => [
       {method: "subscribe", params: {channel: "ticker", symbol: PARES.map(p => p + "/EUR"), event_trigger: "bbo", snapshot: true}},
       {method: "subscribe", params: {channel: "ohlc", symbol: PARES.map(p => p + "/EUR"), interval: 60, snapshot: true}}],
-    sondeo: () => [],
+    // Un latido de la conexión no confirma ningún precio: a los pares callados se les pide una foto nueva.
+    sondeo: callados => callados.flatMap(p => [
+      {method: "unsubscribe", params: {channel: "ticker", symbol: [p + "/EUR"], event_trigger: "bbo"}},
+      {method: "subscribe", params: {channel: "ticker", symbol: [p + "/EUR"], event_trigger: "bbo", snapshot: true}}]),
     leer(m, ahora) {
-      const r = {precios: {}, velas: {}, latido: m.channel === "heartbeat"};
-      if (m.success === false) r.error = String(m.error || "suscripción rechazada");
+      const r = {precios: {}, velas: {}};
       if (!Array.isArray(m.data)) return r;
       for (const d of m.data) {
         const par = String(d.symbol || "").split("/")[0];
@@ -38,11 +40,11 @@ const FUENTES = {
   },
   bitvavo: {
     nombre: "Bitvavo", url: "wss://ws.bitvavo.com/v2/",
-    inicio: () => PARES.map((p, i) => ({action: "getCandles", requestId: i + 1, market: p + "-EUR", interval: "1h", limit: 25})),
+    inicio: () => [],
+    velas: () => PARES.map((p, i) => ({action: "getCandles", requestId: i + 1, market: p + "-EUR", interval: "1h", limit: 25})),
     sondeo: () => PARES.map(p => ({action: "getTicker24h", market: p + "-EUR"})),   // pregunta cada 5 s: el dato siempre es reciente
     leer(m, ahora) {
-      const r = {precios: {}, velas: {}, latido: false};
-      if (m.error || m.errorCode) r.error = String(m.error || m.errorCode);
+      const r = {precios: {}, velas: {}};
       if (m.action === "getTicker24h" && m.response) {
         for (const d of [].concat(m.response)) {
           const par = String(d.market || "").split("-")[0];
@@ -72,7 +74,7 @@ const eur = x => fmt(x, 2) + "\u00a0€";
 /** Una conexión por exchange, con reconexión progresiva (1 s … 30 s). */
 class Canal {
   constructor(clave, opciones) {
-    Object.assign(this, {clave, f: FUENTES[clave], q: {}, velas: {}, espera: 1000, abierto: false, error: "", generacion: 0}, opciones);
+    Object.assign(this, {clave, f: FUENTES[clave], q: {}, velas: {}, espera: 1000, abierto: false, generacion: 0}, opciones);
     this.ahora = this.ahora || Date.now;
     this.Socket = this.Socket || WebSocket;
   }
@@ -83,13 +85,14 @@ class Canal {
     if (previo) try { previo.close(); } catch (e) { /* ya cerrado */ }
     let ws;
     try { ws = this.ws = new this.Socket(this.f.url); } catch (e) { this.programar(); return; }
-    const enviar = lista => { if (g === this.generacion && ws.readyState === 1) for (const x of lista) ws.send(JSON.stringify(x)); };
+    this.enviar = lista => { if (g === this.generacion && ws.readyState === 1) for (const x of lista) ws.send(JSON.stringify(x)); };
     ws.onopen = () => {
       if (g !== this.generacion) return;
-      this.abierto = true; this.error = "";
-      enviar(this.f.sondeo()); enviar(this.f.inicio());
-      let n = 0;   // las velas se vuelven a pedir cada 5 min; Kraken las manda solo
-      if (this.f.sondeo().length) this.sonda = setInterval(() => enviar(++n % 60 ? this.f.sondeo() : [...this.f.sondeo(), ...this.f.inicio()]), 5000);
+      this.abierto = true;
+      this.enviar(this.f.inicio());
+      if (this.f.velas) { this.enviar(this.f.sondeo(PARES)); this.enviar(this.f.velas()); }
+      let n = 0;
+      this.sonda = setInterval(() => { this.sondear(); if (this.f.velas && ++n % 60 === 0) this.enviar(this.f.velas()); }, 5000);
     };
     ws.onmessage = e => { if (g === this.generacion) this.recibir(e.data); };
     ws.onclose = () => { if (g === this.generacion) { this.abierto = false; clearInterval(this.sonda); this.programar(); } };
@@ -103,18 +106,24 @@ class Canal {
     let m; try { m = JSON.parse(texto); } catch (e) { return; }
     if (!m || typeof m !== "object") return;
     const t = this.ahora(), r = this.f.leer(m, t);
-    if (r.error) this.error = r.error;
     for (const p of PARES) {
-      if (p in r.precios) { this.q[p] = r.precios[p]; if (r.precios[p]) this.espera = 1000; }
-      if (r.latido && vigente(this.q[p], t)) this.q[p].confirmado = t;
+      if (p in r.precios) { this.q[p] = r.precios[p]; if (r.precios[p]) { r.precios[p].generacion = this.generacion; this.espera = 1000; } }
       if (r.velas[p]) this.velas[p] = unirVelas(this.velas[p], r.velas[p], t);
     }
   }
-  precio(p) { const q = this.q[p]; return vigente(q, this.ahora()) ? q : null; }
+  sondear() {
+    const t = this.ahora();
+    this.enviar(this.f.sondeo(this.f.velas ? PARES : PARES.filter(p => !this.q[p] || !(t >= this.q[p].recibido && t - this.q[p].recibido < CALLADO))));
+  }
+  /** Solo vale un precio recibido por la conexión actual, abierta y hace menos de 30 s. Lo demás queda en q como histórico. */
+  precio(p) {
+    const q = this.q[p];
+    return this.abierto && q && q.generacion === this.generacion && vigente(q, this.ahora()) ? q : null;
+  }
   /** Conectado pero mudo (típico del móvil al volver de segundo plano): se abre otra conexión. */
   vigilar() {
     const t = this.ahora();
-    if (this.abierto && t - this.nacido > VIGENCIA && PARES.some(p => !vigente(this.q[p], t))) this.conectar();
+    if (this.abierto && t - this.nacido > VIGENCIA && PARES.some(p => !this.precio(p))) this.conectar();
     else if (!this.abierto && this.ws && this.ws.readyState === 0 && t - this.nacido > 15000) this.conectar();
   }
 }
@@ -135,9 +144,9 @@ function pintar(doc, canales, elegido) {
     $("cambio").className = "cambio" + (d > 0 ? " sube" : d < 0 ? " baja" : "");
     poner($("ask"), q ? eur(q.ask) : "Sin datos");
     poner($("bid"), q ? eur(q.bid) : "Sin datos");
-    const s = viejo ? Math.max(0, Math.round((t - viejo.confirmado) / 1000)) : 0;
-    poner($("edad"), q ? (s < 2 ? "Confirmado ahora mismo" : `Confirmado hace ${s} s`)
-      : viejo ? `Último precio: ${eur(viejo.medio)}, a las ${new Date(viejo.confirmado).toLocaleTimeString("es-ES")}. Ya no es actual.`
+    const s = viejo ? Math.max(0, Math.round((t - viejo.recibido) / 1000)) : 0;
+    poner($("edad"), q ? (s < 2 ? "Recibido ahora mismo" : `Recibido hace ${s} s`)
+      : viejo ? `Último precio: ${eur(viejo.medio)}, a las ${new Date(viejo.recibido).toLocaleTimeString("es-ES")}. Ya no es actual.`
       : "Esperando el primer precio");
     const v = (c.velas[p] || []).map(x => x[1]); if (q && v.length) v.push(q.medio);
     const g = $("grafico");

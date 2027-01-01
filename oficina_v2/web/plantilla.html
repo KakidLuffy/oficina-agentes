@@ -19,7 +19,7 @@
 <main>
   <section class="estado" aria-label="Estado de la oficina">
     <h1>La oficina observa. Todavía no compra ni vende.</h1>
-    <p>Los precios son reales y llegan en directo. El dinero es ficticio y las operaciones están bloqueadas.</p>
+    <p>Enseña precios reales de mercado mientras haya conexión; si se corta, lo dice. El dinero es ficticio y las operaciones están bloqueadas.</p>
   </section>
 
   <section id="mercado">
@@ -51,6 +51,7 @@
         <p class="edad" data-c="edad">Esperando el primer precio</p>
       </article>
     </div>
+    <p class="nota">Lo que pagas o recibes es orientativo: vale para cantidades pequeñas y no incluye la comisión.</p>
     <h3 class="sub">Los dos exchanges, lado a lado</h3>
     <div class="tabla"><table>
       <thead><tr><th scope="col">Par</th><th scope="col">Kraken</th><th scope="col">Bitvavo</th><th scope="col">Dif.</th></tr></thead>
@@ -89,7 +90,7 @@
       <div><dt>Caída total que frena las compras</dt><dd>@@CAIDA@@ %</dd></div>
       <div><dt>Comisión supuesta por operación</dt><dd>@@COMISION@@ %</dd></div>
     </dl>
-    <p class="nota">Un freno no vende por su cuenta: lo que ya esté comprado puede seguir perdiendo valor.</p>
+    <p class="nota">Un freno no garantiza una pérdida máxima: corta compras nuevas, pero no vende por su cuenta, y una bajada brusca puede superar el límite.</p>
   </section>
 
   <section id="arranque">
@@ -106,7 +107,7 @@
   <section id="ayuda">
     <h2>Ayuda rápida</h2>
     <details><summary>¿Por qué hay un precio de compra y otro de venta?</summary><p>Siempre pagas un poco más al comprar de lo que recibes al vender. Esa diferencia es un coste, aparte de la comisión. El precio grande es el punto medio entre los dos.</p></details>
-    <details><summary>¿Qué significa «sin datos»?</summary><p>Que el exchange no ha confirmado un precio en los últimos 30 segundos. La web prefiere no enseñar nada a enseñar un precio viejo como si fuera actual. Vuelve a conectar sola.</p></details>
+    <details><summary>¿Qué significa «sin datos»?</summary><p>Que el exchange no ha enviado un precio en los últimos 30 segundos, o que se ha cortado la conexión. La web prefiere no enseñar nada a enseñar un precio viejo como si fuera actual. Vuelve a conectar sola.</p></details>
     <details><summary>¿Esta web ve mi dinero o mis cuentas?</summary><p>No. Solo lee precios públicos de Kraken y Bitvavo. No pide claves, no guarda nada y no puede enviar órdenes.</p></details>
     <details><summary>¿Y la oficina original?</summary><p>Sigue funcionando aparte. Esta web no la lee ni la cambia.</p></details>
   </section>

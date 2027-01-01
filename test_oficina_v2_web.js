@@ -15,17 +15,28 @@ test("rechaza precios ausentes, cruzados o no numéricos; nunca 0", () => {
   eq.equal(cotizacion({bid: "1", ask: "3"}, T).medio, 2);
   eq.equal(cotizacion({bid: 1, ask: 3}, T).cambio, null);
 });
-test("Kraken: precio, latido y caducidad a los 30 s", () => {
+test("Kraken: caduca a los 30 s del último precio del par; un latido no lo renueva", () => {
   const [c, w] = canal("kraken"); w.abrir(); w.di(tick(100, 102));
   eq.equal(c.precio("BTC").medio, 101); eq.equal(c.precio("ETH"), null);
-  T += 29000; w.di({channel: "heartbeat"}); T += 29000; eq.ok(c.precio("BTC"));
-  T += 2000; eq.equal(c.precio("BTC"), null);
-  w.di({channel: "heartbeat"}); eq.equal(c.precio("BTC"), null, "un latido no resucita un precio caducado"); fin(c);
+  T += 20000; w.di({channel: "heartbeat"}); w.di(tick(5, 6, "ETH/EUR")); T += 11000;
+  eq.equal(c.precio("BTC"), null, "ni el latido ni el otro par lo confirman"); eq.ok(c.precio("ETH")); fin(c);
 });
-test("Kraken: con latidos pero sin precio nuevo en 5 min deja de valer", () => {
-  const [c, w] = canal("kraken"); w.abrir(); w.di(tick(100, 102));
-  for (let i = 0; i < 31; i++) { T += 10000; w.di({channel: "heartbeat"}); }
-  eq.equal(c.precio("BTC"), null); fin(c);
+test("Kraken: si un par lleva 10 s callado, pide su precio otra vez en lugar de suponerlo", () => {
+  const [c, w] = canal("kraken"); w.abrir(); w.di(tick(100, 102)); w.di(tick(5, 6, "ETH/EUR")); T += 11000; w.di(tick(100, 102)); w.env = [];
+  c.sondear(); eq.deepEqual(w.env.map(m => [m.method, m.params.channel, m.params.symbol]), [["unsubscribe", "ticker", ["ETH/EUR"]], ["subscribe", "ticker", ["ETH/EUR"]]]); fin(c);
+});
+test("al cortarse o reconectar no queda ningún precio activo hasta recibir uno nuevo", () => {
+  for (const k of ["kraken", "bitvavo"]) {
+    const [c, w] = canal(k); w.abrir();
+    const da = (x, par) => x.di(k === "kraken" ? tick(100, 102, par + "/EUR") : {action: "getTicker24h", response: {market: par + "-EUR", open: "1", last: "1", bid: "100", ask: "102"}});
+    da(w, "BTC"); da(w, "ETH"); T += 1000; w.onclose();
+    for (const p of ["BTC", "ETH"]) { eq.equal(c.precio(p), null); eq.equal(c.q[p].medio, 101, "queda como último precio conocido"); }
+    c.conectar(); const n = Falso.todos.at(-1); eq.equal(c.precio("BTC"), null); n.abrir(); n.di({channel: "heartbeat"});
+    eq.equal(c.precio("BTC"), null); da(n, "BTC"); eq.ok(c.precio("BTC")); eq.equal(c.precio("ETH"), null); fin(c);
+  }
+});
+test("si el reloj retrocede, el precio deja de valer", () => {
+  const [c, w] = canal("kraken"); w.abrir(); w.di(tick(100, 102)); T -= 20000; eq.equal(c.precio("BTC"), null); fin(c);
 });
 test("un dato inválido retira el precio anterior y la basura no rompe nada", () => {
   const [c, w] = canal("kraken"); w.abrir(); w.di(tick(100, 102));
@@ -42,7 +53,7 @@ test("Bitvavo: sondeo, cambio calculado y velas solo con requestId", () => {
 });
 test("solo envía mensajes de lectura", () => {
   for (const k of ["kraken", "bitvavo"]) { const [c, w] = canal(k); w.abrir();
-    for (const m of w.env) eq.ok(["subscribe"].includes(m.method) && ["ticker", "ohlc"].includes(m.params.channel) || ["getCandles", "getTicker24h"].includes(m.action)); fin(c); }
+    for (const m of w.env) eq.ok(["subscribe", "unsubscribe"].includes(m.method) && ["ticker", "ohlc"].includes(m.params.channel) || ["getCandles", "getTicker24h"].includes(m.action)); fin(c); }
 });
 test("conexión muda: abre otra e ignora la vieja; al cerrarse, espera cada vez más", () => {
   const [c, w] = canal("kraken"); w.abrir(); w.di(tick(100, 102)); T += 31000; c.vigilar();

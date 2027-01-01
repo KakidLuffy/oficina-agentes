@@ -30,6 +30,16 @@ const numero = s => Number(s.replace(/[^\d,]/g, "").replace(",", "."));
     exigir((await texto("conexion")).startsWith("En directo"), `${ex}: ${await texto("conexion")}`);
     if (salida) await p.screenshot({path: path.join(salida, `web-movil-${ex}.png`), fullPage: true});
   }
+  // Kraken: darse de baja y volver a suscribirse debe devolver un precio nuevo (así se confirma un par callado).
+  const fotos = await p.evaluate(() => new Promise(fin => {
+    const w = new WebSocket("wss://ws.kraken.com/v2"), par = {channel: "ticker", symbol: ["ETH/EUR"], event_trigger: "bbo"};
+    let n = 0; const di = (method, x) => w.send(JSON.stringify({method, params: {...par, ...x}}));
+    setTimeout(() => fin(n), 15000);
+    w.onopen = () => di("subscribe", {snapshot: true});
+    w.onmessage = e => { const m = JSON.parse(e.data); if (m.channel !== "ticker" || m.type !== "snapshot") return;
+      if (++n === 1) { di("unsubscribe"); di("subscribe", {snapshot: true}); } else { w.close(); fin(n); } };
+  }));
+  exigir(fotos === 2, `kraken: volver a pedir un precio funciona (${fotos} fotos)`);
   await p.waitForTimeout(40000);      // más que la vigencia de 30 s: si sigue en directo es que se actualiza sola
   for (const id of ids) exigir(numero(await texto(id)) > 0, `${id}: sigue al día 40 s después (${await texto(id)})`);
   exigir(await p.evaluate(() => document.documentElement.scrollWidth) <= 360, "cabe en 360 px");

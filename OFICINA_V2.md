@@ -40,7 +40,7 @@ El modo paper está **bloqueado en CLI y motor**, incluso después del 9-feb, po
 
 ### Interruptor de emergencia
 
-Frenos: la caída máxima y la pérdida diaria **bloquean compras pero permiten las ventas** que mande la señal (reducir riesgo). Solo el STOP lo bloquea todo, sea cual sea su motivo. Son dos estados distintos y persistentes (`halt_kind`: `ENTRADAS` o `STOP`); en una base anterior sin ese campo, cualquier motivo desconocido cuenta como STOP.
+Frenos: la caída máxima y la pérdida diaria **bloquean compras pero permiten las ventas** que mande la señal (reducir riesgo). Solo el STOP lo bloquea todo, sea cual sea su motivo. La caída máxima se comprueba antes de cada compra, no solo al empezar la ronda. Ningún freno garantiza una pérdida máxima: un salto de precio puede superarlo. Son dos estados distintos y persistentes (`halt_kind`: `ENTRADAS` o `STOP`); en una base anterior sin ese campo, cualquier motivo desconocido cuenta como STOP.
 
 **Qué queda expuesto con el freno puesto.** El freno no liquida por su cuenta. La posición sigue abierta, y puede seguir perdiendo, si:
 - la señal no manda vender (sigue en HOLD o BUY);
@@ -143,7 +143,7 @@ El panel de solo lectura distingue shadow y demo, indica el exchange, las cotiza
 `oficina_v2/web/index.html` es un único archivo autónomo, separado de la web de la oficina original. Muestra BTC y ETH de Kraken y Bitvavo desde sus WebSocket públicos, se actualiza sola y se adapta al móvil.
 
 - Solo lectura: no pide claves, no guarda nada y no envía órdenes. La política CSP solo permite su propio código y conectar con `ws.kraken.com` y `ws.bitvavo.com`.
-- Un precio sin confirmar en 30 s (la misma vigencia que usa el motor) se retira y se ve «Sin datos». Reconecta sola.
+- Solo cuenta como actual un precio de ese par recibido por la conexión abierta hace menos de 30 s (la misma vigencia que usa el motor). Un latido de la conexión no lo renueva: si Kraken no manda cambios, se le pide el precio otra vez. Al cortarse se ve «Sin datos» y reconecta sola.
 - No muestra el estado del observador local (rondas, señales): eso está en el panel del PC.
 - Los límites de riesgo salen de `Config`. Tras cambiar `plantilla.html`, `estilo.css`, `vivo.js` o `Config`: `python -m oficina_v2.web.construir` (una prueba falla si se olvida).
 - `v2_validacion.yml` la abre en Chrome a 360 px y exige precios reales de los dos exchanges, comparados con la API REST. Las capturas quedan en el artefacto.
