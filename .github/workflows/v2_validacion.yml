@@ -31,7 +31,12 @@ jobs:
 
       - name: Contexto público (solo lectura; fallos visibles en artefacto)
         continue-on-error: true
-        run: python -m oficina_v2.public_context > contexto_publico.json
+        run: |
+          set +e
+          python -m oficina_v2.public_context > contexto_publico.json
+          result=$?
+          python -c 'import json; d=json.load(open("contexto_publico.json")); print(json.dumps(d["sources"],indent=2))'
+          exit "$result"
 
       - name: Guardar el resultado como artefacto
         if: always()

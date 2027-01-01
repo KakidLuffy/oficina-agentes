@@ -4,6 +4,7 @@ from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 from decimal import Decimal
 from urllib.request import Request, build_opener, HTTPRedirectHandler
+from urllib.error import HTTPError, URLError
 from concurrent.futures import ThreadPoolExecutor
 from xml.etree import ElementTree as ET
 
@@ -90,7 +91,8 @@ def collect(fetch=download,now=None):
         try:
             return parse(fetch(url),url,now),{"source":url,"status":"ok"}
         except Exception as exc:
-            return [],{"source":url,"status":"unavailable","error":type(exc).__name__}
+            return [],{"source":url,"status":"unavailable","error":type(exc).__name__,
+                       **({"http_status":exc.code} if isinstance(exc,HTTPError) else {})}
     with ThreadPoolExecutor(max_workers=4) as exe:
         result=list(exe.map(one,sources))
     return {"observed_at":iso(now),"items":[r for rows,_ in result for r in rows],
