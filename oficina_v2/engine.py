@@ -95,6 +95,12 @@ class Engine:
         self.put("halt", reason)
         self.put("halt_kind", kind)
 
+    def check_drawdown(self, quotes):
+        """Freno por caída máxima. Se repite tras cada orden: sus costes también pueden cruzar el límite."""
+        # No sobrescribe un bloqueo anterior (p. ej. el STOP de emergencia).
+        if not self.get("halt") and self.equity(quotes) <= dec(self.get("peak")) * (1-dec(self.c.max_drawdown)):
+            self.block(ENTRADAS,CAIDA)
+
     def halt_kind(self):
         """Bases anteriores sin tipo: solo el freno por caída conocido deja vender; lo demás cuenta como STOP."""
         halt = self.get("halt")
@@ -141,9 +147,7 @@ class Engine:
                 last = self.db.execute("SELECT equity FROM equity ORDER BY ts DESC LIMIT 1").fetchone()
                 self.put("daily",day)
                 self.put("daily_equity",last[0] if last else eq)
-            if eq <= peak * (1-dec(c.max_drawdown)) and not self.get("halt"):
-                # No sobrescribe un bloqueo anterior (p. ej. el STOP de emergencia).
-                self.block(ENTRADAS,CAIDA)
+            self.check_drawdown(quotes)
             day_block = eq <= dec(self.get("daily_equity"))*(1-dec(c.max_daily_loss))
             signals = {p:analyse(cs) for p,cs in candles.items()}
             for p in sorted(signals, key=lambda p: (signals[p]["side"]!="SELL", p)):
@@ -180,6 +184,7 @@ class Engine:
                         self.put("cash",cash-fill.cost)
                         self.db.execute("INSERT INTO positions VALUES (?,?,?)",(p,str(fill.quantity),str(fill.cost)))
                         self.order(key,now,p,side,fill,D(0))
+                        self.check_drawdown(quotes)
                         status = "FILLED"
                     elif side == "SELL" and qty:
                         fill = simulate(quotes[p],rules[p],side,qty,dec(c.fee),dec(c.max_impact),now,c.max_age)
@@ -188,6 +193,7 @@ class Engine:
                         self.put("cash",dec(self.get("cash"))+fill.proceeds)
                         self.db.execute("DELETE FROM positions WHERE pair=?",(p,))
                         self.order(key,now,p,side,fill,fill.proceeds-basis)
+                        self.check_drawdown(quotes)
                         status = "FILLED"
                 except (Rejected, KeyError) as exc:
                     status,reason = "REJECTED",str(exc)
