@@ -2,42 +2,42 @@
   "version": 5,
   "capital_inicial": 10.0,
   "inicio": "2026-11-11T23:09:56+00:00",
-  "ultima_vela": 1798840800,
+  "ultima_vela": 1798844400,
   "precio_inicio": 66341.4,
   "fee": 0.004,
   "slip": 0.0005,
   "precios": {
-    "XBTEUR": 44908.8,
-    "ETHEUR": 1469.95,
-    "SOLEUR": 55.55,
-    "XRPEUR": 0.69126,
-    "ZECEUR": 941.874,
-    "NEAREUR": 2.4614,
-    "HYPEEUR": 66.56,
+    "XBTEUR": 44536.3,
+    "ETHEUR": 1461.98,
+    "SOLEUR": 54.95,
+    "XRPEUR": 0.68745,
+    "ZECEUR": 942.938,
+    "NEAREUR": 2.4356,
+    "HYPEEUR": 65.69,
     "PEPEEUR": 3.652e-06,
-    "LINKEUR": 6.82798,
-    "SUIEUR": 0.5106,
+    "LINKEUR": 6.78104,
+    "SUIEUR": 0.5031,
     "XLMEUR": 0.107878,
-    "ADAEUR": 0.116057,
-    "AVAXEUR": 5.124,
-    "TAOEUR": 137.8392,
+    "ADAEUR": 0.114986,
+    "AVAXEUR": 5.084,
+    "TAOEUR": 136.2935,
     "XDCEUR": 0.02247,
-    "LTCEUR": 37.13,
-    "XDGEUR": 0.0415855,
-    "PUMPEUR": 0.00338,
+    "LTCEUR": 36.87,
+    "XDGEUR": 0.0415044,
+    "PUMPEUR": 0.003324,
     "ARBEUR": 0.1365,
     "ZROEUR": 0.563,
     "UNIEUR": 4.528,
     "TRXEUR": 0.27249,
     "AAVEEUR": 88.7,
-    "ENAEUR": 0.11733,
+    "ENAEUR": 0.11491,
     "XMREUR": 396.27,
     "ONDOEUR": 0.14486,
     "HBAREUR": 0.04651,
     "INJEUR": 4.932,
     "NIGHTEUR": 0.04128,
-    "VVVEUR": 34.666,
-    "QNTEUR": 114.39,
+    "VVVEUR": 34.157,
+    "QNTEUR": 113.42,
     "ASTEREUR": 0.36845,
     "PAXGEUR": 3323.65,
     "BCHEUR": 168.43,
@@ -52,12 +52,12 @@
     "FIGHTEUR": 0.02588,
     "BILLEUR": 0.004297,
     "ALGOEUR": 0.10685,
-    "STRKEUR": 0.06992,
+    "STRKEUR": 0.06815,
     "BNBEUR": 428.81,
     "FETEUR": 0.0747,
     "MOGEUR": 6.092e-08,
     "ETCEUR": 4.602,
-    "ICPEUR": 1.281,
+    "ICPEUR": 1.255,
     "BASEDEUR": 0.05052,
     "DOTEUR": 0.5375,
     "USELESSEUR": 0.10036,
@@ -70,27 +70,21 @@
   "agentes": [
     {
       "nombre": "Cruce 10/30",
-      "efectivo": 3.1092601372934503,
-      "posiciones": {
-        "ETHEUR": 0.0032339141118388026
-      },
+      "efectivo": 7.844950415520329,
+      "posiciones": {},
       "apagado": false,
-      "operaciones": 77,
+      "operaciones": 78,
       "dia": 20819,
       "eq_dia": 8.10926013729345,
       "inicio": "2026-11-11T23:09:56+00:00",
       "precio_inicio": 66341.4,
-      "entradas": {
-        "ETHEUR": 1539.92958
-      },
-      "compras": {
-        "ETHEUR": "2027-01-01T13:00+00:00"
-      },
-      "costes": 1.5065740927288718,
+      "entradas": {},
+      "compras": {},
+      "costes": 1.5279714730168714,
       "stops": {},
       "ultima_venta": {
         "XBTEUR": "2026-12-31T21:00+00:00",
-        "ETHEUR": "2026-12-31T21:00+00:00"
+        "ETHEUR": "2027-01-01T23:00+00:00"
       }
     },
     {
@@ -152,26 +146,20 @@
     },
     {
       "nombre": "Cruce 10/30 + filtro",
-      "efectivo": 4.482466149860009,
-      "posiciones": {
-        "ETHEUR": 0.0032339141118388026
-      },
+      "efectivo": 9.218156428086889,
+      "posiciones": {},
       "apagado": false,
-      "operaciones": 31,
+      "operaciones": 32,
       "dia": 20819,
       "eq_dia": 9.48246614986001,
       "inicio": "2026-11-11T23:09:56+00:00",
       "precio_inicio": 66341.4,
-      "entradas": {
-        "ETHEUR": 1539.92958
-      },
-      "compras": {
-        "ETHEUR": "2027-01-01T13:00+00:00"
-      },
-      "costes": 0.6793966595101075,
+      "entradas": {},
+      "compras": {},
+      "costes": 0.7007940397981072,
       "stops": {},
       "ultima_venta": {
-        "ETHEUR": "2026-12-31T21:00+00:00",
+        "ETHEUR": "2027-01-01T23:00+00:00",
         "XBTEUR": "2026-12-31T21:00+00:00"
       }
     },
@@ -250,20 +238,20 @@
       "mes": "2027-01",
       "eq_mes": 10.0,
       "ultima_diaria": {
-        "XBTEUR": 1798675200,
-        "ETHEUR": 1798675200
+        "XBTEUR": 1798761600,
+        "ETHEUR": 1798761600
       },
       "h1_ultimo": {
         "XBTEUR": {
-          "dia": "2026-12-31",
-          "cierre": 46865.5,
-          "media100": 60828.79,
+          "dia": "2027-01-01",
+          "cierre": 44955.9,
+          "media100": 60536.81,
           "encima": false
         },
         "ETHEUR": {
-          "dia": "2026-12-31",
-          "cierre": 1517.03,
-          "media100": 1824.13,
+          "dia": "2027-01-01",
+          "cierre": 1471.0,
+          "media100": 1815.25,
           "encima": false
         }
       }

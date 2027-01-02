@@ -559,3 +559,5 @@ fecha_utc,agente,moneda,tipo,precio_eur,importe_eur,motivo,coste_eur
 2027-01-01T16:00+00:00,Cruce 3/8 rapido,ETHEUR,VENTA,1531.59382,4.56,senal vendedora,0.0206
 2027-01-01T21:17:42+00:00,Cruce 5/20,ETHEUR,VENTA,1502.638305,4.9,apagado por riesgo,0.0222
 2027-01-01T21:00+00:00,Momentum,ETHEUR,VENTA,1491.823715,4.86,senal vendedora,0.022
+2027-01-01T23:00+00:00,Cruce 10/30,ETHEUR,VENTA,1470.2645,4.74,senal vendedora,0.0214
+2027-01-01T23:00+00:00,Cruce 10/30 + filtro,ETHEUR,VENTA,1470.2645,4.74,senal vendedora,0.0214
