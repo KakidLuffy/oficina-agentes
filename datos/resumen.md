@@ -1,6 +1,6 @@
 # Oficina de agentes (dinero ficticio)
 
-Ultima actualizacion: 2027-01-02T10:47:56+00:00 UTC · Precio BTC/EUR: 44740 (Kraken)
+Ultima actualizacion: 2027-01-02T11:17:42+00:00 UTC · Precio BTC/EUR: 44760 (Kraken)
 En marcha desde: 2026-11-11T23:09:56+00:00 UTC (51.5 dias)
 Monedas vigiladas: las 20 de mayor volumen contra EUR (con datos en esta ejecucion: 20) · cada agente puede tener hasta 2 a la vez, 5.00 EUR en cada una · los agentes de senales solo compran XBT, ETH
 Sin agente principal: Tendencia H1 no paso la prueba historica (ver CRITERIOS.md y backtest_h1.md). Todos los agentes son exploratorios: que alguno gane puede ser casualidad.
@@ -14,12 +14,12 @@ Costes simulados por operacion: comision 0.40 % + deslizamiento 0.05 % (0.3 % en
 | Rebote | 6.91 | -3.09 | -30.94 % | +0.19 | 50 | 1.03 | -2.06 | 2026-11-11 | Apagado por riesgo |
 | Cruce 10/30 + filtro | 9.22 | -0.78 | -7.82 % | +2.50 | 32 | 0.70 | -0.08 | 2026-11-11 | En efectivo |
 | Cruce 3/8 rapido | 9.45 | -0.55 | -5.48 % | +2.74 | 56 | 1.23 | +0.68 | 2026-11-11 | En efectivo |
-| Rebote rapido | 6.96 | -3.04 | -30.41 % | +0.25 | 106 | 2.21 | -0.83 | 2026-11-11 | Apagado por riesgo |
+| Rebote rapido | 6.96 | -3.04 | -30.41 % | +0.24 | 106 | 2.21 | -0.83 | 2026-11-11 | Apagado por riesgo |
 | Rebalanceo semanal | 6.84 | -3.16 | -31.62 % | +0.12 | 10 | 0.08 | -3.09 | 2026-11-11 | Apagado por riesgo |
-| Tendencia H1 (diaria) | 10.00 | +0.00 | +0.00 % | +3.29 | 0 | 0.00 | +0.00 | 2026-11-11 | En efectivo |
-| Comprar y mantener (solo BTC) | 6.71 | -3.29 | -32.86 % | 0.00 | 1 | 0.04 | -3.24 | 2026-11-11 | Referencia |
-| Comprar y mantener (cesta) | 7.27 | -2.73 | -27.31 % | +0.56 | 2 | 0.04 | -2.69 | 2026-11-11 | Referencia: 2 monedas del inicio a partes iguales |
-| Mantener la cesta del Rebalanceo | 7.20 | -2.80 | -27.99 % | +0.49 | 5 | 0.04 | -2.75 | 2026-11-11 | Referencia del Rebalanceo: sus 5 monedas sin rebalancear |
+| Tendencia H1 (diaria) | 10.00 | +0.00 | +0.00 % | +3.28 | 0 | 0.00 | +0.00 | 2026-11-11 | En efectivo |
+| Comprar y mantener (solo BTC) | 6.72 | -3.28 | -32.84 % | 0.00 | 1 | 0.04 | -3.24 | 2026-11-11 | Referencia |
+| Comprar y mantener (cesta) | 7.28 | -2.72 | -27.24 % | +0.56 | 2 | 0.04 | -2.68 | 2026-11-11 | Referencia: 2 monedas del inicio a partes iguales |
+| Mantener la cesta del Rebalanceo | 7.20 | -2.80 | -28.01 % | +0.48 | 5 | 0.04 | -2.76 | 2026-11-11 | Referencia del Rebalanceo: sus 5 monedas sin rebalancear |
 
 Rebalanceo semanal frente a mantener sus mismas 5 monedas sin rebalancear: -0.36 EUR (la columna «Dif. vs Comprar y mantener» lo compara solo con BTC).
 
@@ -42,7 +42,7 @@ Riesgo (calculado con el historial guardado):
 
 Caida maxima = lo que llego a perder cada agente desde su mejor momento. Una operacion cuenta cuando se cierra con su venta.
 
-⚠ Aun sin datos suficientes (se exigen 30 operaciones cerradas y 21 dias): Rebote (25 cerradas, 51 dias); Cruce 10/30 + filtro (16 cerradas, 51 dias); Cruce 3/8 rapido (28 cerradas, 51 dias); Rebalanceo semanal (5 cerradas, 51 dias); Tendencia H1 (diaria) (0 cerradas, 51 dias). Antes de eso, el resultado puede ser pura suerte. El 9-feb-2027 (90 dias) el que no llegue a 30 cerradas se declara «no evaluable con esta muestra» (CRITERIOS.md, seccion 5).
+⚠ Aun sin datos suficientes (se exigen 30 operaciones cerradas y 21 dias): Rebote (25 cerradas, 52 dias); Cruce 10/30 + filtro (16 cerradas, 52 dias); Cruce 3/8 rapido (28 cerradas, 52 dias); Rebalanceo semanal (5 cerradas, 52 dias); Tendencia H1 (diaria) (0 cerradas, 52 dias). Antes de eso, el resultado puede ser pura suerte. El 9-feb-2027 (90 dias) el que no llegue a 30 cerradas se declara «no evaluable con esta muestra» (CRITERIOS.md, seccion 5).
 
 ![Evolucion del capital](grafico.svg)
 
